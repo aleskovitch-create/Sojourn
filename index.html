@@ -1,0 +1,900 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sojourn</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#12111a">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<script src="jszip.min.js"></script>
+<style>
+:root{--bg:#e9efe8;--card:#f7faf5;--ink:#14231f;--mute:#5a6b62;--pine:#2b6f5e;--xp:#c99a06;--line:#c5d2c7;--warn:#a8402c;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1a17;--card:#17251f;--ink:#e3eee6;--mute:#8fa59a;--pine:#6fcf9f;--xp:#f0c43c;--line:#2a3d34;--warn:#ff8f78;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1a17;--card:#17251f;--ink:#e3eee6;--mute:#8fa59a;--pine:#6fcf9f;--xp:#f0c43c;--line:#2a3d34;--warn:#ff8f78;color-scheme:dark}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:34rem;margin:0 auto;padding:0 1rem 3rem}
+h1,h2,h3{font-family:"Iowan Old Style",Palatino,"Palatino Linotype",Georgia,serif;font-weight:700;line-height:1.2;margin:0}
+h2{font-size:1.15rem;margin:1.8rem 0 .6rem}
+h3{font-size:1.02rem}
+.top{margin:0 -1rem;padding:1.4rem 1rem 1.2rem;background:var(--card);border-bottom:2px solid var(--pine);background-image:repeating-radial-gradient(circle at 92% -10%,transparent 0 13px,var(--line) 13px 14px)}
+.top h1{font-size:1.9rem}
+.rank{margin:.2rem 0 .7rem;color:var(--mute)}
+.bar{height:.7rem;background:var(--line);border-radius:.35rem;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--xp)}
+.small{font-size:.85rem;color:var(--mute)}
+p{margin:.4rem 0}
+button{font:inherit;font-weight:600;border:2px solid var(--pine);background:var(--pine);color:var(--bg);padding:.6rem 1rem;border-radius:.3rem;cursor:pointer}
+button.ghost{background:transparent;color:var(--pine)}
+button.quiet{border-color:transparent;background:transparent;color:var(--mute);padding:.3rem .5rem;font-weight:400}
+button:disabled{opacity:.45;cursor:default}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--xp);outline-offset:2px}
+select,input[type=number],input[type=text]{font:inherit;padding:.45rem;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:.25rem;max-width:100%}
+input[type=number]{width:6rem}
+input[type=text]{width:100%;max-width:18rem}
+button[aria-pressed="true"]{color:var(--pine);font-weight:600}
+input[type=file]{max-width:100%}
+label{display:block;margin:.5rem 0 .2rem;font-weight:600}
+.row{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:.8rem;align-items:center}
+.active{margin-top:1.2rem;padding:1rem;border:2px solid var(--pine);border-radius:.3rem;background:var(--card)}
+.active h2{margin:0 0 .3rem}
+.sub{margin-top:.9rem;padding:.8rem;border-top:1px dashed var(--line)}
+.card{margin-top:.9rem;padding:.8rem;border:1px solid var(--line);border-left:4px solid var(--xp);background:var(--card)}
+.q{display:flex;gap:.8rem;align-items:flex-start;justify-content:space-between;padding:.8rem 0 .8rem .8rem;border-left:4px solid var(--line);border-bottom:1px solid var(--line)}
+.q.done{border-left-color:var(--pine)}
+.q p{margin:.15rem 0 0}
+#msg{position:sticky;bottom:0;margin:1.2rem -1rem 0;padding:.7rem 1rem;background:var(--ink);color:var(--bg);min-height:2.6rem}
+#msg:empty{display:none}
+ol,ul{padding-left:1.2rem;margin:.3rem 0}
+li{margin:.3rem 0}
+.warn{color:var(--warn)}
+:root,:root:not([data-theme="light"]),:root[data-theme="dark"]{--bg:#12111a;--card:#1c1b27;--ink:#e8e4f0;--mute:#9a94ad;--pine:#b9a7e8;--xp:#e8c76a;--line:#2f2d3d;--warn:#ff9a85;color-scheme:dark}
+.top{background-image:radial-gradient(circle at 88% -20%,rgba(232,199,106,var(--sun,.06)),transparent 65%)}
+#qgBox{display:none}.tn{width:2.4rem;height:2.4rem;border-radius:50%;object-fit:cover;vertical-align:middle;margin-right:.45rem;display:inline-grid;place-items:center;background:var(--line);color:var(--ink);font-size:1rem}.pt{display:block;width:100%;max-width:22rem;aspect-ratio:2/3;object-fit:cover;border-radius:.3rem;margin:.6rem 0}label.up{display:inline-block;margin:0;padding:.5rem .9rem;border:2px solid var(--pine);border-radius:.3rem;color:var(--pine);cursor:pointer}.cpc{border-left-color:var(--pine)}.lock{opacity:.45}#sj h3{margin-top:1.2rem}
+.th{display:inline-block;margin:.15rem .2rem 0 0;padding:0 .45rem;border:1px solid var(--line);border-radius:.25rem;font-size:.85rem}.th.ok{color:var(--pine);border-color:var(--pine)}.th.no{color:var(--warn);border-color:var(--warn)}
+</style>
+</head>
+<body>
+<main>
+<header class="top">
+  <h1>Sojourn</h1>
+  <p class="rank" id="rank"></p>
+  <div class="bar"><i id="fill" style="width:0%"></i></div>
+  <p class="small" id="xpline"></p>
+</header>
+<section id="sj"></section>
+<div id="notices"></div>
+
+<section id="sessionBox" class="active" hidden>
+  <h2 id="sTitle"></h2>
+  <p id="sInfo"></p>
+  <p class="small" id="sSub"></p>
+  <div id="sQuest" hidden></div>
+  <div id="pendingBox" class="sub" hidden></div>
+  <div id="exBox" class="sub" hidden></div>
+  <div class="row" id="sButtons"></div>
+</section>
+
+<section id="startBox">
+  <h2>Start a session</h2>
+  <label for="mode">How are you moving?</label>
+  <select id="mode">
+    <option value="foot">On foot (70 XP per km)</option>
+    <option value="chariot">Chariot, i.e. bike (23 XP per km)</option>
+    <option value="freeform">Freeform (enter calories)</option>
+  </select>
+  <div id="destRow">
+    <label for="dest">Destination</label>
+    <select id="dest"></select>
+    <div class="row"><button data-act="begin">Begin</button></div>
+    <p class="small">Tap Log position along the way. Each leg pays as you log it. Tap Finish when you are done.</p>
+  </div>
+  <div id="freeBox" hidden></div>
+  <div id="planWrap">
+    <h3 style="margin-top:1.4rem">Or let the game suggest one</h3>
+    <p class="small">Leave the target blank for a random destination and workout.</p>
+    <div class="row"><label for="target" style="margin:0">Target XP</label><input type="number" id="target" min="20" step="10" inputmode="numeric"><button class="ghost" data-act="suggest">Suggest</button></div>
+    <div id="planBox"></div>
+  </div>
+</section>
+
+<section id="qgBox">
+  <h2>Questgivers</h2>
+  <div id="qgList"></div>
+  <details><summary>Progress</summary><div id="qgProgress"></div></details>
+</section>
+
+<section>
+  <h2>Workout pool</h2>
+  <p class="small" id="poolInfo"></p>
+  <div class="row"><button class="ghost" data-act="drawwk">Draw a workout</button></div>
+  <div id="drawBox"></div>
+  <details><summary>Show or edit the pool</summary><ul id="poolList"></ul></details>
+  <p><input type="file" id="poolFile" accept=".txt,.csv,.md,text/plain"></p>
+  <p class="small">Import a text file with one workout per line, written as <em>Name | XP</em>. Workouts are dealt like a shuffled deck, so nothing repeats until the list is used up.</p>
+</section>
+
+<section>
+  <h2>Destinations</h2>
+  <div id="list"></div>
+  <h3 style="margin-top:1.2rem">Import waypoints</h3>
+  <p><input type="file" id="file" accept=".kml,.kmz,application/vnd.google-earth.kml+xml,application/vnd.google-earth.kmz"></p>
+  <p class="small">Export places from Google Earth as KML. Each placemark becomes a destination. Put the exercise in the description, optionally with its XP, like <em>30 squats, 15 push-ups; xp=40</em>. Put [gym] in the name for a home or gym waypoint that pays no arrival bonus.</p>
+</section>
+
+<section>
+  <h2>Chronicle</h2>
+  <ol id="log"></ol>
+  <p class="small" id="logEmpty">Nothing yet. The road is waiting.</p>
+</section>
+
+<section>
+  <h2>Backup and settings</h2>
+  <div class="row" style="margin-top:.2rem"><button class="ghost" data-act="export">Download backup</button><button class="ghost" data-act="copy">Copy backup text</button></div>
+  <p><label for="restoreFile">Restore from a backup file</label><input type="file" id="restoreFile" accept=".json,application/json"></p>
+  <div id="restoreBox"></div>
+  <p><label for="radius">Arrival radius (metres)</label><input type="number" id="radius" min="10" max="500" step="5"></p>
+  <p class="small">Levels begin at 400 XP and the player starts at level 0. XP to reach levels 1 to 10: 400, 1,200, 2,400, 4,000, 6,000, 8,400, 11,200, 14,400, 18,000, 22,000. Arriving at a destination pays 25 XP. A quest needs a session worth 30 XP times its level plus one (60 XP at level 1, up to 330 at level 10). A workout without its own XP counts for 30, and the default exercise counts for 40.</p>
+</section>
+
+<div id="msg" role="status" aria-live="polite"></div>
+</main>
+
+<script>
+const $ = s => document.querySelector(s);
+const KEY = "sojourn-log", OLD = "sojourn-none";
+const RATE = { foot: 0.07, chariot: 0.07 / 3 };           // XP per metre
+const MODE_NAME = { foot: "on foot", chariot: "by chariot" };
+const SPEED_MAX = { foot: 25 / 3.6, chariot: 50 / 3.6 };   // metres per second
+const ARRIVE_BONUS = 25, OWN_XP = 30, ROUTE_FACTOR = 1.25;
+const DEFAULT_EX = { text: "20 push-ups, 20 squats, 1 minute plank", xp: 40 };
+const TITLES = ["Newcomer", "Wanderer", "Pathfinder", "Trailrunner", "Ridgewalker", "Waymaster", "Stormstrider", "Surveyor", "Warden", "Keeper of the Crossing", "Legend of the Long Road"];
+
+const fresh = () => ({ v: 2, quests: [], pool: [], deck: [], xp: 0, log: [], run: null, drawn: null, radius: 40, seeded: false, codename: null, qdone: [], offers: {}, lvlQueue: [], lvlSeen: null, lastComplete: null });
+let S = fresh();
+let lastFix = null, planned = null, pendingBackup = null, busy = false;
+let Q = null, qFail = false, acc = null, freeConfirm = null, freeDraft = { kcal: "", qid: "" };
+
+function load() {
+  try {
+    let j = localStorage.getItem(KEY);
+    if (j) { S = Object.assign(fresh(), JSON.parse(j)); return; }
+    j = localStorage.getItem(OLD);
+    if (j) {
+      const o = JSON.parse(j);
+      S = Object.assign(fresh(), {
+        quests: (o.quests || []).map(q => Object.assign({ ex: q.desc || "", xp: null, gym: false, hubs: [] }, q)),
+        xp: o.xp || 0, log: o.log || [], radius: o.radius || 40, seeded: !!o.seeded
+      });
+      save();
+    }
+  } catch (e) {}
+}
+function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const msg = t => { $("#msg").textContent = t || ""; };
+const uid = p => p + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+
+// ---------- geometry ----------
+const R_EARTH = 6371000, rad = d => d * Math.PI / 180;
+function dist(a, b) {
+  const dLa = rad(b.lat - a.lat), dLo = rad(b.lon - a.lon);
+  const h = Math.sin(dLa / 2) ** 2 + Math.cos(rad(a.lat)) * Math.cos(rad(b.lat)) * Math.sin(dLo / 2) ** 2;
+  return 2 * R_EARTH * Math.asin(Math.sqrt(h));
+}
+const fmt = m => m >= 1000 ? (m / 1000).toFixed(2) + " km" : Math.round(m) + " m";
+const reach = p => Math.max(S.radius, Math.min(p.acc, 60));
+
+// ---------- levels ----------
+const thr = n => 200 * n * (n + 1);
+function level(xp) { let n = 0; while (n < 10 && xp >= thr(n + 1)) n++; return n; }
+function award(x) {
+  const b = level(S.xp); S.xp += x; const a = level(S.xp);
+  if (a > b) { for (let l = b + 1; l <= a; l++) S.lvlQueue.push(l); S.lvlSeen = a; }
+  return a > b ? " Level up! You are now level " + a + " (" + TITLES[a] + ")." : "";
+}
+
+// ---------- GPS ----------
+function getFix() {
+  return new Promise((res, rej) => {
+    if (!navigator.geolocation) return rej(new Error("This device or page has no location support."));
+    let best = null, id, done = false, t;
+    const fin = () => {
+      if (done) return; done = true;
+      navigator.geolocation.clearWatch(id); clearTimeout(t);
+      best ? res(best) : rej(new Error("No GPS fix yet. Check that location is allowed for this page, and try with a clear view of the sky."));
+    };
+    t = setTimeout(fin, 12000);
+    id = navigator.geolocation.watchPosition(p => {
+      const c = { lat: p.coords.latitude, lon: p.coords.longitude, acc: p.coords.accuracy, t: Date.now() };
+      if (!best || c.acc < best.acc) best = c;
+      if (c.acc <= 15) fin();
+    }, e => {
+      if (!best && !done) {
+        done = true; clearTimeout(t); navigator.geolocation.clearWatch(id);
+        rej(new Error(e.code === 1 ? "Location permission was denied. Allow it in the browser’s site settings." : "Could not get a location fix."));
+      }
+    }, { enableHighAccuracy: true, maximumAge: 0, timeout: 12000 });
+  });
+}
+
+// ---------- workout pool ----------
+function draw() {
+  if (!S.pool.length) return null;
+  for (let k = 0; k < 2; k++) {
+    while (S.deck.length) { const id = S.deck.pop(), w = S.pool.find(x => x.id === id); if (w) return w; }
+    S.deck = shuffle(S.pool.map(x => x.id));
+  }
+  return null;
+}
+const questById = id => S.quests.find(q => q.id === id);
+const ownEx = q => q && q.ex ? { text: q.ex, xp: q.xp != null ? q.xp : OWN_XP } : null;
+
+// ---------- sessions ----------
+async function begin(plan, opts) {
+  if (busy) return; busy = true;
+  opts = opts || {};
+  const mode = opts.mode || ($("#mode").value === "chariot" ? "chariot" : "foot");
+  const destId = opts.destId !== undefined ? opts.destId : ($("#dest").value || null);
+  msg("Finding your position…");
+  try {
+    const p = await getFix(); lastFix = p;
+    const q = destId ? questById(destId) : null;
+    const run = { t: Date.now(), mode, destId, start: p, last: p, pts: 1, dist: { foot: 0, chariot: 0 }, earned: 0, arrived: false, ex: null, pending: null, questId: opts.questId || null, plan: plan ? { items: plan.items } : null };
+    if (plan) plan.items.forEach(i => { if (i.wid) S.deck = S.deck.filter(x => x !== i.wid); });
+    S.run = run; planned = null;
+    let note = "Session started " + MODE_NAME[mode] + ". GPS accuracy ±" + Math.round(p.acc) + " m.";
+    if (q && dist(p, q) <= reach(p)) { arrive(run, q, true); note += " You are already at " + q.name + "."; }
+    else if (q) note += " " + fmt(dist(p, q)) + " to " + q.name + " in a straight line.";
+    save(); render(); msg(note);
+  } catch (e) { msg(e.message); }
+  busy = false;
+}
+
+function arrive(run, q, atBegin) {
+  run.arrived = true; q.done = (q.done || 0) + 1;
+  let note = "";
+  if (!q.gym && !atBegin) { run.earned += ARRIVE_BONUS; note = award(ARRIVE_BONUS); }
+  let items;
+  if (run.plan && run.plan.items) items = run.plan.items.map(i => ({ text: i.text, xp: i.xp }));
+  else if (ownEx(q)) items = [ownEx(q)];
+  else { const w = draw(); items = [w ? { text: w.name, xp: w.xp } : Object.assign({}, DEFAULT_EX)]; }
+  run.ex = { items, state: "offered" };
+  return note;
+}
+
+async function logPoint(finish) {
+  const r = S.run; if (!r || r.pending || busy) return; busy = true;
+  msg("Finding your position…");
+  try { const p = await getFix(); lastFix = p; handlePoint(p, finish); }
+  catch (e) { msg(e.message); }
+  busy = false;
+}
+
+function payLeg(r, p, d, mode) {
+  const x = d * RATE[mode];
+  r.dist[mode] += d; r.earned += x; r.last = p; r.pts++;
+  return "+" + Math.round(x) + " XP for " + fmt(d) + " " + MODE_NAME[mode] + "." + award(x);
+}
+
+function handlePoint(p, finish) {
+  const r = S.run, a = r.last, d = dist(a, p), dt = (p.t - a.t) / 1000;
+  const out = [];
+  if (dt < 3) {
+    if (!finish) { msg("Too soon after the last point. Wait a few seconds and try again."); return; }
+  } else if (d < a.acc + p.acc) {
+    out.push("Too close to your last point to count (±" + Math.round(p.acc) + " m accuracy).");
+  } else if (d / dt > SPEED_MAX[r.mode]) {
+    r.pending = { p, d, v: d / dt, mode: r.mode, finish: !!finish };
+    save(); render();
+    msg("That leg looks too fast " + MODE_NAME[r.mode] + " (" + Math.round(d / dt * 3.6) + " km/h). Pay it or discard it below.");
+    return;
+  } else out.push(payLeg(r, p, d, r.mode));
+  afterPoint(r, p, finish, out);
+}
+
+function afterPoint(r, p, finish, out) {
+  const q = r.destId ? questById(r.destId) : null;
+  if (q && !r.arrived && dist(p, q) <= reach(p)) {
+    const n = arrive(r, q, false);
+    out.push("You have reached " + q.name + "." + (q.gym ? "" : " +" + ARRIVE_BONUS + " XP.") + n);
+  } else if (q && !r.arrived) out.push(fmt(dist(p, q)) + " to " + q.name + ".");
+  if (finish) { closeRun(out); return; }
+  save(); render(); msg(out.join(" "));
+}
+
+function resolvePending(accept) {
+  const r = S.run; if (!r || !r.pending) return;
+  const pd = r.pending; r.pending = null; const out = [];
+  if (accept) out.push(payLeg(r, pd.p, pd.d, pd.mode));
+  else { r.last = pd.p; out.push("Leg discarded."); }
+  afterPoint(r, pd.p, pd.finish, out);
+}
+
+function exercise(done) {
+  const r = S.run; if (!r || !r.ex || r.ex.state !== "offered") return;
+  let t;
+  if (done) {
+    const x = r.ex.items.reduce((s, i) => s + i.xp, 0);
+    r.earned += x; r.ex.state = "done"; r.ex.gained = x; t = "Exercise done. +" + x + " XP." + award(x);
+  } else { r.ex.state = "skipped"; t = "Exercise skipped."; }
+  save(); render(); msg(t);
+}
+
+function closeRun(out) {
+  const r = S.run, q = r.destId ? questById(r.destId) : null, parts = [];
+  if (r.dist.foot > 0) parts.push(fmt(r.dist.foot) + " on foot");
+  if (r.dist.chariot > 0) parts.push(fmt(r.dist.chariot) + " by chariot");
+  let line = new Date().toLocaleDateString() + ": " + (parts.length ? parts.join(", ") : "no distance logged");
+  if (q) line += r.arrived ? "; reached " + q.name : "; did not reach " + q.name;
+  if (r.ex) line += r.ex.state === "done" ? "; exercise done (+" + r.ex.gained + " XP)" : "; exercise not done";
+  line += ". Total +" + Math.round(r.earned) + " XP.";
+  S.log.push(line); S.run = null;
+  let qnote = "";
+  const qq = r.questId ? questAny(r.questId) : null;
+  if (qq) {
+    const need = qmin(qq.level);
+    if (r.arrived && r.earned >= need) { completeQuest(qq); qnote = " Quest complete: " + qq.title + "."; }
+    else qnote = " " + qq.title + " is not complete. It needs a visit to the hub and " + need + " XP in one session; you earned " + Math.round(r.earned) + (r.arrived ? "" : " and did not reach the hub") + ".";
+  }
+  save(); render();
+  msg((out && out.length ? out.join(" ") + " " : "") + "Session finished. +" + Math.round(r.earned) + " XP in total." + qnote);
+}
+
+// ---------- standalone workouts ----------
+function drawWorkout() {
+  const w = draw();
+  if (!w) { msg("Add workouts to the pool first."); return; }
+  S.drawn = { name: w.name, xp: w.xp }; save(); render(); msg("");
+}
+function drawnDone() {
+  if (!S.drawn) return;
+  const w = S.drawn, t = award(w.xp); S.drawn = null;
+  S.log.push(new Date().toLocaleDateString() + ": workout, " + w.name + ". +" + w.xp + " XP.");
+  save(); render(); msg("Workout done. +" + w.xp + " XP." + t);
+}
+
+// ---------- planner ----------
+async function suggest() {
+  if (busy) return;
+  if (!S.quests.length) { msg("Import some waypoints first."); return; }
+  busy = true; msg("Finding your position…");
+  try {
+    const p = await getFix(); lastFix = p;
+    planned = buildPlan(p, $("#mode").value === "chariot" ? "chariot" : "foot", parseFloat($("#target").value) || 0);
+    render(); msg("");
+  } catch (e) { msg(e.message); }
+  busy = false;
+}
+
+function rowFor(q, p, mode) {
+  const d = dist(p, q), dx = 2 * d * ROUTE_FACTOR * RATE[mode], own = ownEx(q);
+  return { q, d, base: dx + (q.gym ? 0 : ARRIVE_BONUS) + (own ? own.xp : 0) };
+}
+
+function topUp(rem, exclude) {
+  const out = [];
+  let avail = S.pool.filter(w => !exclude.includes(w.id));
+  while (out.length < 3 && rem >= 10 && avail.length) {
+    const best = avail.slice().sort((a, b) => Math.abs(rem - a.xp) - Math.abs(rem - b.xp))[0];
+    if (Math.abs(rem - best.xp) >= rem) break;
+    out.push(best); rem -= best.xp; avail = avail.filter(w => w !== best);
+  }
+  return out;
+}
+
+function buildPlan(p, mode, T) {
+  const rows = S.quests.map(q => rowFor(q, p, mode));
+  let pick, kind = "random", extras = [];
+  const items = [];
+  if (!T) {
+    pick = rows[Math.floor(Math.random() * rows.length)];
+    if (!ownEx(pick.q) && S.pool.length) extras = [S.pool[Math.floor(Math.random() * S.pool.length)]];
+  } else {
+    const lo = 0.85 * T, hi = 1.15 * T;
+    let c = rows.filter(r => r.base >= lo && r.base <= hi); kind = "fit";
+    if (!c.length) { c = rows.filter(r => r.base < lo).sort((a, b) => b.base - a.base).slice(0, 3); kind = "topup"; }
+    if (!c.length) { c = [rows.slice().sort((a, b) => a.base - b.base)[0]]; kind = "over"; }
+    pick = c[Math.floor(Math.random() * c.length)];
+    if (kind !== "over") extras = topUp(T - pick.base, []);
+  }
+  const own = ownEx(pick.q);
+  if (own) items.push(own);
+  extras.forEach(w => items.push({ text: w.name, xp: w.xp, wid: w.id }));
+  if (!items.length) items.push(Object.assign({}, DEFAULT_EX));
+  const total = pick.base - (own ? own.xp : 0) + items.reduce((s, i) => s + i.xp, 0);
+  return { destId: pick.q.id, name: pick.q.name, mode, T, kind, d: pick.d, items, total };
+}
+
+function planStart() { if (planned) { $("#mode").value = planned.mode; $("#dest").value = planned.destId; begin(planned); } }
+
+// ---------- KML import ----------
+function parseKML(txt) {
+  const d = new DOMParser().parseFromString(txt, "text/xml");
+  const out = [];
+  for (const pm of d.getElementsByTagName("Placemark")) {
+    const c = pm.getElementsByTagName("coordinates")[0];
+    if (!c || !pm.getElementsByTagName("Point").length) continue;
+    const [lon, lat] = c.textContent.trim().split(/\s+/)[0].split(",").map(Number);
+    if (isNaN(lat) || isNaN(lon)) continue;
+    const nm = pm.getElementsByTagName("name")[0], ds = pm.getElementsByTagName("description")[0];
+    let name = (nm ? nm.textContent : "Unnamed place").trim();
+    const gym = /\[gym\]/i.test(name), hubs = [];
+    name = name.replace(/\[hub:([^\]]+)\]/gi, (m, h) => { h.split(",").forEach(x => hubs.push(x.trim())); return ""; }).replace(/\[gym\]/gi, "").replace(/\s+/g, " ").trim() || "Unnamed place";
+    let desc = (ds ? ds.textContent : "").replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim(), xp = null;
+    desc = desc.replace(/;?\s*xp\s*=\s*(\d+)/i, (m, n) => { xp = parseInt(n, 10); return ""; }).replace(/\s*;\s*$/, "").trim();
+    out.push({ name, lat, lon, ex: desc, xp, gym, hubs });
+  }
+  return out;
+}
+
+$("#file").addEventListener("change", async e => {
+  const f = e.target.files[0]; if (!f) return;
+  try {
+    let txt;
+    if (/\.kmz$/i.test(f.name)) {
+      if (!window.JSZip) throw new Error("The KMZ unzip helper did not load. Export as KML instead.");
+      const z = await JSZip.loadAsync(await f.arrayBuffer());
+      const k = Object.keys(z.files).find(n => /\.kml$/i.test(n));
+      if (!k) throw new Error("No KML found inside that KMZ.");
+      txt = await z.files[k].async("string");
+    } else txt = await f.text();
+    const pts = parseKML(txt);
+    if (!pts.length) throw new Error("No point placemarks found. Paths and polygons are skipped; add pins instead.");
+    let added = 0;
+    for (const p of pts) {
+      const key = p.name + p.lat.toFixed(5) + p.lon.toFixed(5);
+      if (S.quests.some(q => q.key === key)) continue;
+      S.quests.push({ id: uid("q"), key, name: p.name, lat: p.lat, lon: p.lon, desc: p.ex, ex: p.ex, xp: p.xp, gym: p.gym, hubs: p.hubs, done: 0 });
+      added++;
+    }
+    save(); render();
+    msg(added + " new destination" + (added === 1 ? "" : "s") + " added (" + pts.length + " waypoints read).");
+  } catch (err) { msg(err.message); }
+  e.target.value = "";
+});
+
+$("#poolFile").addEventListener("change", async e => {
+  const f = e.target.files[0]; if (!f) return;
+  try {
+    const txt = await f.text(); let added = 0;
+    for (const raw of txt.split(/\r?\n/)) {
+      const line = raw.trim().replace(/^[-*]\s+/, "");
+      if (!line || line[0] === "#") continue;
+      const [n, x] = line.split("|").map(s => s.trim());
+      if (!n || S.pool.some(w => w.name.toLowerCase() === n.toLowerCase())) continue;
+      const xp = parseInt(x, 10);
+      S.pool.push({ id: uid("w"), name: n, xp: isNaN(xp) ? OWN_XP : xp }); added++;
+    }
+    S.deck = []; save(); render();
+    msg(added + " workout" + (added === 1 ? "" : "s") + " added to the pool.");
+  } catch (err) { msg(err.message); }
+  e.target.value = "";
+});
+
+// ---------- backup ----------
+const backupText = () => JSON.stringify({ app: "waypoint-quest", version: 2, exported: new Date().toISOString(), state: S }, null, 1);
+function exportBackup() {
+  try {
+    const blob = new Blob([backupText()], { type: "application/json" }), url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url; a.download = "waypoint-quest-backup-" + new Date().toISOString().slice(0, 10) + ".json";
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 2000);
+    msg("Backup downloaded. Keep it somewhere safe.");
+  } catch (e) { msg("Download failed. Try “Copy backup text” instead."); }
+}
+async function copyBackup() {
+  try { await navigator.clipboard.writeText(backupText()); msg("Backup copied. Paste it into a note or message to yourself."); }
+  catch (e) { msg("Copy was blocked by the browser. Use Download backup instead."); }
+}
+$("#restoreFile").addEventListener("change", async e => {
+  const f = e.target.files[0]; if (!f) return;
+  try {
+    const o = JSON.parse(await f.text());
+    if (!o || o.app !== "waypoint-quest" || !o.state || !Array.isArray(o.state.quests)) throw new Error("That file is not a Waypoint Quest backup.");
+    pendingBackup = o; render();
+  } catch (err) { msg(err.message); }
+  e.target.value = "";
+});
+function restore() {
+  if (!pendingBackup) return;
+  S = Object.assign(fresh(), pendingBackup.state); pendingBackup = null; planned = null;
+  save(); render(); msg("Backup restored.");
+}
+
+// ---------- quests ----------
+const qmin = lvl => 30 * (lvl + 1);
+const done = id => S.qdone.includes(id);
+const rich = t => String(t).split(/\n\s*\n/).map(p => "<p>" + esc(p).replace(/\*([^*]+)\*/g, "<em>$1</em>").replace(/\n/g, "<br>") + "</p>").join("");
+const sub = t => String(t).replace(/\{codename\}/g, S.codename || "friend");
+const questAny = id => Q && id ? (Q.quests.find(x => x.id === id) || Q.endings.find(x => x.id === id) || null) : null;
+const giverOf = id => id === "C" ? { id: "C", name: "The Crew", role: "all six, together" } : Q.givers.find(g => g.id === id);
+const qualifies = x => x.level <= level(S.xp) && !done(x.id) && (!x.pre || done(x.pre));
+const keysEarned = () => Q ? Q.keys.filter(k => k.requires.every(done)).map(k => k.id) : [];
+
+function threadCounts() { return Q.givers.map(g => { const all = Q.quests.filter(x => x.g === g.id); return { g, n: all.filter(x => done(x.id)).length, of: all.length }; }); }
+function endingUnlocked(e) {
+  const keys = keysEarned(), has = ids => ids.every(i => keys.includes(i));
+  if (e.id === "E1") return level(S.xp) >= 10 && ["L10.1", "S10.1", "B10.1", "I10.1", "M10.1", "V10.1"].some(done);
+  if (e.id === "E2") return threadCounts().filter(c => c.n === c.of).length >= 3 && has(["A", "B", "C"]);
+  if (e.id === "E3") return Q.quests.every(x => done(x.id)) && has(["A", "B", "C", "D", "E"]);
+  return false;
+}
+
+function currentOffers() {
+  if (!Q) return [];
+  const out = []; let changed = false;
+  for (const g of Q.givers) {
+    let x = questAny(S.offers[g.id]);
+    if (!(x && qualifies(x))) {
+      const pool = Q.quests.filter(y => y.g === g.id && qualifies(y));
+      if (pool.length) {
+        const lv = Math.min(...pool.map(y => y.level)), c = pool.filter(y => y.level === lv);
+        x = c[Math.floor(Math.random() * c.length)]; S.offers[g.id] = x.id; changed = true;
+      } else { x = null; if (S.offers[g.id]) { delete S.offers[g.id]; changed = true; } }
+    }
+    if (x) out.push({ g: g.id, x });
+  }
+  for (const e of Q.endings) if (!done(e.id) && endingUnlocked(e)) out.push({ g: "C", x: e });
+  if (changed) save();
+  return out;
+}
+
+function completeQuest(x) {
+  if (!done(x.id)) S.qdone.push(x.id);
+  S.lastComplete = { id: x.id, title: x.title, text: x.complete, giver: x.g || "C" };
+  S.log.push(new Date().toLocaleDateString() + ": quest complete, " + x.title + ".");
+  for (const k of Object.keys(S.offers)) if (S.offers[k] === x.id) delete S.offers[k];
+}
+
+function hubsFor(gid) {
+  if (gid === "C") return S.quests.filter(q => q.hubs && q.hubs.length);
+  const n = giverOf(gid).name.toLowerCase();
+  return S.quests.filter(q => q.hubs && q.hubs.some(h => h.toLowerCase() === n));
+}
+
+function fetchAccFix() { getFix().then(p => { lastFix = p; if (acc) { acc.fix = p; render(); } }).catch(() => {}); }
+function qAccept(id) {
+  if (S.run) { msg("Finish or close your current session first."); return; }
+  acc = { qid: id, step: S.codename ? "hub" : "codename", mode: "foot", hub: "", fix: null };
+  render(); if (acc.step === "hub") fetchAccFix();
+}
+function qCodename() {
+  const v = ($("#cn").value || "").trim().slice(0, 24);
+  if (!v) { msg("Type a codename first."); return; }
+  S.codename = v; save(); acc.step = "hub"; render(); fetchAccFix();
+  msg("Codename set: " + v + ".");
+}
+function qBegin() {
+  const hub = $("#qhub") ? $("#qhub").value : "";
+  if (!hub) { msg("Pick a hub first."); return; }
+  const qid = acc.qid, mode = $("#qmode").value;
+  acc = null;
+  begin(null, { mode, destId: hub, questId: qid });
+}
+function qFree() { const id = acc.qid; acc = null; freeDraft.qid = id; $("#mode").value = "freeform"; render(); if ($("#startBox").scrollIntoView) $("#startBox").scrollIntoView(); msg("Enter the calories you burned below."); }
+
+// ---------- freeform workouts ----------
+function renderFree() {
+  const box = $("#freeBox");
+  if (freeConfirm) {
+    const x = freeConfirm.qid ? questAny(freeConfirm.qid) : null;
+    box.innerHTML = "<div class=\"card\"><h3>Confirm workout</h3><p>Credit <strong>" + freeConfirm.kcal + " XP</strong> for " + freeConfirm.kcal + " calories burned?</p>" +
+      (x ? "<h3>" + esc(x.title) + "</h3>" + rich(sub(x.arrival)) + "<p class=\"small\">This quest needs " + qmin(x.level) + " XP. " + (freeConfirm.kcal >= qmin(x.level) ? "Your workout meets it." : "Your workout falls short, so the quest would stay open.") + "</p>" : "") +
+      "<div class=\"row\"><button data-act=\"freeconfirm\">Yes, I did this</button><button class=\"ghost\" data-act=\"freecancel\">Back</button></div></div>";
+    return;
+  }
+  const offers = currentOffers();
+  box.innerHTML = "<p class=\"small\">Log a workout you already did. Calories burned count 1 to 1 as XP, and no GPS is used.</p>" +
+    "<label for=\"kcal\">Calories burned</label><input type=\"number\" id=\"kcal\" min=\"1\" max=\"5000\" inputmode=\"numeric\" value=\"" + esc(freeDraft.kcal) + "\">" +
+    "<label for=\"freeQuest\">Apply it to a quest (optional)</label><select id=\"freeQuest\"><option value=\"\">No quest</option>" +
+    offers.map(o => "<option value=\"" + o.x.id + "\">" + esc(giverOf(o.g).name + ": " + o.x.title) + " (needs " + qmin(o.x.level) + " XP)</option>").join("") + "</select>" +
+    "<div class=\"row\"><button data-act=\"freereview\">Review</button></div>";
+  $("#freeQuest").value = offers.some(o => o.x.id === freeDraft.qid) ? freeDraft.qid : "";
+}
+function freeReview() {
+  const k = Math.round(parseFloat($("#kcal").value));
+  if (!(k >= 1 && k <= 5000)) { msg("Enter calories burned, between 1 and 5000."); return; }
+  freeConfirm = { kcal: k, qid: $("#freeQuest").value || "" }; render(); msg("");
+}
+function freeDo() {
+  const { kcal, qid } = freeConfirm; freeConfirm = null; freeDraft = { kcal: "", qid: "" };
+  const x = qid ? questAny(qid) : null;
+  const note = award(kcal);
+  S.log.push(new Date().toLocaleDateString() + ": freeform workout, " + kcal + " kcal. +" + kcal + " XP.");
+  let t = "Workout logged. +" + kcal + " XP." + note;
+  if (x) {
+    if (kcal >= qmin(x.level)) { completeQuest(x); t += " Quest complete: " + x.title + "."; }
+    else t += " That is short of the " + qmin(x.level) + " XP " + x.title + " needs, so the quest stays open.";
+  }
+  save(); render(); msg(t);
+}
+
+// ---------- quest rendering ----------
+function renderNotices() {
+  let h = "";
+  if (S.lastComplete) {
+    const c = S.lastComplete, g = Q ? giverOf(c.giver) : null;
+    h += "<div class=\"card\"><h3>Quest complete: " + esc(c.title) + "</h3>" + (g ? "<p class=\"small\">" + esc(g.name) + "</p>" : "") + rich(sub(c.text)) + "<div class=\"row\"><button class=\"ghost\" data-act=\"dismisscomplete\">Close</button></div></div>";
+  }
+  if (S.lvlQueue.length) {
+    const n = S.lvlQueue[0];
+    h += "<div class=\"card\"><h3>Level " + n + " reached</h3>" + (Q ? "<ul>" + Q.givers.map(g => "<li><strong>" + esc(g.name) + ":</strong> “" + esc(sub(Q.levelup[g.id][n - 1] || "")) + "”</li>").join("") + "</ul>" : "") + "<div class=\"row\"><button class=\"ghost\" data-act=\"dismisslevel\">Close</button></div></div>";
+  }
+  $("#notices").innerHTML = h;
+}
+
+function renderQuests() {
+  const box = $("#qgList"), prog = $("#qgProgress");
+  if (!Q) { box.innerHTML = qFail ? "<p class=\"small warn\">Could not load the quest data. Reload once while online.</p>" : "<p class=\"small\">Loading quest data…</p>"; prog.innerHTML = ""; return; }
+  const lvl = level(S.xp);
+  if (lvl < 1) box.innerHTML = "<p class=\"small\">The givers will find you at level 1, which begins at 400 XP. You have " + Math.floor(S.xp) + ".</p>";
+  else {
+    const offers = currentOffers(), by = {}; offers.forEach(o => { (by[o.g] = by[o.g] || []).push(o.x); });
+    box.innerHTML = Q.givers.concat([giverOf("C")]).map(g => {
+      const xs = by[g.id] || [];
+      if (g.id === "C" && !xs.length) return "";
+      let inner = "";
+      if (!xs.length) {
+        const rest = Q.quests.filter(x => x.g === g.id && !done(x.id) && (!x.pre || done(x.pre)));
+        inner = rest.length ? "<p class=\"small\">Nothing new for you until level " + Math.min(...rest.map(x => x.level)) + ".</p>" : "<p class=\"small\">All of " + esc(g.name) + "’s work is done.</p>";
+      } else inner = xs.map(x => offerHtml(g, x)).join("");
+      return "<div class=\"card\"><h3>" + esc(g.name) + "</h3><p class=\"small\">" + esc(g.role) + "</p>" + inner + "</div>";
+    }).join("");
+  }
+  const keys = keysEarned();
+  prog.innerHTML = "<ul>" + threadCounts().map(c => "<li>" + esc(c.g.name) + ": " + c.n + " of " + c.of + "</li>").join("") + "</ul><p class=\"small\">Witness keys earned: " + (keys.length ? keys.join(", ") : "none yet") + ". Quests done: " + S.qdone.length + " of " + (Q.quests.length + Q.endings.length) + ".</p>" + (S.codename ? "<p class=\"small\">Codename: " + esc(S.codename) + "</p>" : "");
+}
+
+function offerHtml(g, x) {
+  const min = qmin(x.level), km = (min / 70).toFixed(1);
+  let h = "<h3 style=\"margin-top:.6rem\">" + esc(x.title) + "</h3>" + (x.medium ? "<p class=\"small\"><em>" + esc(x.medium) + "</em></p>" : "") + rich(sub(x.summons)) + "<p class=\"small\">Needs a session worth " + min + " XP (about " + km + " km on foot) that reaches one of the hub places you set for " + esc(g.name) + ".</p>";
+  if (acc && acc.qid === x.id) {
+    if (acc.step === "codename") {
+      h += "<label for=\"cn\">Pick a codename</label><input type=\"text\" id=\"cn\" maxlength=\"24\" autocomplete=\"off\"><p class=\"small\">It stays on this phone and is used in the quest text.</p><div class=\"row\"><button data-act=\"qcodename\">Use this codename</button><button class=\"ghost\" data-act=\"qcancel\">Cancel</button></div>";
+    } else {
+      const hubs = hubsFor(g.id);
+      if (!hubs.length) h += "<p class=\"small warn\">You have not set a hub for " + esc(g.name) + " yet. Under Destinations, tap " + esc(g.name) + " beside a place to make it a hub, or tag a KML placemark with [hub:" + esc(g.id === "C" ? "Latch" : g.name) + "].</p>";
+      else {
+        if (!acc.hub || !hubs.some(q => q.id === acc.hub)) acc.hub = hubs[0].id;
+        h += "<label for=\"qmode\">How are you moving?</label><select id=\"qmode\"><option value=\"foot\"" + (acc.mode === "foot" ? " selected" : "") + ">On foot</option><option value=\"chariot\"" + (acc.mode === "chariot" ? " selected" : "") + ">Chariot (bike)</option></select>" +
+          "<label for=\"qhub\">Which hub?</label><select id=\"qhub\">" + hubs.map(q => { let lab = q.name; if (acc.fix) { const r = rowFor(q, acc.fix, acc.mode), est = Math.round(r.base); lab += " (" + fmt(r.d) + ", about " + est + " XP round trip" + (est >= min ? "" : ", needs extra") + ")"; } return "<option value=\"" + q.id + "\"" + (q.id === acc.hub ? " selected" : "") + ">" + esc(lab) + "</option>"; }).join("") + "</select>" +
+          (acc.fix ? "" : "<p class=\"small\">Distances appear once GPS finds you.</p>");
+      }
+      h += "<div class=\"row\">" + (hubs.length ? "<button data-act=\"qbegin\">Begin quest</button>" : "") + "<button class=\"ghost\" data-act=\"qfree\">Do it as a freeform workout</button><button class=\"quiet\" data-act=\"qcancel\">Cancel</button></div>";
+    }
+  } else h += "<div class=\"row\"><button data-act=\"qaccept\" data-id=\"" + x.id + "\">Accept</button></div>";
+  return h;
+}
+
+// ---------- rendering ----------
+function renderHeader() {
+  const l = level(S.xp), lo = thr(l), hi = l < 10 ? thr(l + 1) : null;
+  $("#rank").textContent = "Level " + l + " · " + TITLES[l];
+  $("#fill").style.width = (hi ? Math.min(100, (S.xp - lo) / (hi - lo) * 100) : 100) + "%";
+  $("#xpline").textContent = Math.floor(S.xp) + " XP · " + (hi ? Math.ceil(hi - S.xp) + " to level " + (l + 1) : "top level reached");
+}
+
+function renderSession() {
+  const r = S.run, box = $("#sessionBox");
+  $("#startBox").hidden = !!r; box.hidden = !r;
+  if (!r) return;
+  const q = r.destId ? questById(r.destId) : null;
+  const qq = r.questId ? questAny(r.questId) : null;
+  $("#sTitle").textContent = qq ? qq.title : (q ? "To " + q.name : "Free run");
+  $("#sQuest").hidden = !qq;
+  $("#sQuest").innerHTML = qq ? "<div class=\"small\">" + rich(sub(qq.summons)) + "</div><p><strong>Quest goal:</strong> reach " + (q ? esc(q.name) : "the hub") + " and earn " + qmin(qq.level) + " XP this session (" + Math.round(r.earned) + " so far).</p>" : "";
+  const bits = [];
+  if (r.dist.foot > 0 || r.mode === "foot") bits.push(fmt(r.dist.foot) + " on foot");
+  if (r.dist.chariot > 0 || r.mode === "chariot") bits.push(fmt(r.dist.chariot) + " by chariot");
+  $("#sInfo").textContent = "Now moving " + MODE_NAME[r.mode] + ". Logged so far: " + bits.join(", ") + ". " + Math.round(r.earned) + " XP this session.";
+  const rem = q && !r.arrived ? " " + fmt(dist(r.last, q)) + " from the destination at your last point." : "";
+  $("#sSub").textContent = "Started " + new Date(r.t).toLocaleTimeString() + ". Last point ±" + Math.round(r.last.acc) + " m." + (r.arrived ? " Destination reached." : rem);
+
+  const pb = $("#pendingBox");
+  if (r.pending) {
+    pb.hidden = false;
+    pb.innerHTML = "<h3>Check this leg</h3><p>The last leg was " + fmt(r.pending.d) + " at about " + Math.round(r.pending.v * 3.6) + " km/h, which is fast " + MODE_NAME[r.pending.mode] + ". Pay it, or discard it if you were in a vehicle?</p><div class=\"row\"><button data-act=\"accept\">Pay it</button><button class=\"ghost\" data-act=\"discard\">Discard it</button></div>";
+  } else { pb.hidden = true; pb.innerHTML = ""; }
+
+  const eb = $("#exBox");
+  if (r.ex && r.ex.state === "offered" && !r.pending) {
+    const tot = r.ex.items.reduce((s, i) => s + i.xp, 0);
+    eb.hidden = false;
+    eb.innerHTML = (qq ? rich(sub(qq.arrival)) : "") + "<h3>Exercise</h3><ul>" + r.ex.items.map(i => "<li>" + esc(i.text) + " (" + i.xp + " XP)</li>").join("") + "</ul><div class=\"row\"><button data-act=\"exdone\">Done, +" + tot + " XP</button><button class=\"ghost\" data-act=\"exskip\">Skip</button></div>";
+  } else if (r.ex && !r.pending) {
+    eb.hidden = false;
+    eb.innerHTML = "<p class=\"small\">" + (r.ex.state === "done" ? "Exercise done (+" + r.ex.gained + " XP)." : "Exercise skipped.") + "</p>";
+  } else { eb.hidden = true; eb.innerHTML = ""; }
+
+  const other = r.mode === "foot" ? "chariot" : "foot";
+  $("#sButtons").innerHTML = r.pending ? "" :
+    "<button data-act=\"log\">Log position</button><button class=\"ghost\" data-act=\"mode\" data-m=\"" + other + "\">Switch to " + other + "</button><button class=\"ghost\" data-act=\"finish\">Finish</button><button class=\"quiet\" data-act=\"cancel\">Close without final point</button>";
+}
+
+function renderStart() {
+  const free = $("#mode").value === "freeform";
+  $("#destRow").hidden = free; $("#planWrap").hidden = free; $("#freeBox").hidden = !free;
+  if (free) renderFree();
+  const curD = $("#dest").value;
+  $("#dest").innerHTML = "<option value=\"\">Free run (no destination)</option>" + S.quests.map(q => "<option value=\"" + q.id + "\">" + esc(q.name) + (q.gym ? " [gym]" : "") + "</option>").join("");
+  $("#dest").value = S.quests.some(q => q.id === curD) ? curD : "";
+  const pb = $("#planBox");
+  if (!planned) { pb.innerHTML = ""; return; }
+  const pl = planned, note = pl.kind === "over" ? "Every destination overshoots your target, so this is the closest." : pl.kind === "topup" ? "Workouts from the pool top it up." : "";
+  pb.innerHTML = "<div class=\"card\"><h3>" + esc(pl.name) + "</h3><p>About " + fmt(pl.d) + " away in a straight line, " + MODE_NAME[pl.mode] + ". Estimated " + Math.round(pl.total) + " XP for a round trip" + (pl.T ? " (target " + Math.round(pl.T) + ")" : "") + ".</p><ul>" + pl.items.map(i => "<li>" + esc(i.text) + " (" + i.xp + " XP)</li>").join("") + "</ul>" + (note ? "<p class=\"small\">" + note + "</p>" : "") + "<div class=\"row\"><button data-act=\"planstart\">Start this session</button><button class=\"ghost\" data-act=\"planclear\">Dismiss</button></div></div>";
+}
+
+function renderPool() {
+  $("#poolInfo").textContent = S.pool.length ? S.pool.length + " workouts in the pool, " + S.deck.length + " left in the current deck." : "No workouts yet. Import a list below.";
+  $("#poolList").innerHTML = S.pool.map(w => "<li>" + esc(w.name) + " (" + w.xp + " XP) <button class=\"quiet\" data-act=\"delw\" data-id=\"" + w.id + "\" aria-label=\"Remove " + esc(w.name) + "\">Remove</button></li>").join("");
+  $("#drawBox").innerHTML = S.drawn ? "<div class=\"card\"><h3>" + esc(S.drawn.name) + "</h3><p>" + S.drawn.xp + " XP</p><div class=\"row\"><button data-act=\"wkdone\">Done, +" + S.drawn.xp + " XP</button><button class=\"ghost\" data-act=\"drawwk\">Draw another</button></div></div>" : "";
+}
+
+function render() {
+  renderHeader(); renderNotices(); renderSession(); renderStart(); renderQuests(); renderPool();
+  $("#radius").value = S.radius;
+  $("#list").innerHTML = S.quests.length ? S.quests.map(q => {
+    const e = ownEx(q);
+    const hubRow = Q ? "<p class=\"small\">Hub for: " + Q.givers.map(g => { const on = (q.hubs || []).some(h => h.toLowerCase() === g.name.toLowerCase()); return "<button class=\"quiet\" aria-pressed=\"" + on + "\" data-act=\"hubtoggle\" data-id=\"" + q.id + "\" data-g=\"" + g.name + "\">" + (on ? "✓ " : "") + g.name + "</button>"; }).join("") + "</p>" : "";
+    return "<div class=\"q" + (q.done ? " done" : "") + "\"><div><h3>" + esc(q.name) + (q.gym ? " <span class=\"small\">[gym]</span>" : "") + "</h3><p class=\"small\">" + (e ? esc(e.text) + " (" + e.xp + " XP)" : "No exercise set; a workout is drawn on arrival.") + "</p><p class=\"small\">" + (q.done ? "Reached " + q.done + "×" : "Not reached yet") + (lastFix ? " · " + fmt(dist(lastFix, q)) + " from your last fix" : "") + "</p>" + hubRow + "</div><button class=\"quiet\" data-act=\"delq\" data-id=\"" + q.id + "\" aria-label=\"Remove " + esc(q.name) + "\">Remove</button></div>";
+  }).join("") : "<p class=\"small\">No destinations yet. Import a KML file below.</p>";
+  $("#log").innerHTML = S.log.slice().reverse().slice(0, 30).map(e => "<li>" + esc(e) + "</li>").join("");
+  $("#logEmpty").hidden = S.log.length > 0;
+  const rb = $("#restoreBox");
+  rb.innerHTML = pendingBackup ? "<div class=\"card\"><p>Backup from " + esc(String(pendingBackup.exported || "unknown date").slice(0, 10)) + ": " + pendingBackup.state.quests.length + " destinations, " + Math.floor(pendingBackup.state.xp || 0) + " XP. Restoring replaces everything on this phone.</p><div class=\"row\"><button data-act=\"restore\">Replace my data</button><button class=\"ghost\" data-act=\"restorecancel\">Cancel</button></div></div>" : "";
+}
+
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-act]"); if (!b) return;
+  const a = b.dataset.act;
+  if (a === "begin") begin(null);
+  else if (a === "suggest") suggest();
+  else if (a === "planstart") planStart();
+  else if (a === "planclear") { planned = null; render(); }
+  else if (a === "log") logPoint(false);
+  else if (a === "finish") {
+    const r = S.run;
+    if (r && r.ex && r.ex.state === "offered" && !r.warned) { r.warned = true; save(); msg("You have an exercise waiting. Tap Done or Skip first, or tap Finish again to close without it."); return; }
+    logPoint(true);
+  }
+  else if (a === "mode") { S.run.mode = b.dataset.m; save(); render(); msg("Now moving " + MODE_NAME[S.run.mode] + ". The next leg pays at that rate."); }
+  else if (a === "accept") resolvePending(true);
+  else if (a === "discard") resolvePending(false);
+  else if (a === "exdone") exercise(true);
+  else if (a === "exskip") exercise(false);
+  else if (a === "cancel") { S.run = null; save(); render(); msg("Session closed. XP already earned is kept."); }
+  else if (a === "drawwk") drawWorkout();
+  else if (a === "wkdone") drawnDone();
+  else if (a === "delq") { S.quests = S.quests.filter(q => q.id !== b.dataset.id); if (S.run && S.run.destId === b.dataset.id) S.run.destId = null; save(); render(); }
+  else if (a === "delw") { S.pool = S.pool.filter(w => w.id !== b.dataset.id); S.deck = S.deck.filter(x => x !== b.dataset.id); save(); render(); }
+  else if (a === "qaccept") qAccept(b.dataset.id);
+  else if (a === "qcancel") { acc = null; render(); }
+  else if (a === "qcodename") qCodename();
+  else if (a === "qbegin") qBegin();
+  else if (a === "qfree") qFree();
+  else if (a === "freereview") freeReview();
+  else if (a === "freeconfirm") freeDo();
+  else if (a === "freecancel") { freeConfirm = null; render(); }
+  else if (a === "dismisscomplete") { S.lastComplete = null; save(); render(); }
+  else if (a === "dismisslevel") { S.lvlQueue.shift(); save(); render(); }
+  else if (a === "hubtoggle") {
+    const q = S.quests.find(x => x.id === b.dataset.id); if (!q) return;
+    q.hubs = q.hubs || []; const n = b.dataset.g.toLowerCase(), i = q.hubs.findIndex(h => h.toLowerCase() === n);
+    if (i >= 0) q.hubs.splice(i, 1); else q.hubs.push(b.dataset.g);
+    save(); render();
+  }
+  else if (a === "export") exportBackup();
+  else if (a === "copy") copyBackup();
+  else if (a === "restore") restore();
+  else if (a === "restorecancel") { pendingBackup = null; render(); }
+});
+document.addEventListener("change", e => {
+  const id = e.target.id;
+  if (id === "mode") render();
+  else if (id === "qmode" && acc) { acc.mode = e.target.value; acc.hub = $("#qhub") ? $("#qhub").value : acc.hub; render(); }
+  else if (id === "qhub" && acc) acc.hub = e.target.value;
+  else if (id === "freeQuest") freeDraft.qid = e.target.value;
+});
+document.addEventListener("input", e => { if (e.target.id === "kcal") freeDraft.kcal = e.target.value; });
+$("#radius").addEventListener("change", e => { S.radius = Math.min(500, Math.max(10, Number(e.target.value) || 40)); save(); render(); });
+
+load();
+if (!S.seeded) {
+  S.seeded = true; save();
+}
+if (S.lvlSeen == null) { S.lvlSeen = level(S.xp); for (let l = 1; l <= S.lvlSeen; l++) S.lvlQueue.push(l); save(); }
+render();
+try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist(); } catch (e) {}
+qFail = true;
+if ("serviceWorker" in navigator) { window.addEventListener("load", () => { navigator.serviceWorker.register("sw.js").catch(() => {}); }); }
+</script>
+<script>
+// ===== Sojourn mission table, build 1 =====
+const SJK="sojourn1",THR=[0,0,200,500,900,1400,2000,2500,3000,3500,4000];
+const att=x=>{let a=1;while(a<10&&x>=THR[a+1])a++;return a;};
+const TH={"Watchful Sentries":[.5,1],"Volley":[.5,1],"Horde":[.5,1],"Giant Foe":[1,2],"Hex":[.75,2],"Walls":[.5,3],"Charm":[.75,3],"Mind Control":[1,3],"Lethal":[1,4],"Ambush":[.75,4],"Maze":[.5,4],"Fear":[.75,5],"Spellstorm":[1,5],"Winter’s Bite":[.75,5],"Veil of Illusion":[.5,5],"Immortal Foe":[10,99]};
+const CH=[
+{id:"mc",n:"You",d:"",ab:[[1,"Hero","+1 Attunement on your missions"],[4,"Willpower","halves uncountered penalties on your missions, and that effort still earns XP"],[7,"Leader","shares lost to the level gap go to the others"],[10,"Hero II","companions on your missions get +1 Attunement"]]},
+{id:"hush",n:"Hush",d:"rogue",ab:[[2,"Stealth",0,["Watchful Sentries"]],[3,"Hamstring",0,["Giant Foe"]],[5,"Fey Pathfinder",0,["Maze"]],[8,"Light Fingers","+50% Glamour from Hush’s missions"],[10,"Fey Assassin",0,["Immortal Foe"]]]},
+{id:"rube",n:"Rube",d:"paladin",ab:[[2,"Tower Shield",0,["Volley"]],[3,"Cleanse",0,["Hex"]],[6,"Aura of Courage",0,["Fear"]],[8,"Devotion","Rube gains +50% XP"],[10,"Banishment",0,["Immortal Foe"]]]},
+{id:"nim",n:"Nim",d:"psion",ab:[[2,"Controller",0,["Horde"]],[4,"Levitation",0,["Walls"]],[6,"Counterspell",0,["Spellstorm"]],[8,"Clairvoyance","one extra offer each day"],[10,"Foresight",0,["Ambush"]]]},
+{id:"grolsch",n:"Grolsch",d:"bramble golem",ab:[[2,"Rage",0,["Charm","Mind Control"]],[5,"Undying",0,["Lethal"]],[6,"Evergreen",0,["Winter’s Bite"]],[8,"Bramble Bulwark","halves the largest uncountered penalty"],[10,"Treestride","effort −25%"]]},
+{id:"plakka",n:"Plakka",d:"",ab:[[2,"Distraction",0,["Horde"]],[5,"Illusory Decoys",0,["Ambush"]],[6,"Trickster’s Eye",0,["Veil of Illusion"]],[8,"Lucky Find","bonus trinkets (trinkets arrive in a later build)"],[10,"Wish","counters the largest uncountered threat"]]}];
+const CP=[{n:"Follow the Path",L:1,s:1,B:150,t:[],j:["hush"]},{n:"Lanterns in the Dark",L:2,s:2,B:400,t:["Watchful Sentries","Volley"],j:["rube","nim"]},{n:"The Thorn-Bound Wood",L:4,s:3,B:800,t:["Horde","Hex","Walls"],j:["grolsch","plakka"]},{n:"Edge of the Wan Light",L:6,s:4,B:1000,t:["Lethal","Maze","Fear"]},{n:"Shadow of the Spire",L:8,s:5,B:1000,t:["Spellstorm","Winter’s Bite","Ambush","Charm"]}];
+const TITLES2=["Steal a magic hat from a gremlin","Free the lantern-moths","Outwit a toll-troll","Rescue a lost will-o’-wisp","Recover a stolen birdsong","Scatter a goblin market","Wake the sleeping well","Map the crooked stair","Return a borrowed shadow","Hunt the frost-hound","Clear the barrow road","Bargain with a hag"];
+const LIGHT=["Starless dark","Lantern-light","Grey gloaming","The first wan light","Pale winter noon","Beneath the spire"];
+let J,sel={};
+const ART={hush:1},STG=[1,3,5,7,9],MCK="sojourn-mc-art";
+const stg=a=>STG.filter(s=>s<=a).pop();
+function mcArt(){try{return JSON.parse(localStorage.getItem(MCK)||"null");}catch(e){return null;}}
+function art(id,th){if(id=="mc"){const m=mcArt();return m?(th?m.t:m.f):"";}return ART[id]?`assets/portraits/${id}-${stg(A(id))}${th?"-thumb":""}.webp`:"";}
+const tn=id=>{const s=art(id,1);return s?`<img class="tn" src="${s}" alt="">`:`<span class="tn ph">${chr(id).n[0]}</span>`;};
+function mcUpload(file){const img=new Image(),u=URL.createObjectURL(file);
+ img.onload=()=>{const cut=(w,h,sx,sy,sw,sh)=>{const c=document.createElement("canvas");c.width=w;c.height=h;c.getContext("2d").drawImage(img,sx,sy,sw,sh,0,0,w,h);const d=c.toDataURL("image/webp",.8);return d.startsWith("data:image/webp")?d:c.toDataURL("image/jpeg",.8);};
+  const W=img.width,H=img.height,r=Math.min(W/2,H/3),fw=2*r,fh=3*r,fx=(W-fw)/2,fy=(H-fh)/2,q=fw*.55;
+  try{localStorage.setItem(MCK,JSON.stringify({f:cut(600,900,fx,fy,fw,fh),t:cut(256,256,fx+(fw-q)/2,fy+fh*.03,q,q)}));msg("Portrait saved.");}catch(e){msg("That image could not be saved.");}
+  URL.revokeObjectURL(u);sjRender();};
+ img.onerror=()=>msg("That file could not be read as an image.");img.src=u;}
+const sjFresh=()=>({v:1,bank:0,glam:0,day:0,seed:Math.floor(Math.random()*1e9),cp:0,ch:{mc:{xp:0,r:1}},offers:[],act:[],log:[]});
+function sjLoad(){try{J=Object.assign(sjFresh(),JSON.parse(localStorage.getItem(SJK)||"{}"));}catch(e){J=sjFresh();}}
+function sjSave(){try{localStorage.setItem(SJK,JSON.stringify(J));}catch(e){}}
+const today=()=>{const d=new Date();return Math.floor((d-d.getTimezoneOffset()*6e4)/864e5);};
+const rng=s=>()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};
+const chr=id=>CH.find(c=>c.id==id),A=id=>att(J.ch[id].xp),has=(id,n)=>J.ch[id]&&A(id)>=n,busy=()=>J.act.flatMap(m=>m.who);
+function gen(d){const r=rng(J.seed+d*7919),as=Object.keys(J.ch).map(A),cap=J.cp<CP.length?CP[J.cp].L:10;
+ const lo=Math.max(1,Math.min(...as)-1),hi=Math.max(lo,Math.min(Math.max(...as)+1,cap));
+ for(let i=0;i<4+(has("nim",8)?1:0);i++){const L=lo+Math.floor(r()*(hi-lo+1)),sm=r()<.65,pool=Object.keys(TH).filter(t=>TH[t][1]<=L),t=[];
+  let k=sm?Math.floor(r()*2):1+Math.floor(r()*2);while(k-->0&&pool.length)t.push(pool.splice(Math.floor(r()*pool.length),1)[0]);
+  J.offers.push({id:"o"+d+"-"+i,n:TITLES2[Math.floor(r()*TITLES2.length)],L,s:sm?1:2,B:sm?100+50*L:200+100*L,t,g:(sm?4:8)*L,exp:d+(sm?1+Math.floor(r()*2):2+Math.floor(r()*3))});}}
+function tick(){const d=today();if(!J.day){J.day=d;gen(d);sjSave();return;}const n=d-J.day;if(n<=0)return;
+ for(let i=1;i<=n;i++){J.bank=Math.floor(J.bank*.85);if(n-i<7)gen(J.day+i);}J.day=d;J.offers=J.offers.filter(o=>o.exp>d);sjSave();}
+const cpO=()=>J.cp<CP.length&&!J.act.some(m=>m.cp)?Object.assign({id:"cp"+J.cp,cp:1,g:50*CP[J.cp].L,exp:1e9},CP[J.cp]):null;
+function calc(o,who){const mc=who.includes("mc"),cs=[],f={};let pw=0;
+ who.forEach(id=>{const a=A(id);pw+=(a+(id=="mc"?1:mc&&A("mc")>=10?1:0))*J.ch[id].r;chr(id).ab.forEach(x=>{if(x[0]<=a){f[x[1]]=1;if(x[3])cs.push(...x[3]);}});});
+ pw/=o.s;const un=[];o.t.forEach(t=>{const i=cs.indexOf(t);if(i>=0)cs.splice(i,1);else un.push(t);});
+ const ps=un.map(t=>TH[t][0]).sort((a,b)=>b-a);if(f.Wish&&ps.length)ps.shift();if(f["Bramble Bulwark"]&&ps.length)ps[0]/=2;
+ let pen=ps.reduce((a,b)=>a+b,0);const will=mc&&f.Willpower;if(will)pen/=2;
+ const base=o.B*o.L*o.L/(pw||1e-9),k=f.Treestride?.75:1;
+ return{pw,un,eff:pw?Math.ceil(base*(1+pen)*k):Infinity,pool:Math.floor(Math.min(base,o.B)*(will?1+pen:1)*k)};}
+function finish(m){const el=m.who.filter(id=>A(id)<=m.L+2),lead=m.who.includes("mc")&&A("mc")>=7&&el.length,sh=m.pool/(lead?el.length:m.who.length),out=[];
+ el.forEach(id=>{const a0=A(id),x=Math.floor(sh*(id=="rube"&&a0>=8?1.5:1));J.ch[id].xp+=x;out.push(chr(id).n+" +"+x+" XP"+(A(id)>a0?", Attunement "+A(id):""));});
+ const g=Math.floor(m.g*(m.who.includes("hush")&&A("hush")>=8?1.5:1));J.glam+=g;
+ let t=m.n+" complete: "+(out.join("; ")||"no XP")+"; +"+g+" Glamour.";
+ if(m.cp){const c=CP[J.cp];(c.j||[]).forEach(id=>{J.ch[id]={xp:THR[c.L],r:c.L};});if(c.j)t+=" "+c.j.map(x=>chr(x).n).join(" and ")+" join the party.";J.cp++;}
+ J.act=J.act.filter(x=>x!==m);J.log.unshift(t);J.log.length=Math.min(J.log.length,40);msg(t);}
+const thH=(o,un)=>o.t.map(t=>`<span class="th ${un?(un.includes(t)?"no":"ok"):""}">${t} +${TH[t][0]*100}%</span>`).join("")||'<span class="small">No threats</span>';
+function offerH(o){const b=busy(),fr=Object.keys(J.ch).filter(id=>!b.includes(id)),s=sel[o.id]||(sel[o.id]=[]),who=[...new Set(s.filter(Boolean))],c=who.length?calc(o,who):null,e=o.exp-J.day;
+ let h=`<div class="card${o.cp?" cpc":""}"><h3>${o.cp?"Checkpoint: ":""}${esc(o.n)}</h3><p class="small">Level ${o.L} · ${o.s} slot${o.s>1?"s":""} · baseline ${o.B} · ${o.g} Glamour${o.j?" · "+o.j.map(x=>chr(x).n).join(" and ")+" join":""}${o.cp?"":" · expires in "+e+" day"+(e>1?"s":"")}</p><p>${thH(o,c&&c.un)}</p><div class="row">`;
+ for(let i=0;i<o.s;i++)h+=`<select data-o="${o.id}" data-i="${i}"><option value="">Empty slot</option>${fr.filter(id=>id==s[i]||!s.includes(id)).map(id=>`<option value="${id}"${s[i]==id?" selected":""}>${chr(id).n} (A${A(id)} R${J.ch[id].r})</option>`).join("")}</select>`;
+ h+="</div>";if(c)h+=`<p class="small">${who.map(tn).join("")}Party power ${c.pw.toFixed(1)} · effort <b>${c.eff}</b> kcal · XP pool ${c.pool}</p><div class="row"><button data-a="send" data-o="${o.id}">Send</button></div>`;return h+"</div>";}
+const actH=m=>`<div class="card"><h3>${esc(m.n)}</h3><p class="small">${m.who.map(tn).join("")}Level ${m.L} · ${m.who.map(x=>chr(x).n).join(", ")} · XP pool ${m.pool}</p><div class="bar"><i style="width:${m.paid/m.eff*100}%"></i></div><p class="small">${m.paid} / ${m.eff} kcal</p><div class="row"><input type="number" min="1" id="amt-${m.id}" value="${Math.min(m.eff-m.paid,J.bank)}"><button data-a="spend" data-o="${m.id}"${J.bank?"":" disabled"}>Spend</button><button class="quiet" data-a="cancel" data-o="${m.id}">Cancel</button></div></div>`;
+function chH(id){const c=chr(id),j=J.ch[id],a=A(id),k=10*(j.r+1);
+ return `<div class="card"><h3>${tn(id)}${c.n}${c.d?` <span class="small">· ${c.d}</span>`:""}${busy().includes(id)?' <span class="small">· away</span>':""}</h3><p class="small">Attunement ${a}${a<10?` (${THR[a+1]-j.xp} XP to next)`:""} · Radiance ${j.r} · power ${a*j.r}</p><ul>${c.ab.map(x=>`<li class="small${x[0]>a?" lock":""}">${x[0]} · ${x[1]}: ${x[3]?"counters "+x[3].join(", "):x[2]}</li>`).join("")}</ul>${art(id)?`<details><summary class="small">Portrait</summary><img class="pt" src="${art(id)}" alt="${c.n}"></details>`:""}${id=="mc"?`<div class="row"><label class="up">${mcArt()?"Change":"Upload"} your portrait<input type="file" accept="image/*" id="mcFile" hidden></label>${mcArt()?'<button class="quiet" data-a="mcdel">Remove</button>':""}</div>`:""}${j.r<10?`<button class="ghost" data-a="raise" data-o="${id}"${J.glam>=k?"":" disabled"}>Raise Radiance (${k} Glamour)</button>`:""}</div>`;}
+function sjRender(){tick();document.documentElement.style.setProperty("--sun",.06+J.cp*.09);const cp=cpO();
+ let h=`<h2>The mission table</h2><p><b>${J.bank}</b> kcal banked (loses 15% each day) · <b>${J.glam}</b> Glamour</p>`;
+ if(J.act.length)h+="<h3>Under way</h3>"+J.act.map(actH).join("");
+ h+="<h3>The board</h3>"+(cp?offerH(cp):J.cp>=CP.length&&!J.act.some(m=>m.cp)?'<div class="card cpc"><h3>The Revel of the Winter Sun</h3><p class="small">The spire waits. The finale arrives in a later build.</p></div>':"")+J.offers.map(offerH).join("");
+ h+="<h3>The party</h3>"+Object.keys(J.ch).map(chH).join("");
+ if(J.log.length)h+="<details><summary>Recent</summary><ul>"+J.log.slice(0,12).map(x=>"<li class='small'>"+esc(x)+"</li>").join("")+"</ul></details>";
+ $("#sj").innerHTML=h+'<div class="row"><button class="quiet" data-a="bk">Copy Sojourn backup</button><button class="quiet" data-a="rs">Restore Sojourn backup</button></div>';}
+function award(x){x=Math.round(x);J.bank+=x;sjSave();return " "+x+" kcal banked for the mission table.";}
+function renderHeader(){$("#rank").textContent=LIGHT[Math.min(J.cp,5)]+" · "+J.cp+" of 5 checkpoints";$("#fill").style.width=J.cp*20+"%";$("#xpline").textContent=J.bank+" kcal banked · "+J.glam+" Glamour";}
+$("#sj").addEventListener("change",e=>{if(e.target.id=="mcFile"&&e.target.files[0])return mcUpload(e.target.files[0]);const d=e.target.dataset;if(d.i!=null){(sel[d.o]=sel[d.o]||[])[+d.i]=e.target.value;sjRender();}});
+$("#sj").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const a=b.dataset.a,id=b.dataset.o,m=J.act.find(x=>x.id==id);
+ if(a=="send"){const o=id.startsWith("cp")?cpO():J.offers.find(x=>x.id==id),who=[...new Set((sel[id]||[]).filter(Boolean))];if(!o||!who.length)return;const c=calc(o,who);if(!isFinite(c.eff))return;J.act.push(Object.assign({},o,{who,eff:c.eff,pool:c.pool,paid:0}));J.offers=J.offers.filter(x=>x!==o);delete sel[id];msg(o.n+" claimed.");}
+ else if(a=="spend"&&m){const v=Math.min(Math.floor(+$("#amt-"+id).value||0),J.bank,m.eff-m.paid);if(v>0){J.bank-=v;m.paid+=v;if(m.paid>=m.eff)finish(m);}}
+ else if(a=="cancel"&&m&&confirm("Cancel this mission? Calories already spent on it are lost.")){J.act=J.act.filter(x=>x!==m);if(!m.cp&&m.exp>J.day){const{who,eff,pool,paid,...o}=m;J.offers.push(o);}}
+ else if(a=="raise"){const c=J.ch[id],k=10*(c.r+1);if(c.r<10&&J.glam>=k){J.glam-=k;c.r++;msg(chr(id).n+" reaches Radiance "+c.r+".");}}
+ else if(a=="mcdel"){localStorage.removeItem(MCK);}
+ else if(a=="bk"){navigator.clipboard.writeText(JSON.stringify(J)).then(()=>msg("Sojourn backup copied. Paste it somewhere safe."),()=>msg("Copy failed."));}
+ else if(a=="rs"){const t=prompt("Paste a Sojourn backup:");if(t)try{J=Object.assign(sjFresh(),JSON.parse(t));msg("Sojourn restored.");}catch(err){msg("That backup could not be read.");}}
+ sjSave();sjRender();});
+sjLoad();const wqRender=render;render=function(){wqRender();sjRender();};render();
+</script>
+</body>
+</html>
