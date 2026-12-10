@@ -52,7 +52,16 @@ li{margin:.3rem 0}
 .warn{color:var(--warn)}
 :root,:root:not([data-theme="light"]),:root[data-theme="dark"]{--bg:#12111a;--card:#1c1b27;--ink:#e8e4f0;--mute:#9a94ad;--pine:#b9a7e8;--xp:#e8c76a;--line:#2f2d3d;--warn:#ff9a85;color-scheme:dark}
 .top{background-image:radial-gradient(circle at 88% -20%,rgba(232,199,106,var(--sun,.06)),transparent 65%)}
-#qgBox{display:none}.tn{width:2.4rem;height:2.4rem;border-radius:50%;object-fit:cover;vertical-align:middle;margin-right:.45rem;display:inline-grid;place-items:center;background:var(--line);color:var(--ink);font-size:1rem}.pt{display:block;width:100%;max-width:22rem;aspect-ratio:2/3;object-fit:cover;border-radius:.3rem;margin:.6rem 0}label.up{display:inline-block;margin:0;padding:.5rem .9rem;border:2px solid var(--pine);border-radius:.3rem;color:var(--pine);cursor:pointer}.cpc{border-left-color:var(--pine)}.lock{opacity:.45}#sj h3{margin-top:1.2rem}
+#qgBox{display:none}.top .bar{display:none}button.bare{background:none;border:0;padding:0;color:inherit;font-weight:400;border-radius:50%}
+.tn.empty{background:none;border:2px dashed var(--mute)}button.slot{margin:.1rem .3rem .1rem 0}button.slot .tn{width:3rem;height:3rem;margin:0}
+.ti{width:2.5rem;height:2.5rem;padding:.35rem;border:2px solid var(--line);border-radius:50%;display:inline-grid;place-items:center;margin:.15rem .3rem .15rem 0;box-sizing:border-box;color:var(--ink)}
+.ti svg,.ti img{width:100%;height:100%;border-radius:50%;object-fit:cover}.ti.ok{border-color:#5cc08a}.ti.no{border-color:#e5604d}
+button.chb{display:flex;flex-direction:column;align-items:center;gap:.15rem;margin-right:.4rem;border-radius:.3rem}button.chb .tn{width:3.4rem;height:3.4rem;margin:0}
+.mod{position:fixed;inset:0;background:rgba(0,0,0,.72);overflow:auto;padding:1rem;z-index:50}.mb{background:var(--card);max-width:26rem;margin:1.5rem auto;padding:1rem;border:1px solid var(--line);border-radius:.5rem}
+.dlg .stage{display:flex;justify-content:space-between;margin-bottom:.8rem}.sp{width:6rem;text-align:center;opacity:.4}.sp.on{opacity:1}.sp .tn{width:5rem;height:5rem;margin:0 auto .2rem;display:grid;font-size:1.6rem}
+button.bare.box,.dlg .box{display:block;width:100%;text-align:left;background:var(--bg);border:1px solid var(--line);border-radius:.4rem;padding:.8rem;min-height:7.5rem;color:var(--ink);font-weight:400}.box p{margin:.4rem 0;line-height:1.45}.box .nar,p.nar{font-style:italic;color:var(--mute)}
+.tn.ph.rU{border:2px solid #7fb3ff}.tn.ph.rR{border:2px solid #e8c76a}.tn.ph.rC{border:2px solid var(--line)}
+.mh{display:flex;align-items:center;gap:.6rem}.mh h3{margin:0}.x{float:right}.grid{display:flex;flex-wrap:wrap;gap:.7rem}button.pk{display:flex;flex-direction:column;align-items:center;gap:.2rem;padding:.4rem;border-radius:.3rem;min-width:4.4rem}.pk .tn{width:3.4rem;height:3.4rem;margin:0}.tn{width:2.4rem;height:2.4rem;border-radius:50%;object-fit:cover;vertical-align:middle;margin-right:.45rem;display:inline-grid;place-items:center;background:var(--line);color:var(--ink);font-size:1rem}.pt{display:block;width:100%;max-width:22rem;aspect-ratio:2/3;object-fit:cover;border-radius:.3rem;margin:.6rem 0}label.up{display:inline-block;margin:0;padding:.5rem .9rem;border:2px solid var(--pine);border-radius:.3rem;color:var(--pine);cursor:pointer}.cpc{border-left-color:var(--pine)}.lock{opacity:.45}#sj h3{margin-top:1.2rem}
 .th{display:inline-block;margin:.15rem .2rem 0 0;padding:0 .45rem;border:1px solid var(--line);border-radius:.25rem;font-size:.85rem}.th.ok{color:var(--pine);border-color:var(--pine)}.th.no{color:var(--warn);border-color:var(--warn)}
 </style>
 </head>
@@ -65,6 +74,7 @@ li{margin:.3rem 0}
   <p class="small" id="xpline"></p>
 </header>
 <section id="sj"></section>
+<div id="mod" class="mod" hidden></div>
 <div id="notices"></div>
 
 <section id="sessionBox" class="active" hidden>
@@ -821,14 +831,32 @@ const TH={"Watchful Sentries":[.5,1],"Volley":[.5,1],"Horde":[.5,1],"Giant Foe":
 const CH=[
 {id:"mc",n:"You",d:"",ab:[[1,"Hero","+1 Attunement on your missions"],[4,"Willpower","halves uncountered penalties on your missions, and that effort still earns XP"],[7,"Leader","shares lost to the level gap go to the others"],[10,"Hero II","companions on your missions get +1 Attunement"]]},
 {id:"hush",n:"Hush",d:"rogue",ab:[[2,"Stealth",0,["Watchful Sentries"]],[3,"Hamstring",0,["Giant Foe"]],[5,"Fey Pathfinder",0,["Maze"]],[8,"Light Fingers","+50% Glamour from Hush’s missions"],[10,"Fey Assassin",0,["Immortal Foe"]]]},
-{id:"rube",n:"Rube",d:"paladin",ab:[[2,"Tower Shield",0,["Volley"]],[3,"Cleanse",0,["Hex"]],[6,"Aura of Courage",0,["Fear"]],[8,"Devotion","Rube gains +50% XP"],[10,"Banishment",0,["Immortal Foe"]]]},
-{id:"nim",n:"Nim",d:"psion",ab:[[2,"Controller",0,["Horde"]],[4,"Levitation",0,["Walls"]],[6,"Counterspell",0,["Spellstorm"]],[8,"Clairvoyance","one extra offer each day"],[10,"Foresight",0,["Ambush"]]]},
+{id:"rube",n:"Rube",d:"professor",ab:[[2,"Controller",0,["Horde"]],[4,"Levitation",0,["Walls"]],[6,"Counterspell",0,["Spellstorm"]],[8,"Clairvoyance","one extra offer each day"],[10,"Foresight",0,["Ambush"]]]},
+{id:"nim",n:"Nim",d:"paladin",ab:[[2,"Tower Shield",0,["Volley"]],[3,"Cleanse",0,["Hex"]],[6,"Aura of Courage",0,["Fear"]],[8,"Devotion","Nim gains +50% XP"],[10,"Banishment",0,["Immortal Foe"]]]},
 {id:"grolsch",n:"Grolsch",d:"bramble golem",ab:[[2,"Rage",0,["Charm","Mind Control"]],[5,"Undying",0,["Lethal"]],[6,"Evergreen",0,["Winter’s Bite"]],[8,"Bramble Bulwark","halves the largest uncountered penalty"],[10,"Treestride","effort −25%"]]},
-{id:"plakka",n:"Plakka",d:"",ab:[[2,"Distraction",0,["Horde"]],[5,"Illusory Decoys",0,["Ambush"]],[6,"Trickster’s Eye",0,["Veil of Illusion"]],[8,"Lucky Find","bonus trinkets (trinkets arrive in a later build)"],[10,"Wish","counters the largest uncountered threat"]]}];
-const CP=[{n:"Follow the Path",L:1,s:1,B:150,t:[],j:["hush"]},{n:"Lanterns in the Dark",L:2,s:2,B:400,t:["Watchful Sentries","Volley"],j:["rube","nim"]},{n:"The Thorn-Bound Wood",L:4,s:3,B:800,t:["Horde","Hex","Walls"],j:["grolsch","plakka"]},{n:"Edge of the Wan Light",L:6,s:4,B:1000,t:["Lethal","Maze","Fear"]},{n:"Shadow of the Spire",L:8,s:5,B:1000,t:["Spellstorm","Winter’s Bite","Ambush","Charm"]}];
+{id:"saskia",n:"Saskia",d:"dryad",ab:[[2,"Call of the Wood",0,["Horde"]],[5,"Summoned Decoys",0,["Ambush"]],[6,"Heartwood Sight",0,["Veil of Illusion"]],[8,"Forest’s Bounty","chance of bonus trinkets (trinkets arrive in a later build)"],[10,"Wish","counters the largest uncountered threat"]]}];
+const DESC={mc:"A stranger to the Feywild who woke certain that someone they love is lost here.",hush:"A wary, sharp-tongued rogue who has survived the dark woods by never being seen first.",rube:"A professor of the strange, who would rather decode a rune than draw a blade.",nim:"A paladin who meets fear with a raised shield and an oath she will not break.",grolsch:"A bramble golem, patient and fiercely loyal to the dryad who made it.",saskia:"A cheerful dryad who has survived a fey apocalypse and still jokes about the horrors."};
+const TD={"Watchful Sentries":"Guards who must not see you. Slip past them, or fight your way in.","Volley":"A rain of arrows and thorns. Get something solid between you and it.","Horde":"Too many foes to fight one at a time.","Giant Foe":"Something enormous that must be brought down to size.","Hex":"A lingering curse that saps strength until it is lifted.","Walls":"Sheer barriers with no door. Find a way over or through.","Charm":"Honeyed magic that turns a friend’s heart against you.","Mind Control":"Something reaches in and takes the wheel.","Lethal":"A blow that kills outright. Only the unkillable shrug it off.","Ambush":"Danger waiting exactly where you expected none.","Maze":"Paths that loop and lie. Without a guide you wander for hours.","Fear":"Dread that freezes the nerve of anyone without courage to spare.","Spellstorm":"Wild, overwhelming magic. It takes real craft to turn aside.","Winter’s Bite":"The killing cold of the occluded sun.","Veil of Illusion":"Nothing here is quite what it seems.","Immortal Foe":"An enemy that cannot die. It must be banished, unmade or wished away."};
+const TI={"Watchful Sentries":'<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',"Volley":'<path d="M5 3v14M12 3v14M19 3v14M2 14l3 4 3-4M9 14l3 4 3-4M16 14l3 4 3-4"/>',"Horde":'<circle cx="6" cy="7" r="2"/><circle cx="14" cy="6" r="2"/><circle cx="19" cy="11" r="2"/><circle cx="9" cy="13" r="2"/><circle cx="15" cy="17" r="2"/><circle cx="5" cy="19" r="2"/>',"Giant Foe":'<circle cx="12" cy="6" r="4"/><path d="M3 22c0-6 4-10 9-10s9 4 9 10"/>',"Hex":'<path d="M12 2l8.5 5v10L12 22l-8.5-5V7z"/><path d="M12 7l3 5-3 5-3-5z"/>',"Walls":'<path d="M3 5h18v14H3zM3 10h18M3 15h18M9 5v5M15 10v5M9 15v4"/>',"Charm":'<path d="M12 21s-8-5-8-11a4.5 4.5 0 0 1 8-2.5A4.5 4.5 0 0 1 20 10c0 6-8 11-8 11z"/>',"Mind Control":'<circle cx="12" cy="10" r="5"/><path d="M8 2v3M12 1v4M16 2v3M7 18c1 3 3 4 5 4s4-1 5-4"/>',"Lethal":'<path d="M5 11a7 7 0 0 1 14 0v3l-2 2v4H7v-4l-2-2z"/><circle cx="9" cy="11" r="1.5"/><circle cx="15" cy="11" r="1.5"/><path d="M11 16h2"/>',"Ambush":'<path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.5"/>',"Maze":'<path d="M3 3h18v18H3zM7 7h10v10H9v-6h4"/>',"Fear":'<circle cx="12" cy="12" r="9"/><circle cx="9" cy="10" r="1"/><circle cx="15" cy="10" r="1"/><ellipse cx="12" cy="16" rx="2" ry="3"/>',"Spellstorm":'<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',"Winter’s Bite":'<path d="M12 2v20M3.5 7l17 10M3.5 17l17-10M9 4l3 2 3-2M9 20l3-2 3 2"/>',"Veil of Illusion":'<path d="M3 8c3-3 15-3 18 0v3c0 5-4 9-9 9s-9-4-9-9z"/><path d="M7 11h3M14 11h3M9 16c2 1 4 1 6 0"/>',"Immortal Foe":'<path d="M12 12c-2-3-4-4-6-4a4 4 0 0 0 0 8c2 0 4-1 6-4zm0 0c2 3 4 4 6 4a4 4 0 0 0 0-8c-2 0-4 1-6 4z"/>'};
+const TART={},slug=t=>t.toLowerCase().replace(/[^a-z]+/g,"-").replace(/-$/,"");
+const thI=(t,st,btn)=>{const i=TART[t]?`<img src="assets/threats/${slug(t)}.webp" alt="${t}">`:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-label="${t}">${TI[t]}</svg>`;return btn?`<button class="bare ti ${st}" data-a="thr" data-t="${t}" title="${t}">${i}</button>`:`<span class="ti ${st}">${i}</span>`;};
+const CP=[{n:"Follow the Path",L:1,s:1,B:150,t:[],j:["hush"]},{n:"Lanterns in the Dark",L:2,s:2,B:400,t:["Watchful Sentries"],j:["rube","nim"]},{n:"The Thorn-Bound Wood",L:4,s:3,B:800,t:["Horde","Hex","Walls"],j:["grolsch","saskia"]},{n:"Edge of the Wan Light",L:6,s:4,B:1000,t:["Lethal","Maze","Fear"],tr:"tiara"},{n:"Shadow of the Spire",L:8,s:5,B:1000,t:["Spellstorm","Winter’s Bite","Ambush","Charm"],tr:"earring"}];
 const TITLES2=["Steal a magic hat from a gremlin","Free the lantern-moths","Outwit a toll-troll","Rescue a lost will-o’-wisp","Recover a stolen birdsong","Scatter a goblin market","Wake the sleeping well","Map the crooked stair","Return a borrowed shadow","Hunt the frost-hound","Clear the barrow road","Bargain with a hag"];
 const LIGHT=["Starless dark","Lantern-light","Grey gloaming","The first wan light","Pale winter noon","Beneath the spire"];
-let J,sel={};
+let J,sel={},M=null,PL=[],SC={};
+function stage(L,i){let a=null,b=null,last=null;for(let j=0;j<=i;j++){const s=L[j].s;if(!s)continue;if(s!=a&&s!=b){if(!a)a=s;else if(!b)b=s;else if(last==a)b=s;else a=s;}last=s;}return[a,b];}
+function playScene(k){if(SC[k]&&!J.seen[k]){J.seen[k]=1;M={t:"scn",k,i:0};}}
+const RAR={C:"Common",U:"Uncommon",R:"Rare"};
+const TRS=[["smokebomb","Endless Smokebomb","C","Counters Watchful Sentries.",["Watchful Sentries"]],["chime","Wind-Chime Bead","C","Counters Volley.",["Volley"]],["flute","Piper’s Reed Flute","C","Counters Horde.",["Horde"]],["sling","Slingstone of Lesser Kings","C","Counters Giant Foe.",["Giant Foe"]],["rowan","Rowan-Berry Necklace","C","Counters Hex.",["Hex"]],["wings","Dragonfly Wings","C","Counters Walls.",["Walls"]],["locket","Locket with a Forgotten Face","C","Counters Charm.",["Charm"]],["ioun","Lavender Ioun Stone","C","Counters Mind Control.",["Mind Control"]],["phoenix","Phoenix Feather","C","Counters Lethal.",["Lethal"]],["owl","Owl’s-Eye Bead","C","Counters Ambush.",["Ambush"]],["thread","Ball of Red Thread","C","Counters Maze.",["Maze"]],["ribbon","Knight’s Favor Ribbon","C","Counters Fear.",["Fear"]],["mask","Spell-Eater Mask","C","Counters Spellstorm.",["Spellstorm"]],["hearth","Hearthstone Pendant","C","Counters Winter’s Bite.",["Winter’s Bite"]],["hag","Hag Stone","C","Counters Veil of Illusion.",["Veil of Illusion"]],
+["clover","Four-Leaf Clover","U","Halves the penalty of the largest uncountered threat."],["bell","Jester’s Bell","U","Counters one random uncountered threat, chosen when the mission is claimed."],["faces","Mask of Many Faces","U","Counters Watchful Sentries and Veil of Illusion.",["Watchful Sentries","Veil of Illusion"]],["tiara","Moonlit Tiara","R","Halves all uncountered penalties on this mission. Doesn’t stack with Willpower."],["nail","Cold Iron Nail","R","Halves one Immortal Foe penalty. A legendary reward.",0,1],
+["crown","Antler Crown","U","+1 Attunement."],["rose","Dusty Rose Ioun Stone","U","+1 Radiance."],["primrose","Ever-Blooming Primrose","U","+50% to this character’s experience share."],["potion","Endless Potion","U","This character’s share is never lost to the level gap."],["belt","Braided Elder’s Belt","U","Others on the mission with lower Attunement get +1 Attunement."],
+["jar","Glamour-Catcher Jar","C","+25% Glamour from this mission."],["hat","Gremlin’s Stolen Hat","U","Double Glamour from this mission, but +25% effort."],["laces","Seven-League Bootlaces","U","Effort −15%."],["earring","Hourglass Earring","R","This character can be on two missions at once."],["compass","Compass Feather","U","After a mission completed with it, one extra offer appears and stays until the next mission is claimed."],["magpie","Magpie Feather","U","After a mission completed with it, the next day’s offers are likelier to carry uncommon and rare trinkets."]];
+const TRD=Object.fromEntries(TRS.map(x=>[x[0],{n:x[1],r:x[2],d:x[3],c:x[4]||[],leg:x[5]}])),TRART={};
+const trK=id=>{const t=J.tr.find(x=>x.on==id);return t?t.k:null;};
+const giveTr=k=>{J.tn=(J.tn||0)+1;J.tr.push({i:"i"+J.tn,k,on:null});};
+const tri=k=>TRART[k]?`<img class="tn" src="assets/trinkets/${k}.webp" alt="">`:`<span class="tn ph r${TRD[k].r}">${TRD[k].n[0]}</span>`;
+const rollTr=(r,L,sm,b)=>{if(r()>(sm?.15:.3)+b)return null;const q=r(),rar=L>=6&&q<.1+b?"R":L>=3&&q<.4+b?"U":"C",p=TRS.filter(x=>x[2]==rar&&!x[5]);return p[Math.floor(r()*p.length)][0];};
+const sjCan=()=>new Set(Object.keys(J.ch).flatMap(id=>chr(id).ab.filter(x=>x[3]&&x[0]<=A(id)).flatMap(x=>x[3])));
 const ART={hush:1},STG=[1,3,5,7,9],MCK="sojourn-mc-art";
 const stg=a=>STG.filter(s=>s<=a).pop();
 function mcArt(){try{return JSON.parse(localStorage.getItem(MCK)||"null");}catch(e){return null;}}
@@ -840,61 +868,95 @@ function mcUpload(file){const img=new Image(),u=URL.createObjectURL(file);
   try{localStorage.setItem(MCK,JSON.stringify({f:cut(600,900,fx,fy,fw,fh),t:cut(256,256,fx+(fw-q)/2,fy+fh*.03,q,q)}));msg("Portrait saved.");}catch(e){msg("That image could not be saved.");}
   URL.revokeObjectURL(u);sjRender();};
  img.onerror=()=>msg("That file could not be read as an image.");img.src=u;}
-const sjFresh=()=>({v:1,bank:0,glam:0,day:0,seed:Math.floor(Math.random()*1e9),cp:0,ch:{mc:{xp:0,r:1}},offers:[],act:[],log:[]});
-function sjLoad(){try{J=Object.assign(sjFresh(),JSON.parse(localStorage.getItem(SJK)||"{}"));}catch(e){J=sjFresh();}}
+const sjFresh=()=>({v:1,tr:[],tn:0,mag:0,pl:{},seen:{},name:"",bank:0,glam:0,day:0,seed:Math.floor(Math.random()*1e9),cp:0,ch:{mc:{xp:0,r:1}},offers:[],act:[],log:[]});
+function sjLoad(){try{J=Object.assign(sjFresh(),JSON.parse((localStorage.getItem(SJK)||"{}").replace(/plakka/g,"saskia")));}catch(e){J=sjFresh();}if(J.name)CH[0].n=J.name;}
 function sjSave(){try{localStorage.setItem(SJK,JSON.stringify(J));}catch(e){}}
 const today=()=>{const d=new Date();return Math.floor((d-d.getTimezoneOffset()*6e4)/864e5);};
 const rng=s=>()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};
-const chr=id=>CH.find(c=>c.id==id),A=id=>att(J.ch[id].xp),has=(id,n)=>J.ch[id]&&A(id)>=n,sjBusy=()=>J.act.flatMap(m=>m.who);
-function gen(d){const r=rng(J.seed+d*7919),as=Object.keys(J.ch).map(A),cap=J.cp<CP.length?CP[J.cp].L:10;
+const chr=id=>CH.find(c=>c.id==id),A=id=>att((J.ch[id]||{xp:0}).xp),has=(id,n)=>J.ch[id]&&A(id)>=n,sjBusy=()=>{const c={};J.act.forEach(m=>m.who.forEach(x=>c[x]=(c[x]||0)+1));return Object.keys(c).filter(x=>c[x]>=(trK(x)=="earring"?2:1));};
+function gen(d,n,ex){const id0=ex?"x"+(J.tn=(J.tn||0)+1):"o"+d,r=rng(J.seed+d*7919+(ex?J.tn:0)),as=Object.keys(J.ch).map(A),cap=J.cp<CP.length?CP[J.cp].L:10;
  const lo=Math.max(1,Math.min(...as)-1),hi=Math.max(lo,Math.min(Math.max(...as)+1,cap));
- for(let i=0;i<4+(has("nim",8)?1:0);i++){const L=lo+Math.floor(r()*(hi-lo+1)),sm=r()<.65,pool=Object.keys(TH).filter(t=>TH[t][1]<=L),t=[];
-  let k=sm?Math.floor(r()*2):1+Math.floor(r()*2);while(k-->0&&pool.length)t.push(pool.splice(Math.floor(r()*pool.length),1)[0]);
-  J.offers.push({id:"o"+d+"-"+i,n:TITLES2[Math.floor(r()*TITLES2.length)],L,s:sm?1:2,B:sm?100+50*L:200+100*L,t,g:(sm?4:8)*L,exp:d+(sm?1+Math.floor(r()*2):2+Math.floor(r()*3))});}}
+ for(let i=0;i<(n||4+(has("rube",8)?1:0));i++){const L=lo+Math.floor(r()*(hi-lo+1)),sm=r()<.65,pool=Object.keys(TH).filter(t=>TH[t][1]<=L),t=[],mx=L<2?0:L<4?1:L<7?2:3,can=sjCan();
+  let k=mx?(sm?Math.floor(r()*(mx+1)):Math.min(mx,1+Math.floor(r()*mx))):0;
+  while(k-->0&&pool.length){const g=pool.filter(x=>can.has(x)),src=g.length&&r()<.75?g:pool;t.push(pool.splice(pool.indexOf(src[Math.floor(r()*src.length)]),1)[0]);}
+  J.offers.push({id:id0+"-"+i,ex:ex?1:0,tr:rollTr(r,L,sm,J.mag?.2:0),n:TITLES2[Math.floor(r()*TITLES2.length)],L,s:sm?1:2,B:sm?100+50*L:200+100*L,t,g:(sm?4:8)*L,exp:ex?1e9:d+(sm?1+Math.floor(r()*2):2+Math.floor(r()*3))});}}
 function tick(){const d=today();if(!J.day){J.day=d;gen(d);sjSave();return;}const n=d-J.day;if(n<=0)return;
- for(let i=1;i<=n;i++){J.bank=Math.floor(J.bank*.85);if(n-i<7)gen(J.day+i);}J.day=d;J.offers=J.offers.filter(o=>o.exp>d);sjSave();}
+ for(let i=1;i<=n;i++){J.bank=Math.floor(J.bank*.85);if(n-i<7)gen(J.day+i);}J.day=d;J.mag=0;J.offers=J.offers.filter(o=>o.exp>d);sjSave();}
 const cpO=()=>J.cp<CP.length&&!J.act.some(m=>m.cp)?Object.assign({id:"cp"+J.cp,cp:1,g:50*CP[J.cp].L,exp:1e9},CP[J.cp]):null;
-function calc(o,who){const mc=who.includes("mc"),cs=[],f={};let pw=0;
- who.forEach(id=>{const a=A(id);pw+=(a+(id=="mc"?1:mc&&A("mc")>=10?1:0))*J.ch[id].r;chr(id).ab.forEach(x=>{if(x[0]<=a){f[x[1]]=1;if(x[3])cs.push(...x[3]);}});});
+function calc(o,who){const mc=who.includes("mc"),cs=[],f={},tk=who.map(trK).filter(Boolean),has=k=>tk.includes(k),bA=Math.max(0,...who.filter(id=>trK(id)=="belt").map(A));let pw=0;
+ who.forEach(id=>{const a=A(id),k=trK(id);pw+=(a+(id=="mc"?1:mc&&A("mc")>=10?1:0)+(k=="crown"?1:0)+(k!="belt"&&bA>a?1:0))*(J.ch[id].r+(k=="rose"?1:0));
+  chr(id).ab.forEach(x=>{if(x[0]<=a){f[x[1]]=1;if(x[3])cs.push(...x[3]);}});if(k)cs.push(...TRD[k].c);});
  pw/=o.s;const un=[];o.t.forEach(t=>{const i=cs.indexOf(t);if(i>=0)cs.splice(i,1);else un.push(t);});
- const ps=un.map(t=>TH[t][0]).sort((a,b)=>b-a);if(f.Wish&&ps.length)ps.shift();if(f["Bramble Bulwark"]&&ps.length)ps[0]/=2;
- let pen=ps.reduce((a,b)=>a+b,0);const will=mc&&f.Willpower;if(will)pen/=2;
- const base=o.B*o.L*o.L/(pw||1e-9),k=f.Treestride?.75:1;
- return{pw,un,eff:pw?Math.ceil(base*(1+pen)*k):Infinity,pool:Math.floor(Math.min(base,o.B)*(will?1+pen:1)*k)};}
-function finish(m){const el=m.who.filter(id=>A(id)<=m.L+2),lead=m.who.includes("mc")&&A("mc")>=7&&el.length,sh=m.pool/(lead?el.length:m.who.length),out=[];
- el.forEach(id=>{const a0=A(id),x=Math.floor(sh*(id=="rube"&&a0>=8?1.5:1));J.ch[id].xp+=x;out.push(chr(id).n+" +"+x+" XP"+(A(id)>a0?", Attunement "+A(id):""));});
- const g=Math.floor(m.g*(m.who.includes("hush")&&A("hush")>=8?1.5:1));J.glam+=g;
+ if(has("bell")&&un.length)un.splice([...o.id].reduce((x,c)=>x+c.charCodeAt(0),0)%un.length,1);
+ const ps=un.map(t=>TH[t][0]).sort((a,b)=>b-a);if(f.Wish&&ps.length)ps.shift();
+ if(has("nail")){const i=ps.indexOf(10);if(i>=0)ps[i]/=2;}
+ for(let n=(f["Bramble Bulwark"]?1:0)+(has("clover")?1:0);n>0&&ps.length;n--){ps.sort((a,b)=>b-a);ps[0]/=2;}
+ let pen=ps.reduce((a,b)=>a+b,0);const will=mc&&f.Willpower;if(will||has("tiara"))pen/=2;
+ const base=o.B*o.L*o.L/(pw||1e-9),k=(f.Treestride?.75:1)*(has("laces")?.85:1)*(has("hat")?1.25:1);
+ return{pw,un,eff:pw?Math.ceil(base*(1+pen)*k):Infinity,pool:Math.floor(Math.min(base,o.B)*(will?1+pen:1)*(f.Treestride?.75:1)*(has("laces")?.85:1)),
+  fx:{gm:(has("jar")?1.25:1)*(has("hat")?2:1),pr:who.filter(id=>trK(id)=="primrose"),pot:who.filter(id=>trK(id)=="potion"),comp:has("compass"),mag:has("magpie")}};}
+function finish(m){const fx=m.fx||{},el=m.who.filter(id=>A(id)<=m.L+2||(fx.pot||[]).includes(id)),lead=m.who.includes("mc")&&A("mc")>=7&&el.length,sh=m.pool/(lead?el.length:m.who.length),out=[];
+ el.forEach(id=>{const a0=A(id),x=Math.floor(sh*(id=="nim"&&a0>=8?1.5:1)*((fx.pr||[]).includes(id)?1.5:1));J.ch[id].xp+=x;out.push(chr(id).n+" +"+x+" XP"+(A(id)>a0?", Attunement "+A(id):""));});
+ const g=Math.floor(m.g*(m.who.includes("hush")&&A("hush")>=8?1.5:1)*(fx.gm||1));J.glam+=g;
  let t=m.n+" complete: "+(out.join("; ")||"no XP")+"; +"+g+" Glamour.";
+ const got=[m.tr];if(m.who.includes("saskia")&&A("saskia")>=8&&Math.random()<.25){const p=TRS.filter(x=>x[2]!="R"&&!x[5]);got.push(p[Math.floor(Math.random()*p.length)][0]);}
+ got.filter(Boolean).forEach(k=>{giveTr(k);t+=" Found: "+TRD[k].n+".";});
+ if(fx.comp)gen(J.day,1,1);if(fx.mag)J.mag=1;
  if(m.cp){const c=CP[J.cp];(c.j||[]).forEach(id=>{J.ch[id]={xp:THR[c.L],r:c.L};});if(c.j)t+=" "+c.j.map(x=>chr(x).n).join(" and ")+" join the party.";J.cp++;}
- J.act=J.act.filter(x=>x!==m);J.log.unshift(t);J.log.length=Math.min(J.log.length,40);msg(t);}
-const thH=(o,un)=>o.t.map(t=>`<span class="th ${un?(un.includes(t)?"no":"ok"):""}">${t} +${TH[t][0]*100}%</span>`).join("")||'<span class="small">No threats</span>';
+ J.act=J.act.filter(x=>x!==m);J.log.unshift(t);J.log.length=Math.min(J.log.length,40);msg(t);if(m.cp)playScene(m.id+":done");}
+const thH=(o,un)=>o.t.map(t=>thI(t,un?(un.includes(t)?"no":"ok"):"",1)).join("")||'<span class="small">No threats</span>';
 function offerH(o){const b=sjBusy(),fr=Object.keys(J.ch).filter(id=>!b.includes(id)),s=sel[o.id]||(sel[o.id]=[]),who=[...new Set(s.filter(Boolean))],c=who.length?calc(o,who):null,e=o.exp-J.day;
- let h=`<div class="card${o.cp?" cpc":""}"><h3>${o.cp?"Checkpoint: ":""}${esc(o.n)}</h3><p class="small">Level ${o.L} · ${o.s} slot${o.s>1?"s":""} · baseline ${o.B} · ${o.g} Glamour${o.j?" · "+o.j.map(x=>chr(x).n).join(" and ")+" join":""}${o.cp?"":" · expires in "+e+" day"+(e>1?"s":"")}</p><p>${thH(o,c&&c.un)}</p><div class="row">`;
- for(let i=0;i<o.s;i++)h+=`<select data-o="${o.id}" data-i="${i}"><option value="">Empty slot</option>${fr.filter(id=>id==s[i]||!s.includes(id)).map(id=>`<option value="${id}"${s[i]==id?" selected":""}>${chr(id).n} (A${A(id)} R${J.ch[id].r})</option>`).join("")}</select>`;
- h+="</div>";if(c)h+=`<p class="small">${who.map(tn).join("")}Party power ${c.pw.toFixed(1)} · effort <b>${c.eff}</b> kcal · XP pool ${c.pool}</p><div class="row"><button data-a="send" data-o="${o.id}">Send</button></div>`;return h+"</div>";}
+ let h=`<div class="card${o.cp?" cpc":""}"><h3>${o.cp?"Checkpoint: ":""}${esc(o.n)}</h3><p class="small">Level ${o.L} · ${o.s} slot${o.s>1?"s":""} · baseline ${o.B} · ${o.g} Glamour${o.tr?" · "+TRD[o.tr].n+" ("+RAR[TRD[o.tr].r]+")":""}${o.j?" · "+o.j.map(x=>chr(x).n).join(" and ")+" join":""}${o.cp||o.ex?"":" · expires in "+e+" day"+(e>1?"s":"")}</p><p>${thH(o,c&&c.un)}</p><div class="row">`;
+ for(let i=0;i<o.s;i++)h+=`<button class="bare slot" data-a="slot" data-o="${o.id}" data-i="${i}" aria-label="Choose a character">${s[i]?tn(s[i]):'<span class="tn empty"></span>'}</button>`;
+ h+="</div>";if(c)h+=`<p class="small">Party power ${c.pw.toFixed(1)} · effort <b>${c.eff}</b> kcal · XP pool ${c.pool}</p><div class="row"><button data-a="send" data-o="${o.id}">Send</button></div>`;return h+"</div>";}
 const actH=m=>`<div class="card"><h3>${esc(m.n)}</h3><p class="small">${m.who.map(tn).join("")}Level ${m.L} · ${m.who.map(x=>chr(x).n).join(", ")} · XP pool ${m.pool}</p><div class="bar"><i style="width:${m.paid/m.eff*100}%"></i></div><p class="small">${m.paid} / ${m.eff} kcal</p><div class="row"><input type="number" min="1" id="amt-${m.id}" value="${Math.min(m.eff-m.paid,J.bank)}"><button data-a="spend" data-o="${m.id}"${J.bank?"":" disabled"}>Spend</button><button class="quiet" data-a="cancel" data-o="${m.id}">Cancel</button></div></div>`;
-function chH(id){const c=chr(id),j=J.ch[id],a=A(id),k=10*(j.r+1);
- return `<div class="card"><h3>${tn(id)}${c.n}${c.d?` <span class="small">· ${c.d}</span>`:""}${sjBusy().includes(id)?' <span class="small">· away</span>':""}</h3><p class="small">Attunement ${a}${a<10?` (${THR[a+1]-j.xp} XP to next)`:""} · Radiance ${j.r} · power ${a*j.r}</p><ul>${c.ab.map(x=>`<li class="small${x[0]>a?" lock":""}">${x[0]} · ${x[1]}: ${x[3]?"counters "+x[3].join(", "):x[2]}</li>`).join("")}</ul>${art(id)?`<details><summary class="small">Portrait</summary><img class="pt" src="${art(id)}" alt="${c.n}"></details>`:""}${id=="mc"?`<div class="row"><label class="up">${mcArt()?"Change":"Upload"} your portrait<input type="file" accept="image/*" id="mcFile" hidden></label>${mcArt()?'<button class="quiet" data-a="mcdel">Remove</button>':""}</div>`:""}${j.r<10?`<button class="ghost" data-a="raise" data-o="${id}"${J.glam>=k?"":" disabled"}>Raise Radiance (${k} Glamour)</button>`:""}</div>`;}
+function renderMod(){const el=$("#mod");if(!M){el.hidden=true;return;}let h="";
+ if(M.t=="scn"){const sc=SC[M.k],ln=sc.lines[M.i],st=stage(sc.lines,M.i),tx=esc((ln.t||"").replace(/\{mc\}/g,CH[0].n)),cur=ln.s,sp=id=>id?`<div class="sp${id==cur?" on":""}">${tn(id)}<span class="small">${chr(id).n}</span></div>`:'<div class="sp"></div>';
+  el.innerHTML=`<div class="mb"><div class="dlg"><div class="stage">${sp(st[0])}${sp(st[1])}</div>`+(ln.ask?`<div class="box"><p>${tx}</p><input type="text" id="nmIn" maxlength="20" placeholder="Your callsign"><button data-a="nm">That’s me</button></div>`:`<button class="bare box" data-a="adv"><b>${cur?chr(cur).n:""}</b><p class="${cur?"":"nar"}">${tx}</p><span class="small">tap to continue</span></button>`)+`<button class="quiet" data-a="skip">Skip</button></div></div>`;el.hidden=false;return;}
+ if(M.t=="thr"){const t=M.x,by=[];Object.keys(J.ch).forEach(id=>chr(id).ab.forEach(x=>{if(x[3]&&x[3].includes(t)&&x[0]<=A(id))by.push(chr(id).n+" ("+x[1]+")");}));
+  h=`<div class="mh">${thI(t,"")}<h3>${t}</h3></div><p>${TD[t]}</p><p class="small">Penalty if uncountered: +${TH[t][0]*100}%</p><p class="small">${by.length?"Your party can counter this: "+by.join(", "):"No one in your party can counter this yet."}</p>`;}
+ else if(M.t=="slot"){const s=sel[M.o]||[],b=sjBusy();h="<h3>Send who?</h3><div class=\"grid\">"+Object.keys(J.ch).filter(id=>!b.includes(id)&&(id==s[M.i]||!s.includes(id))).map(id=>`<button class="bare pk" data-a="pick" data-c="${id}">${tn(id)}<span class="small">${chr(id).n}</span></button>`).join("")+`<button class="bare pk" data-a="pick" data-c=""><span class="tn empty"></span><span class="small">Empty</span></button></div>`;}
+ else if(M.t=="tr"){const id=M.x;h=`<h3>${chr(id).n}: trinket</h3>`+(J.tr.length?J.tr.map(t=>{const d=TRD[t.k];return `<div class="card"><div class="mh">${tri(t.k)}<b>${d.n}</b></div><p class="small">${RAR[d.r]}${t.on?" · carried by "+chr(t.on).n:""}. ${d.d}</p><button class="ghost" data-a="eq" data-o="${t.i}"${t.on==id?" disabled":""}>${t.on==id?"Equipped":"Equip"}</button></div>`;}).join(""):"<p>You have no trinkets yet. Missions sometimes reward them.</p>")+(trK(id)?`<button class="quiet" data-a="uneq" data-o="${id}">Remove trinket</button>`:"")+`<button class="quiet" data-a="chr" data-o="${id}">Back</button>`;}
+ else{const id=M.x,c=chr(id),j=J.ch[id],a=A(id),k=10*(j.r+1),p=art(id);
+  h=`${p?`<img class="pt" src="${p}" alt="${c.n}">`:""}<h3>${c.n}</h3><p>${DESC[id]}</p><p class="small">Attunement ${a}${a<10?` (${THR[a+1]-j.xp} XP to next)`:""} · Radiance ${j.r} · power ${a*j.r}</p><ul>${c.ab.map(x=>x[0]<=a?`<li class="small">${x[0]} · <b>${x[1]}</b>: ${x[3]?"counters "+x[3].join(", "):x[2]}</li>`:`<li class="small lock">${x[0]} · ???</li>`).join("")}</ul><p class="small">Trinket: ${trK(id)?TRD[trK(id)].n:"none"}</p><button class="ghost" data-a="trm" data-o="${id}">Trinket…</button> ${j.r<10?`<button class="ghost" data-a="raise" data-o="${id}"${J.glam>=k?"":" disabled"}>Raise Radiance (${k} Glamour)</button>`:""}${id=="mc"?`<div class="row"><input type="text" id="nmIn2" maxlength="20" placeholder="Callsign" value="${esc(J.name||"")}"><button class="ghost" data-a="nm2">Save callsign</button></div><div class="row"><label class="up">${mcArt()?"Change":"Upload"} your portrait<input type="file" accept="image/*" id="mcFile" hidden></label>${mcArt()?'<button class="quiet" data-a="mcdel">Remove</button>':""}</div>`:""}`;}
+ el.innerHTML=`<div class="mb"><button class="quiet x" data-a="x">Close</button>${h}</div>`;el.hidden=false;}
+function sjStory(){const sk=Object.keys(SC).filter(k=>J.seen[k]||+k.slice(2,3)<J.cp);return sk.length?"<details><summary>Story so far</summary><div class=\"row\">"+sk.map(k=>`<button class="ghost" data-a="rep" data-o="${k}">${esc(SC[k].title)}</button>`).join("")+"</div></details>":"";}
 function sjRender(){tick();document.documentElement.style.setProperty("--sun",.06+J.cp*.09);const cp=cpO();
  let h=`<h2>The mission table</h2><p><b>${J.bank}</b> kcal banked (loses 15% each day) · <b>${J.glam}</b> Glamour</p>`;
  if(J.act.length)h+="<h3>Under way</h3>"+J.act.map(actH).join("");
  h+="<h3>The board</h3>"+(cp?offerH(cp):J.cp>=CP.length&&!J.act.some(m=>m.cp)?'<div class="card cpc"><h3>The Revel of the Winter Sun</h3><p class="small">The spire waits. The finale arrives in a later build.</p></div>':"")+J.offers.map(offerH).join("");
- h+="<h3>The party</h3>"+Object.keys(J.ch).map(chH).join("");
+ const pl=PL.filter(p=>(p.minCp||0)<=J.cp&&(!J.pl[p.id]||(p.days&&J.day-J.pl[p.id]>=p.days)));
+ if(pl.length)h+="<h3>Pledges</h3>"+pl.map(p=>`<div class="card"><h3>${esc(p.n)}</h3><p>${esc(p.desc||"")}</p><p class="small">Reward: ${[p.glam?p.glam+" Glamour":"",p.note||""].filter(Boolean).map(esc).join(" · ")}</p><div class="row"><button data-a="pl" data-o="${p.id}">I have done what was asked</button></div></div>`).join("");
+ h+="<h3>The party</h3><div class=\"row\">"+Object.keys(J.ch).map(id=>`<button class="bare chb" data-a="chr" data-o="${id}">${tn(id)}<span class="small">${chr(id).n}${sjBusy().includes(id)?" · away":""}</span></button>`).join("")+"</div>";
  if(J.log.length)h+="<details><summary>Recent</summary><ul>"+J.log.slice(0,12).map(x=>"<li class='small'>"+esc(x)+"</li>").join("")+"</ul></details>";
- $("#sj").innerHTML=h+'<div class="row"><button class="quiet" data-a="bk">Copy Sojourn backup</button><button class="quiet" data-a="rs">Restore Sojourn backup</button></div>';}
+ $("#sj").innerHTML=h+sjStory()+'<div class="row"><button class="quiet" data-a="bk">Copy Sojourn backup</button><button class="quiet" data-a="rs">Restore Sojourn backup</button></div>';renderMod();}
 function award(x){x=Math.round(x);J.bank+=x;sjSave();return " "+x+" kcal banked for the mission table.";}
-function renderHeader(){$("#rank").textContent=LIGHT[Math.min(J.cp,5)]+" · "+J.cp+" of 5 checkpoints";$("#fill").style.width=J.cp*20+"%";$("#xpline").textContent=J.bank+" kcal banked · "+J.glam+" Glamour";}
-$("#sj").addEventListener("change",e=>{if(e.target.id=="mcFile"&&e.target.files[0])return mcUpload(e.target.files[0]);const d=e.target.dataset;if(d.i!=null){(sel[d.o]=sel[d.o]||[])[+d.i]=e.target.value;sjRender();}});
-$("#sj").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const a=b.dataset.a,id=b.dataset.o,m=J.act.find(x=>x.id==id);
- if(a=="send"){const o=id.startsWith("cp")?cpO():J.offers.find(x=>x.id==id),who=[...new Set((sel[id]||[]).filter(Boolean))];if(!o||!who.length)return;const c=calc(o,who);if(!isFinite(c.eff))return;J.act.push(Object.assign({},o,{who,eff:c.eff,pool:c.pool,paid:0}));J.offers=J.offers.filter(x=>x!==o);delete sel[id];msg(o.n+" claimed.");}
+function renderHeader(){$("#rank").textContent=LIGHT[Math.min(J.cp,5)];$("#xpline").textContent=J.bank+" kcal banked · "+J.glam+" Glamour";}
+$("#mod").addEventListener("change",e=>{if(e.target.id=="mcFile"&&e.target.files[0])mcUpload(e.target.files[0]);});
+const onClick=e=>{if(e.target.id=="mod"){if(M&&M.t=="scn")return;M=null;return sjRender();}const b=e.target.closest("button");if(!b)return;const a=b.dataset.a,id=b.dataset.o,m=J.act.find(x=>x.id==id);
+ if(a=="send"){const o=id.startsWith("cp")?cpO():J.offers.find(x=>x.id==id),who=[...new Set((sel[id]||[]).filter(Boolean))];if(!o||!who.length)return;const c=calc(o,who);if(!isFinite(c.eff))return;J.act.push(Object.assign({},o,{who,eff:c.eff,pool:c.pool,paid:0,fx:c.fx}));J.offers=J.offers.filter(x=>x!==o&&!x.ex);delete sel[id];msg(o.n+" claimed.");if(o.cp)playScene(o.id+":start");}
  else if(a=="spend"&&m){const v=Math.min(Math.floor(+$("#amt-"+id).value||0),J.bank,m.eff-m.paid);if(v>0){J.bank-=v;m.paid+=v;if(m.paid>=m.eff)finish(m);}}
- else if(a=="cancel"&&m&&confirm("Cancel this mission? Calories already spent on it are lost.")){J.act=J.act.filter(x=>x!==m);if(!m.cp&&m.exp>J.day){const{who,eff,pool,paid,...o}=m;J.offers.push(o);}}
+ else if(a=="cancel"&&m&&confirm("Cancel this mission? Calories already spent on it are lost.")){J.act=J.act.filter(x=>x!==m);if(!m.cp&&m.exp>J.day){const{who,eff,pool,paid,fx,...o}=m;J.offers.push(o);}}
  else if(a=="raise"){const c=J.ch[id],k=10*(c.r+1);if(c.r<10&&J.glam>=k){J.glam-=k;c.r++;msg(chr(id).n+" reaches Radiance "+c.r+".");}}
  else if(a=="mcdel"){localStorage.removeItem(MCK);}
+ else if(a=="adv"){const sc=SC[M.k];M.i++;while(sc.lines[M.i]&&sc.lines[M.i].ask&&J.name)M.i++;if(M.i>=sc.lines.length)M=null;}
+ else if(a=="skip"){const sc=SC[M.k],q=sc.lines.findIndex(l=>l.ask);if(q>=0&&!J.name&&M.i<q)M.i=q;else M=null;}
+ else if(a=="nm"||a=="nm2"){const v=($(a=="nm"?"#nmIn":"#nmIn2").value||"").trim().slice(0,20);if(!v)return;J.name=v;CH[0].n=v;if(a=="nm")M.i++;}
+ else if(a=="rep"){M={t:"scn",k:id,i:0};}
+ else if(a=="trm"){M={t:"tr",x:id};}
+ else if(a=="eq"){const t=J.tr.find(x=>x.i==id);if(t){J.tr.forEach(x=>{if(x.on==M.x)x.on=null;});t.on=M.x;}}
+ else if(a=="uneq"){J.tr.forEach(x=>{if(x.on==id)x.on=null;});}
+ else if(a=="thr"){M={t:"thr",x:b.dataset.t};}
+ else if(a=="slot"){M={t:"slot",o:id,i:+b.dataset.i};}
+ else if(a=="pick"){(sel[M.o]=sel[M.o]||[])[M.i]=b.dataset.c;M=null;}
+ else if(a=="chr"){M={t:"chr",x:id};}
+ else if(a=="x"){M=null;}
+ else if(a=="pl"){const p=PL.find(x=>x.id==id);if(p&&confirm("Have you really done what was asked?")){J.pl[p.id]=J.day;J.glam+=p.glam||0;const t="Pledge kept: "+p.n+"."+(p.glam?" +"+p.glam+" Glamour.":"")+(p.note?" "+p.note:"");J.log.unshift(t);msg(t);}}
  else if(a=="bk"){navigator.clipboard.writeText(JSON.stringify(J)).then(()=>msg("Sojourn backup copied. Paste it somewhere safe."),()=>msg("Copy failed."));}
- else if(a=="rs"){const t=prompt("Paste a Sojourn backup:");if(t)try{J=Object.assign(sjFresh(),JSON.parse(t));msg("Sojourn restored.");}catch(err){msg("That backup could not be read.");}}
- sjSave();sjRender();});
-sjLoad();const wqRender=render;render=function(){wqRender();sjRender();};render();
+ else if(a=="rs"){const t=prompt("Paste a Sojourn backup:");if(t)try{J=Object.assign(sjFresh(),JSON.parse(t));if(J.name)CH[0].n=J.name;msg("Sojourn restored.");}catch(err){msg("That backup could not be read.");}}
+ sjSave();sjRender();};
+$("#sj").addEventListener("click",onClick);$("#mod").addEventListener("click",onClick);
+sjLoad();fetch("data/scenes.json").then(r=>r.ok?r.json():{}).then(d=>{SC=d||{};sjRender();}).catch(()=>{});fetch("data/pledges.json").then(r=>r.ok?r.json():[]).then(d=>{PL=Array.isArray(d)?d:[];sjRender();}).catch(()=>{});const wqRender=render;render=function(){wqRender();sjRender();};render();
 </script>
 </body>
 </html>
