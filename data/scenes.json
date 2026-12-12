@@ -1,0 +1,396 @@
+{
+ "cp0:done": {
+  "title": "Tracks in the Dark",
+  "lines": [
+   {
+    "s": null,
+    "t": "Somewhere past the last lantern of the real world, the sky simply stopped. There are no stars here, only a darkness like wet velvet, and trees that lean in to listen."
+   },
+   {
+    "s": null,
+    "t": "You don’t remember walking in. You woke this morning certain of one thing, and that certainty is all that is keeping your feet moving."
+   },
+   {
+    "s": null,
+    "t": "Then, in the mud, tracks: one set of boots, fresh, heading the way you were already going. It is the closest thing to a trail you have found."
+   },
+   {
+    "s": null,
+    "t": "You follow them for what feels like an hour. Slowly you notice that the forest has gone quiet. Then, somewhere behind you, something giggles."
+   },
+   {
+    "s": null,
+    "t": "It is a soft, delighted sound, and wrong in a way you can’t name. You walk faster. The giggling keeps pace."
+   },
+   {
+    "s": null,
+    "t": "You run. Branches whip your face. The giggling becomes a chorus."
+   },
+   {
+    "s": null,
+    "t": "The trees end at the lip of a ravine. There is nowhere left to go."
+   },
+   {
+    "s": null,
+    "t": "Behind you, something long and pale slides out of the dark: a snake as thick as a man, covered from tip to tail in mouths. Hundreds of them, all fanged, all giggling at once."
+   },
+   {
+    "s": null,
+    "t": "It rears up. Something drops from the branches overhead, silent as a falling leaf."
+   },
+   {
+    "s": null,
+    "t": "A flash of steel. A wet crunch. The giggling stops all at once."
+   },
+   {
+    "s": null,
+    "t": "A figure stands over the coils, wiping a butterfly knife clean. Dreadlocks, a red bandana, and a look that takes you in from head to boots."
+   },
+   {
+    "s": "hush",
+    "t": "I was waiting to ambush you. But you’re the most harmless-looking thing I’ve seen in these woods. Why are you following me?"
+   },
+   {
+    "s": "mc",
+    "t": "This is going to sound ridiculous, but I woke up today certain that my soulmate is being held somewhere in this place… I didn’t even know I had a soulmate yesterday. I got lost in the dark, and your tracks were the closest thing to a trail I could find."
+   },
+   {
+    "s": "hush",
+    "t": "…Damn. Same."
+   },
+   {
+    "s": null,
+    "t": "For a moment the only sound is wind in the ravine. Hush looks at you differently now: not kinder, exactly, but less sharp."
+   },
+   {
+    "s": "hush",
+    "t": "Well. I’m headed for that glow on the horizon."
+   },
+   {
+    "s": null,
+    "t": "You look. Far off, past the black trees, there is a wan smear of pale gold, as though the sky were trying to remember what a sun looks like."
+   },
+   {
+    "s": "hush",
+    "t": "I guess you can tag along. Maybe I can use you as bait."
+   },
+   {
+    "s": "mc",
+    "t": "I could use the company. I’m…"
+   },
+   {
+    "s": "hush",
+    "t": "Don’t. If half of what I know about the Feywild is true, you never give anything here your real name."
+   },
+   {
+    "s": "hush",
+    "t": "You can call me Hush. I’m not much of a talker."
+   },
+   {
+    "s": "mc",
+    "t": "Alright, then. I guess call me…",
+    "ask": 1
+   },
+   {
+    "s": "hush",
+    "t": "{mc}. Fine. Keep up, {mc}, and try not to look tasty."
+   },
+   {
+    "s": null,
+    "t": "Together you step over the coils and into the dark, toward the pale light."
+   }
+  ]
+ },
+ "cp1:start": {
+  "title": "Under Siege",
+  "lines": [
+   {
+    "s": null,
+    "t": "The glow Hush has been steering by turns out to be lanterns: dozens of them, strung across a ruined stone hall. A ring of small, hissing fey presses in around it."
+   },
+   {
+    "s": "hush",
+    "t": "A siege. Somebody out here wants in, and somebody in there really doesn’t want to be gotten."
+   },
+   {
+    "s": null,
+    "t": "Through a broken window you glimpse them: a tall, ink-stained man hurling a heavy book at the nearest attacker, and beside him a woman in battered plate, hammering a doorway shut with her shield."
+   },
+   {
+    "s": "rube",
+    "t": "I said the THIRD ward, Nim! The third!"
+   },
+   {
+    "s": "nim",
+    "t": "I heard you the first four times!"
+   },
+   {
+    "s": "hush",
+    "t": "They’re not the Jester’s. Her people don’t argue."
+   },
+   {
+    "s": "mc",
+    "t": "We can’t just watch. They’re fighting for their lives."
+   },
+   {
+    "s": "hush",
+    "t": "Everything in this place is fighting for its life. Doesn’t make it our problem."
+   },
+   {
+    "s": "mc",
+    "t": "If they know anything about this place, we’ll need them. And if they don’t, I still can’t walk past."
+   },
+   {
+    "s": "hush",
+    "t": "…I hate that I’m going to say yes. Stay behind me. If I tell you to run, run."
+   },
+   {
+    "s": null,
+    "t": "You draw a breath, and step into the lantern light."
+   }
+  ]
+ },
+ "cp1:done": {
+  "title": "Glamour",
+  "lines": [
+   {
+    "s": null,
+    "t": "The last of the besiegers dissolves into silvery mist. The hall falls quiet, and the two survivors are breathing hard."
+   },
+   {
+    "s": "nim",
+    "t": "I am Nim. That was either very brave or very foolish, and I’ll decide which when I’ve stopped shaking."
+   },
+   {
+    "s": "rube",
+    "t": "Rube. Professor, formerly of somewhere with fewer teeth. You have my gratitude, and also: please, nobody touch the mist."
+   },
+   {
+    "s": "hush",
+    "t": "Why not? It’s pretty."
+   },
+   {
+    "s": "rube",
+    "t": "Because it is the most valuable thing in this forest. It’s called glamour."
+   },
+   {
+    "s": null,
+    "t": "He holds out a hand. The silver mist gathers above the fallen and drifts toward him, as if called."
+   },
+   {
+    "s": "rube",
+    "t": "Glamour is the raw magic of the Feywild. The Jester has been drawing all of it up to her throne and handing it out as favors to her vassals. That is why her creatures are so strong, and why every one of them is carrying so much."
+   },
+   {
+    "s": "nim",
+    "t": "When one falls, the glamour it was holding comes loose. Most of it is lost to the dark. Rube worked out how to catch it."
+   },
+   {
+    "s": "rube",
+    "t": "A little tuning, a little stolen lantern-wire, and it can be drawn into a person. Fused with the soul, if they are willing. Those who take it in don’t only grow stronger. They grow into something the Court cannot easily command."
+   },
+   {
+    "s": "hush",
+    "t": "So we win a fight, and we get stronger from the leftovers."
+   },
+   {
+    "s": "nim",
+    "t": "In a manner of speaking. Every deed you finish out here gathers a little glamour. Spend it, and the power in you grows."
+   },
+   {
+    "s": "mc",
+    "t": "And the fighting itself? Doesn’t that make us stronger too?"
+   },
+   {
+    "s": "rube",
+    "t": "Yes, but differently. Think of Attunement as how well you wield what you have, which comes from experience. Radiance is how much of the glamour is in you. Each helps. Together, they multiply."
+   },
+   {
+    "s": "nim",
+    "t": "So don’t pour everything into one of us. We will all need it."
+   },
+   {
+    "s": "nim",
+    "t": "We woke the same way you did, I think. Certain that something precious had been taken."
+   },
+   {
+    "s": "rube",
+    "t": "Then we are headed to the same place."
+   },
+   {
+    "s": "nim",
+    "t": "I’ll carry the shield. He’ll carry the notes."
+   },
+   {
+    "s": "rube",
+    "t": "I resent that. Slightly."
+   },
+   {
+    "s": null,
+    "t": "Rube and Nim join your party."
+   }
+  ]
+ },
+ "cp2:start": {
+  "title": "The Thorn-Bound Wood",
+  "lines": [
+   {
+    "s": null,
+    "t": "The path ends in a wood where nothing is alive except the thorns. They climb every trunk and knit every gap. At the center stands an enormous tree, its bark carved with softly glowing runes, and before it, a hedge of bramble in the shape of a person."
+   },
+   {
+    "s": "hush",
+    "t": "A statue?"
+   },
+   {
+    "s": null,
+    "t": "The hedge turns its head."
+   },
+   {
+    "s": "grolsch",
+    "t": "Stop. The Lady sleeps. None may pass."
+   },
+   {
+    "s": "rube",
+    "t": "Those runes are a binding. Someone has locked someone inside that tree."
+   },
+   {
+    "s": "nim",
+    "t": "Then he is a jailer."
+   },
+   {
+    "s": "rube",
+    "t": "Or a bodyguard. He wears no sigil of the Court, and look at the thorns: they are older than the spell."
+   },
+   {
+    "s": "mc",
+    "t": "We don’t want to hurt her. We want to help."
+   },
+   {
+    "s": "grolsch",
+    "t": "Everyone says."
+   },
+   {
+    "s": null,
+    "t": "The leaves of the great tree stir, though there is no wind."
+   },
+   {
+    "s": "rube",
+    "t": "I can’t get near the trunk while he’s guarding it. The wards would flay me."
+   },
+   {
+    "s": "hush",
+    "t": "So we go through him."
+   },
+   {
+    "s": "nim",
+    "t": "He is protecting a prisoner out of loyalty, not malice. I won’t enjoy this."
+   },
+   {
+    "s": "mc",
+    "t": "Then we do it as gently as we can."
+   },
+   {
+    "s": null,
+    "t": "Brambles uncoil from the ground around you."
+   }
+  ]
+ },
+ "cp2:done": {
+  "title": "The Dryad of the Wood",
+  "lines": [
+   {
+    "s": null,
+    "t": "Grolsch falls to his knees, then collapses in a heap of thorns. The wood is suddenly, deeply quiet."
+   },
+   {
+    "s": "rube",
+    "t": "Third rune, inverted. Fifth, a loop… ah. It isn’t a prison. It’s a transformation wearing a prison’s shape. If I change this one stroke…"
+   },
+   {
+    "s": "nim",
+    "t": "How long?"
+   },
+   {
+    "s": "rube",
+    "t": "Minutes. If nobody talks."
+   },
+   {
+    "s": "hush",
+    "t": "…"
+   },
+   {
+    "s": "nim",
+    "t": "Hush, I wasn’t talking to you."
+   },
+   {
+    "s": null,
+    "t": "Rube’s finger scrapes across the bark. The runes flicker green, then gold, then go out. The tree shivers. Bark folds back like a cloak, and a woman steps out with leaves in her hair."
+   },
+   {
+    "s": "saskia",
+    "t": "Oh, thank the roots. Do you know, I haven’t sneezed in eleven years? It’s awful, being a tree."
+   },
+   {
+    "s": "saskia",
+    "t": "Saskia, dryad, formerly of this wood, which the Jester’s people have been eating for most of a century. Lovely to meet you. You have no idea how rarely I get to say that."
+   },
+   {
+    "s": "hush",
+    "t": "You joke a lot for someone who was just a tree."
+   },
+   {
+    "s": "saskia",
+    "t": "It is that or scream, darling, and trees dislike screaming."
+   },
+   {
+    "s": "saskia",
+    "t": "Oh, Grolsch. You did exactly as I asked, and you’ve made a terrible mess of yourself."
+   },
+   {
+    "s": null,
+    "t": "She kneels by the heap of brambles and presses her palms to the soil. Thorns stir, knit, and rise. Grolsch stands again, as tall as before, and bows his head."
+   },
+   {
+    "s": "grolsch",
+    "t": "Lady. I kept them away."
+   },
+   {
+    "s": "saskia",
+    "t": "You did splendidly, dear. You also tried to kill our new friends, which we will discuss over tea. I’m assuming there will be tea."
+   },
+   {
+    "s": "saskia",
+    "t": "I heard you, you know, through the bark. You are hunting for someone you love. All of you."
+   },
+   {
+    "s": "mc",
+    "t": "How could you possibly—"
+   },
+   {
+    "s": "saskia",
+    "t": "Because it sits on you like a cloak. A true love taken, and a heart that will not quit looking. It does something to a story. Until you find them, yours can only end in tragedy or in success. Never in the middle."
+   },
+   {
+    "s": "hush",
+    "t": "That’s comforting."
+   },
+   {
+    "s": "saskia",
+    "t": "It is, rather! Everyone else here ends in the middle, quietly, in the dark. If I’m honest, I expect yours to end in tragedy. I have watched how the Jester plays. But it’s a better chance than any I’ve had in a century, and I am a creature who has learned to take what she’s offered."
+   },
+   {
+    "s": "nim",
+    "t": "That is the most cheerful thing anyone has said about our odds."
+   },
+   {
+    "s": "saskia",
+    "t": "I try. Now, do you mind terribly if we come along? The Jester’s people have ruined my garden, and I should like to ruin something of hers."
+   },
+   {
+    "s": null,
+    "t": "Saskia and Grolsch join your party."
+   }
+  ]
+ }
+}
