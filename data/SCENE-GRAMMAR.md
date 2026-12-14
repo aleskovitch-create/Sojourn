@@ -19,8 +19,16 @@ Scenes live in the `scene_start` and `scene_done` cells of missions.csv. Separat
 - `rube` : Rube has joined. `rube@4` : joined and Attunement 4 or more.
 - `sent:rube` : Rube is on this mission.
 - `f:HasCursedCookie` : a flag is set. `done:mission-id` : a mission is finished.
-- `has:nail` : you own that trinket (ids: smokebomb, chime, flute, sling, rowan, wings, locket, ioun, phoenix, owl, thread, ribbon, mask, hearth, hag, clover, bell, faces, tiara, nail, crown, rose, primrose, potion, belt, beans, unicorn, sword, jar, hat, laces, earring, compass, magpie).
+- `has:nail` : you own that trinket (ids: smokebomb, chime, flute, sling, rowan, wings, locket, ioun, phoenix, owl, thread, ribbon, mask, hearth, hag, clover, bell, faces, tiara, nail, crown, rose, primrose, potion, belt, beans, unicorn, sword, jar, hat, laces, earring, compass, magpie, lantern).
 - `aff:hush>=3` : bond with a character.
+- `cp<3` : how many checkpoints are done (also `cp>=2`, `cp=4`). The Saskia and Grolsch checkpoint is the third.
+- `beat:watchfulsentries` : this mission had that threat and the party countered it (threat name in lowercase, no spaces). `!beat:...` means it was left uncountered.
 
 ## Flags set so far
-DryadHelped, DryadRefused, UnicornSpared, UnicornKilled, GooseTapestry, HasCursedCookie, LechugasterEaten, WildHuntSurvived, YourMemoryTraded, HushLostMemory, RubeLostMemory, NimLostMemory, GrolschLostMemory, SaskiaLostMemory.
+DryadHelped, DryadRefused, StagSpiritFreed, SoulmatesRevealed (not set by anything yet), UnicornSpared, UnicornKilled, GooseTapestry, HasCursedCookie, LechugasterEaten, WildHuntSurvived, YourMemoryTraded, HushLostMemory, RubeLostMemory, NimLostMemory, GrolschLostMemory, SaskiaLostMemory.
+
+## Mission columns worth knowing
+- `requires_sent` : people who must be sent together, e.g. `hush|mc`. The mission can't be sent until they are all chosen.
+- `requires_flag` : every listed condition must hold for the mission to appear, e.g. `aff:hush>=2|cp<3`.
+- `forced` : yes means it can't be cancelled and doesn't expire, like the Wild Hunt.
+- Threat `Darkness` only appears when a mission lists it. The Everburning Lantern counters it.
