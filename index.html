@@ -909,10 +909,10 @@ const tri=k=>TRART[k]?`<img class="tn" src="assets/trinkets/${k}.webp" alt="">`:
 const rollTr=(r,L,sm,b)=>{if(r()>(sm?.15:.3)+b)return null;const q=r(),rar=L>=6&&q<.1+b?"R":L>=3&&q<.4+b?"U":"C",p=TRS.filter(x=>x[2]==rar&&!x[5]);return p[Math.floor(r()*p.length)][0];};
 const sl_=o=>Math.min(o.s,Object.keys(J.ch).length);
 const sjCan=()=>new Set(Object.keys(J.ch).flatMap(id=>chr(id).ab.filter(x=>x[3]&&x[0]<=A(id)).flatMap(x=>x[3])));
-const ART={hush:1},STG=[1,3,5,7,9],MCK="sojourn-mc-art";
+const ART={hush:1,rube:1,nim:2},STG=[1,3,5,7,9,10],MCK="sojourn-mc-art";
 const stg=a=>STG.filter(s=>s<=a).pop();
 function mcArt(){try{return JSON.parse(localStorage.getItem(MCK)||"null");}catch(e){return null;}}
-function art(id,th){if(id=="mc"){const m=mcArt();return m?(th?m.t:m.f):"";}return ART[id]?`assets/portraits/${id}-${stg(A(id))}${th?"-thumb":""}.webp`:"";}
+function art(id,th){if(id=="mc"){const m=mcArt();return m?(th?m.t:m.f):"";}return ART[id]&&(th||ART[id]<2)?`assets/portraits/${id}-${stg(A(id))}${th?"-thumb":""}.webp`:"";}
 const tn=id=>{const s=art(id,1);return s?`<img class="tn" src="${s}" alt="">`:`<span class="tn ph">${rn(id)[0]}</span>`;};
 function mcUpload(file){const img=new Image(),u=URL.createObjectURL(file);
  img.onload=()=>{const cut=(w,h,sx,sy,sw,sh)=>{const c=document.createElement("canvas");c.width=w;c.height=h;c.getContext("2d").drawImage(img,sx,sy,sw,sh,0,0,w,h);const d=c.toDataURL("image/webp",.8);return d.startsWith("data:image/webp")?d:c.toDataURL("image/jpeg",.8);};
