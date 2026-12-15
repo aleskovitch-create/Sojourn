@@ -151,7 +151,7 @@
   ]
  },
  "cp1:done": {
-  "title": "Glamour",
+  "title": "Radiance",
   "lines": [
    {
     "s": null,
@@ -171,19 +171,19 @@
    },
    {
     "s": "rube",
-    "t": "Because it is the most valuable thing in this forest. It’s called glamour."
+    "t": "Because it is the most valuable thing in this forest. It’s called radiance."
    },
    {
     "s": null,
-    "t": "He holds out a hand. The silver mist gathers above the fallen and drifts toward him, as if called."
+    "t": "He holds out a hand. The silver mist gathers above the fallen and drifts toward him, faintly warm, as if called."
    },
    {
     "s": "rube",
-    "t": "Glamour is the raw magic of the Feywild. The Jester has been drawing all of it up to her throne and handing it out as favors to her vassals. That is why her creatures are so strong, and why every one of them is carrying so much."
+    "t": "Radiance is what is left of the stolen sun. The Jester has been drawing all of it up to her throne and handing it out as favors to her vassals. That is why her creatures are so strong, and why every one of them is carrying so much."
    },
    {
     "s": "nim",
-    "t": "When one falls, the glamour it was holding comes loose. Most of it is lost to the dark. Rube worked out how to catch it."
+    "t": "When one falls, the radiance it was holding comes loose. Most of it is lost to the dark. Rube worked out how to catch it."
    },
    {
     "s": "rube",
@@ -195,7 +195,7 @@
    },
    {
     "s": "nim",
-    "t": "In a manner of speaking. Every deed you finish out here gathers a little glamour. Spend it, and the power in you grows."
+    "t": "In a manner of speaking. Every deed you finish out here gathers a little radiance. Spend it, and the power in you grows."
    },
    {
     "s": "mc",
@@ -203,7 +203,7 @@
    },
    {
     "s": "rube",
-    "t": "Yes, but differently. Think of Attunement as how well you wield what you have, which comes from experience. Radiance is how much of the glamour is in you. Each helps. Together, they multiply."
+    "t": "Yes, but differently. Your level is how well you wield what you have, and that comes from experience. Majesty is how much of the radiance is in you. Each helps. Together, they multiply."
    },
    {
     "s": "nim",
