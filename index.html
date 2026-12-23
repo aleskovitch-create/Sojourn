@@ -228,6 +228,14 @@ function closeRun(out) {
   msg((out && out.length ? out.join(" ") + " " : "") + "Session finished. " + Math.round(r.earned) + " kcal in total.");
 }
 
+// Ends the session at the last logged point: no GPS reading, no new distance.
+function endHere() {
+  const r = S.run; if (!r) return;
+  if (r.earned > 0) logRun(r);
+  S.run = null; save(); render();
+  msg("Session ended at your last logged point. " + Math.round(r.earned) + " kcal in total, and no distance added since then.");
+}
+
 // ---------- backup ----------
 // One backup holds everything: the workout log (S), the game (J) and the player's portrait.
 const backupText = () => { sjSave(); return JSON.stringify({ app: "sojourn", version: 3, exported: new Date().toISOString(), state: S, game: J, portrait: mcArt() }); };
@@ -304,12 +312,12 @@ function renderSession() {
   const pb = $("#pendingBox");
   if (r.pending) {
     pb.hidden = false;
-    pb.innerHTML = "<h3>Check this leg</h3><p>The last leg was " + fmt(r.pending.d) + " at about " + Math.round(r.pending.v * 3.6) + " km/h, which is fast " + MODE_NAME[r.pending.mode] + ". Pay it, or discard it if you were in a vehicle?</p><div class=\"row\"><button data-act=\"accept\">Pay it</button><button class=\"ghost\" data-act=\"discard\">Discard it</button></div>";
+    pb.innerHTML = "<h3>Check this leg</h3><p>The last leg was " + fmt(r.pending.d) + " at about " + Math.round(r.pending.v * 3.6) + " km/h, which is fast " + MODE_NAME[r.pending.mode] + ". Pay it, or discard it if you were in a vehicle?</p><div class=\"row\"><button data-act=\"accept\">Pay it</button><button class=\"ghost\" data-act=\"discard\">Discard it</button><button class=\"ghost\" data-act=\"endhere\">Discard it and end session</button></div>";
   } else { pb.hidden = true; pb.innerHTML = ""; }
 
   const other = r.mode === "foot" ? "chariot" : "foot";
   $("#sButtons").innerHTML = r.pending ? "" :
-    "<button data-act=\"log\">Log position</button><button class=\"ghost\" data-act=\"mode\" data-m=\"" + other + "\">Switch to " + other + "</button><button class=\"ghost\" data-act=\"finish\">Finish</button><button class=\"quiet\" data-act=\"cancel\">Close without final point</button>";
+    "<button data-act=\"log\">Log position</button><button class=\"ghost\" data-act=\"mode\" data-m=\"" + other + "\">Switch to " + other + "</button><button class=\"ghost\" data-act=\"finish\">Finish</button><button class=\"ghost\" data-act=\"endhere\">End without adding distance</button><p class=\"small\">Finish adds the distance from your last logged point to where you are now. If your phone died or you got a lift, end without adding it.</p>";
 }
 
 function renderStart() {
@@ -338,7 +346,7 @@ document.addEventListener("click", e => {
   else if (a === "mode") { S.run.mode = b.dataset.m; save(); render(); msg("Now moving " + MODE_NAME[S.run.mode] + ". The next leg pays at that rate."); }
   else if (a === "accept") resolvePending(true);
   else if (a === "discard") resolvePending(false);
-  else if (a === "cancel") { if (S.run.earned > 0) logRun(S.run); S.run = null; save(); render(); msg("Session closed. Calories already earned are kept."); }
+  else if (a === "endhere") endHere();
   else if (a === "freereview") freeReview();
   else if (a === "freeconfirm") freeDo();
   else if (a === "freecancel") { freeConfirm = null; render(); }
