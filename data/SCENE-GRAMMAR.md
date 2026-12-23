@@ -15,6 +15,10 @@ Scenes live in the `scene_start` and `scene_done` cells of missions.csv. Separat
 ## Commands
 `@aff hush 1` (bond; also `sent`, `all`) · `@flag Name` · `@clear Name` · `@glam 100` · `@xp 100` (the mission party; `@xp 100 all` for everyone) · `@trinket id` · `@take id` · `@done` (marks a once-only mission finished).
 
+- Only in a quest's opening scene, before it is paid: `@effort +20`, `@effort +50%`, `@effort =0`, the same with `@exp` and `@radiance`, and `@threat Volley` (adds a threat).
+- Choices and rewards in an opening scene are remembered while the quest is unfinished, so cancelling and sending it again can't collect them twice.
+- `ASK mc: text` asks for the callsign.
+
 ## Conditions (join with `&`, negate with `!`)
 - `rube` : Rube has joined. `rube@4` : joined and Attunement 4 or more.
 - `sent:rube` : Rube is on this mission.
@@ -25,9 +29,11 @@ Scenes live in the `scene_start` and `scene_done` cells of missions.csv. Separat
 - `beat:watchfulsentries` : this mission had that threat and the party countered it (threat name in lowercase, no spaces). `!beat:...` means it was left uncountered.
 
 ## Flags set so far
-DryadHelped, DryadRefused, StagSpiritFreed, SoulmatesRevealed (not set by anything yet), UnicornSpared, UnicornKilled, GooseTapestry, HasCursedCookie, LechugasterEaten, WildHuntSurvived, YourMemoryTraded, HushLostMemory, RubeLostMemory, NimLostMemory, GrolschLostMemory, SaskiaLostMemory.
+DryadHelped, DryadRefused, StagSpiritFreed, SoulmatesRevealed (not set by anything yet), UnicornSpared, UnicornKilled, GooseTapestry, HasCursedCookie, LechugasterEaten, WildHuntSurvived, YourMemoryTraded, HushLostMemory, RubeLostMemory, NimLostMemory, GrolschLostMemory, SaskiaLostMemory, Ambushed, JoinedBattle, FoughtSurvivors, LeftThem, RubeNimDied, ToldRubeNim, KeptRubeNimSecret, GnomeRefused, GnomeBurned, ShamanSpiritAbsorbed, DoubledBack, BansheeRitual, WaystoneRepaired, BattlefieldConsecrated, CarriedRubesBooks.
 
 ## Mission columns worth knowing
+- `path` : the path number (1 to 13). Path quests are always on the board, one per path, in order of `level_min`.
+- `max_cp` : the quest is lost once more than this many checkpoints are done.
 - `requires_sent` : people who must be sent together, e.g. `hush|mc`. The mission can't be sent until they are all chosen.
 - `requires_flag` : every listed condition must hold for the mission to appear, e.g. `aff:hush>=2|cp<3`.
 - `forced` : yes means it can't be cancelled and doesn't expire, like the Wild Hunt.

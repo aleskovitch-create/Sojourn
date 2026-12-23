@@ -2,395 +2,204 @@
  "cp0:done": {
   "title": "Tracks in the Dark",
   "lines": [
-   {
-    "s": null,
-    "t": "Somewhere past the last lantern of the real world, the sky simply stopped. There are no stars here, only a darkness like wet velvet, and trees that lean in to listen."
-   },
-   {
-    "s": null,
-    "t": "You don’t remember walking in. You woke this morning certain of one thing, and that certainty is all that is keeping your feet moving."
-   },
-   {
-    "s": null,
-    "t": "Then, in the mud, tracks: one set of boots, fresh, heading the way you were already going. It is the closest thing to a trail you have found."
-   },
-   {
-    "s": null,
-    "t": "You follow them for what feels like an hour. Slowly you notice that the forest has gone quiet. Then, somewhere behind you, something giggles."
-   },
-   {
-    "s": null,
-    "t": "It is a soft, delighted sound, and wrong in a way you can’t name. You walk faster. The giggling keeps pace."
-   },
-   {
-    "s": null,
-    "t": "You run. Branches whip your face. The giggling becomes a chorus."
-   },
-   {
-    "s": null,
-    "t": "The trees end at the lip of a ravine. There is nowhere left to go."
-   },
-   {
-    "s": null,
-    "t": "Behind you, something long and pale slides out of the dark: a snake as thick as a man, covered from tip to tail in mouths. Hundreds of them, all fanged, all giggling at once."
-   },
-   {
-    "s": null,
-    "t": "It rears up. Something drops from the branches overhead, silent as a falling leaf."
-   },
-   {
-    "s": null,
-    "t": "A flash of steel. A wet crunch. The giggling stops all at once."
-   },
-   {
-    "s": null,
-    "t": "A figure stands over the coils, wiping a butterfly knife clean. Dreadlocks, a red bandana, and a look that takes you in from head to boots."
-   },
-   {
-    "s": "hush",
-    "t": "I was waiting to ambush you. But you’re the most harmless-looking thing I’ve seen in these woods. Why are you following me?"
-   },
-   {
-    "s": "mc",
-    "t": "This is going to sound ridiculous, but I woke up today certain that my soulmate is being held somewhere in this place… I didn’t even know I had a soulmate yesterday. I got lost in the dark, and your tracks were the closest thing to a trail I could find."
-   },
-   {
-    "s": "hush",
-    "t": "…Damn. Same."
-   },
-   {
-    "s": null,
-    "t": "For a moment the only sound is wind in the ravine. Hush looks at you differently now: not kinder, exactly, but less sharp."
-   },
-   {
-    "s": "hush",
-    "t": "Well. I’m headed for that glow on the horizon."
-   },
-   {
-    "s": null,
-    "t": "You look. Far off, past the black trees, there is a wan smear of pale gold, as though the sky were trying to remember what a sun looks like."
-   },
-   {
-    "s": "hush",
-    "t": "I guess you can tag along. Maybe I can use you as bait."
-   },
-   {
-    "s": "mc",
-    "t": "I could use the company. I’m…"
-   },
-   {
-    "s": "hush",
-    "t": "Don’t. If half of what I know about the Feywild is true, you never give anything here your real name."
-   },
-   {
-    "s": "hush",
-    "t": "You can call me Hush. I’m not much of a talker."
-   },
-   {
-    "s": "mc",
-    "t": "Alright, then. I guess call me…",
-    "ask": 1
-   },
-   {
-    "s": "hush",
-    "t": "{mc}. Fine. Keep up, {mc}, and try not to look tasty."
-   },
-   {
-    "s": null,
-    "t": "Together you step over the coils and into the dark, toward the pale light."
-   }
+   "* I hadn’t gone far from the cave when I found tracks. It was one set of boots, and the edges were still sharp, and they were headed toward a smear of pale gold that lay along the bottom of the sky.",
+   "* I followed them for as long as I could feel my feet, and then for a good while after that. The snow came up over my shins. My breath froze on my lips, and whenever I opened my mouth it tore.",
+   "* I don’t know when the forest went quiet. I noticed it only because something behind me giggled.",
+   "* It was a soft, delighted little sound, and there was no reason for it to be out there. I walked faster, and it kept pace. I ran, and there were two of them giggling, and then there were twenty.",
+   "* Branches whipped me across the eyes. My lungs felt as though I’d been breathing in needles. Then the trees stopped at the edge of a ravine, and there was nowhere further to go.",
+   "* What came out of the dark behind me was a snake, as thick around as I was, and it was covered from end to end in mouths. There were hundreds of them, and every one had fangs, and they were all laughing.",
+   "* It reared up over me. Then something dropped out of the branches overhead, with no more noise than snow falling off a roof.",
+   "* I saw a flash of steel. The laughing stopped, all of it, at once.",
+   "* There was a woman standing on the coils, wiping off a butterfly knife. She had dreadlocks and a red bandana, and she looked me over from my head to my boots, and didn’t seem to think much of any of it.",
+   "hush: I was up there to ambush you, you know. I’d been waiting for an hour and a half. And then you came crashing along with that thing behind you, and I’ve never seen anybody look so completely harmless in my life. Why are you following me?",
+   "mc: Yours were the only tracks out here. I woke up in a cave this morning, and I only know one thing. I had a true love, and the person atop the throne took my memories of them. I’m going to go and get them back.",
+   "* She didn’t laugh. She had gone still, with the knife half folded.",
+   "hush: The person atop the throne is the Mad Jester. That’s her light, over there, that’s where she keeps it. And I somehow know that I will need to confront the Mad Jester if I am ever to find my soulmate again. I couldn’t tell you how I know. I woke up with it, the way that you’d wake up with a headache.",
+   "Jester: She said that? She used that word? Say it again, just how she... no. No, don’t. It’s nothing. It’s my nose, it itches when the sun goes down. Carry on.",
+   "* Hush folded up the knife and put it away. She kept looking at me while she did it, as if there were something written on my forehead in very small letters.",
+   "hush: Well, I’m not carrying you, and I’m not sharing my food, if I ever find any. But I suppose you could walk behind me. If anything else comes along, it’ll see you first, and that would be a help.",
+   "mc: I could use the company. I’m...",
+   "hush: Don’t! Don’t tell me. You never give your real name to anything out here, don’t you know that? It’s the first thing they take. You can call me Hush.",
+   "ASK mc: Alright, then. I guess you can call me…",
+   "hush: {mc}. Fine. It’s not what I’d have picked. Keep up, {mc}, and step where I step, and try not to look so much like dinner.",
+   "* We climbed over what was left of the snake, and we went on toward the light."
   ]
  },
  "cp1:start": {
-  "title": "Under Siege",
+  "title": "Lanterns in the Dark",
   "lines": [
-   {
-    "s": null,
-    "t": "The glow Hush has been steering by turns out to be lanterns: dozens of them, strung across a ruined stone hall. A ring of small, hissing fey presses in around it."
-   },
-   {
-    "s": "hush",
-    "t": "A siege. Somebody out here wants in, and somebody in there really doesn’t want to be gotten."
-   },
-   {
-    "s": null,
-    "t": "Through a broken window you glimpse them: a tall, ink-stained man hurling a heavy book at the nearest attacker, and beside him a woman in battered plate, hammering a doorway shut with her shield."
-   },
-   {
-    "s": "rube",
-    "t": "I said the THIRD ward, Nim! The third!"
-   },
-   {
-    "s": "nim",
-    "t": "I heard you the first four times!"
-   },
-   {
-    "s": "hush",
-    "t": "They’re not the Jester’s. Her people don’t argue."
-   },
-   {
-    "s": "mc",
-    "t": "We can’t just watch. They’re fighting for their lives."
-   },
-   {
-    "s": "hush",
-    "t": "Everything in this place is fighting for its life. Doesn’t make it our problem."
-   },
-   {
-    "s": "mc",
-    "t": "If they know anything about this place, we’ll need them. And if they don’t, I still can’t walk past."
-   },
-   {
-    "s": "hush",
-    "t": "…I hate that I’m going to say yes. Stay behind me. If I tell you to run, run."
-   },
-   {
-    "s": null,
-    "t": "You draw a breath, and step into the lantern light."
-   }
+   "* There was a light ahead of us, and it wasn’t the glow on the horizon. It was close by, and yellow, and it flickered. Hush got down on her stomach at the top of the rise, and I got down next to her, and the snow began to soak through the front of my coat.",
+   "* Below us was a stone house with most of its roof still on. Two people sat inside it at a table, with one candle between them, and each of them was reading a book.",
+   "* He was tall and ink-stained, and he kept stopping to read bits of his aloud. She wore dented plate, with a shield propped against her chair, and she turned a page every time he did it, and I don’t think that she was reading at all.",
+   "hush: Look at that. They’ve lit a candle, in a window, in the dark, in this forest! They might as well have rung a bell and put on gravy.",
+   "* Then she touched my arm, and pointed. There were things in the trees around the house. They were small and hunched, with long wet chins, and there were a great many of them, and more kept creeping up to join the rest. They were all watching the window. None of them had seen us.",
+   "hush: They’re waiting until there’s enough of them. It won’t be long. We’ve seen them and they haven’t seen us, and that’s the best luck we’ve had since I met you, so I’d like us to think very carefully about how we spend it.",
+   "CHOICE: What did we do? >> We ambushed them before they could strike (hard: half again the effort and experience) :: ambush >> We waited for the fight to start, then joined in (moderate) :: join >> We waited to see who won, then fought the survivors (easy: half the effort and experience) :: wait >> We left them to their fate (no effort, no experience or radiance) :: leave",
+   "#ambush",
+   "@effort +50%",
+   "@exp +50%",
+   "@flag Ambushed",
+   "mc: We go now, while they’re all looking the wrong way.",
+   "hush: All of them? Just the two of us? You do know that you’re supposed to be the bait and not the... oh, for pity’s sake. You take the left.",
+   "@end",
+   "#join",
+   "@flag JoinedBattle",
+   "mc: We wait until they’re busy with the house, and then we hit them from behind.",
+   "hush: That’s nearly sensible. I’d worry about you, if I were the worrying sort.",
+   "@end",
+   "#wait",
+   "@effort -50%",
+   "@exp -50%",
+   "@flag FoughtSurvivors RubeNimDied",
+   "@aff hush 3",
+   "mc: We wait. Whoever’s left standing will be tired.",
+   "hush: Now that is how you stay alive out here. Get comfortable, and whatever you hear, don’t move.",
+   "@end",
+   "#leave",
+   "@effort =0",
+   "@exp =0",
+   "@radiance =0",
+   "@flag LeftThem RubeNimDied",
+   "@aff hush 1",
+   "mc: It isn’t our fight. We go around.",
+   "hush: Good. It’s a shame about the candle, though. I’d have liked the candle."
   ]
  },
  "cp1:done": {
-  "title": "Radiance",
+  "title": "Lanterns in the Dark",
   "lines": [
-   {
-    "s": null,
-    "t": "The last of the besiegers dissolves into silvery mist. The hall falls quiet, and the two survivors are breathing hard."
-   },
-   {
-    "s": "nim",
-    "t": "I am Nim. That was either very brave or very foolish, and I’ll decide which when I’ve stopped shaking."
-   },
-   {
-    "s": "rube",
-    "t": "Rube. Professor, formerly of somewhere with fewer teeth. You have my gratitude, and also: please, nobody touch the mist."
-   },
-   {
-    "s": "hush",
-    "t": "Why not? It’s pretty."
-   },
-   {
-    "s": "rube",
-    "t": "Because it is the most valuable thing in this forest. It’s called radiance."
-   },
-   {
-    "s": null,
-    "t": "He holds out a hand. The silver mist gathers above the fallen and drifts toward him, faintly warm, as if called."
-   },
-   {
-    "s": "rube",
-    "t": "Radiance is what is left of the stolen sun. The Jester has been drawing all of it up to her throne and handing it out as favors to her vassals. That is why her creatures are so strong, and why every one of them is carrying so much."
-   },
-   {
-    "s": "nim",
-    "t": "When one falls, the radiance it was holding comes loose. Most of it is lost to the dark. Rube worked out how to catch it."
-   },
-   {
-    "s": "rube",
-    "t": "A little tuning, a little stolen lantern-wire, and it can be drawn into a person. Fused with the soul, if they are willing. Those who take it in don’t only grow stronger. They grow into something the Court cannot easily command."
-   },
-   {
-    "s": "hush",
-    "t": "So we win a fight, and we get stronger from the leftovers."
-   },
-   {
-    "s": "nim",
-    "t": "In a manner of speaking. Every deed you finish out here gathers a little radiance. Spend it, and the power in you grows."
-   },
-   {
-    "s": "mc",
-    "t": "And the fighting itself? Doesn’t that make us stronger too?"
-   },
-   {
-    "s": "rube",
-    "t": "Yes, but differently. Your level is how well you wield what you have, and that comes from experience. Majesty is how much of the radiance is in you. Each helps. Together, they multiply."
-   },
-   {
-    "s": "nim",
-    "t": "So don’t pour everything into one of us. We will all need it."
-   },
-   {
-    "s": "nim",
-    "t": "We woke the same way you did, I think. Certain that something precious had been taken."
-   },
-   {
-    "s": "rube",
-    "t": "Then we are headed to the same place."
-   },
-   {
-    "s": "nim",
-    "t": "I’ll carry the shield. He’ll carry the notes."
-   },
-   {
-    "s": "rube",
-    "t": "I resent that. Slightly."
-   },
-   {
-    "s": null,
-    "t": "Rube and Nim join your party."
-   }
+   "[f:Ambushed] * I went in from the left with a branch as thick as my arm. The first of them turned around just as I got there. After that I remember very little in the right order. My hands went numb from the blows, and something had me by the calf, and I hit it until it let go.",
+   "[f:Ambushed] * There were too many for two people. I could hear Hush on the other side of the house, cursing without stopping for breath. My arms had grown so heavy that I was swinging from the hips. Then the door of the house burst open from the inside, and the woman in the plate came through it behind her shield like a bull through a fence.",
+   "[f:Ambushed] Woman: There are people out here! Rube, there are people out here, and they are fighting them for us!",
+   "[f:Ambushed] Man: Well, don’t tell me about it, help them!",
+   "[f:JoinedBattle] * We waited until the first of them went through the window. I heard a shout, and the candle went over. Then we ran down the hill as fast as the snow would let us, and we hit the back of the crowd while it was still trying to push its way in at the front.",
+   "[f:JoinedBattle] * Inside, the tall man was laying about him with a very large book, and the woman was holding the doorway shut with her shield and her shoulder and one foot. I pulled the creatures off her from behind, one after another, until the muscles in my back were jumping.",
+   "[f:JoinedBattle] Man: I said the third ward, Nim! The third!",
+   "[f:JoinedBattle] Woman: I heard you the first four times!",
+   "[f:RubeNimDied & f:FoughtSurvivors] * It took longer than I had thought it would. We lay in the snow and listened. The man shouted a name, over and over, and then he stopped, and for a while after that there was only the woman. She did not stop for a long time.",
+   "[f:RubeNimDied & f:FoughtSurvivors] * There were nine of the creatures left when we went down, and most of those were limping. It was short work. My arms ached at the end of it, and there was blood in my gloves, and hardly any of it was mine.",
+   "[f:RubeNimDied & f:FoughtSurvivors] * The two of them were lying beside the table. She had fallen across him, with her shield over them both. Their books were open on the floor.",
+   "[f:LeftThem] * We went the long way around, through the trees, with the wind in our faces. It did not cover the noise. I heard the window break. The man shouted a name, over and over, and then he stopped.",
+   "[f:LeftThem] * I looked back from the top of the next rise. The candle had gone out. The creatures were packed in at the door, with their backs to us, and their shoulders were moving.",
+   "[f:RubeNimDied] * Then the light came. It began inside their chests, dim at first, like a lamp behind a curtain, and it grew until I could see it coming out between their ribs.",
+   "[f:LeftThem] * It came out through the window and the door and every crack in that house. The creatures screamed and fell over one another to get away from it. They ran straight past us into the dark, and not one of them so much as looked at us. I walked back down the hill with my hand up in front of my eyes.",
+   "[f:RubeNimDied] * I watched the wounds close. I watched an arm go back to the shape that an arm should be. The light sank into them, and went out, and both of them breathed in.",
+   "[f:RubeNimDied] Woman: Oh... oh, my head. Forgive me, sir, I seem to be lying on you.",
+   "[f:RubeNimDied] Man: Not at all, it’s very... are we on the floor? Why are we on the floor?",
+   "[f:RubeNimDied] * They looked around at the broken window, and the blood on the walls, and at us. Hush was standing just behind them. She caught my eye, and she shook her head at me, very slightly.",
+   "[f:RubeNimDied] hush: We just got here. Looks as if you had some trouble.",
+   "nim: I am called Nim. I have a shield, and I have this book, and I have very little else that I could tell you about myself, I’m afraid.",
+   "[!f:RubeNimDied] nim: You might have walked past us, and you did not. I won’t forget that you did not.",
+   "rube: And I’m Rube! I believe that I’m a professor. Nobody has told me so, but whenever I open my mouth, there seems to be a lecture in it.",
+   "mc: Are the two of you together?",
+   "* They both answered at once. He said yes, and she said that they had only met on Tuesday.",
+   "[!f:RubeNimDied] nim: We each woke up alone out here, and we found one another first. He was talking to a tree. I thought that somebody ought to stay with him.",
+   "[f:RubeNimDied] nim: That is, I woke up alone in the woods, and I found him, and he was talking to a tree. After that I remember a candle... and then you. There is a piece missing. I don’t care for that.",
+   "[f:RubeNimDied] CHOICE: Did I tell them what we had done? >> I told them the truth :: tell >> I kept Hush’s secret :: keep",
+   "[!f:RubeNimDied] @goto mist",
+   "#tell",
+   "mc: You died. The two of you were killed in here. We saw it coming, and we didn’t help you.",
+   "* Nobody spoke. Hush looked at me as though I had picked up her knife and put it through her foot.",
+   "@flag ToldRubeNim",
+   "nim: I see... I would rather know that than not. It can’t have been an easy thing to say to our faces, and you did say it. I’ll need some time with it.",
+   "rube: Killed! Really? But we aren’t now, are we, so then what... no, Nim’s right, the other part first. That was a dreadful thing to do, and it was a very honest thing to tell us, and I shall try to keep hold of both of those at once.",
+   "hush: They’d never have known. You do understand that? They would never have known.",
+   "@goto mist",
+   "#keep",
+   "@flag KeptRubeNimSecret",
+   "mc: It was over by the time we came in.",
+   "* That was true, as far as it went. Hush began to go through the cupboards, and she had her back to us, and she hummed while she did it. I have never heard her hum before or since.",
+   "#mist",
+   "[!f:LeftThem] * Something silver was rising off the bodies on the floor. It was as thin as breath on a cold day, and where it touched my hand, the feeling came back into my fingers.",
+   "[f:LeftThem] * There was a silver mist still hanging in the room, where the light had been. It was as thin as breath on a cold day, and where it touched my hand, the feeling came back into my fingers.",
+   "rube: Don’t wave it away! Please don’t, that’s radiance, that’s the most valuable stuff there is out here. It’s what is left of the sun. The Jester has all of it up there with her, and she doles it out to whoever pleases her, and it trickles down from them into nearly everything that bites.",
+   "nim: When a creature falls, what it was carrying comes loose. Rube has found a way of catching it, with some lantern wire and a great deal of talking.",
+   "rube: You can take it into yourself, you see, if you’re willing. It makes you more than you were. I call that part your majesty. And then there’s how well you use what you have, and you only get that by going out and doing things and coming back bruised. I call that part your level.",
+   "rube: And the two of them multiply! It’s really very elegant. If you’ll pass me that bit of wire, I’ll draw you a chart.",
+   "nim: What he means is that we shouldn’t pour all of it into one person. We’ll each of us need some.",
+   "hush: So we hit things, and then we get better at hitting things. You could have just said that.",
+   "[!f:LeftThem] * Among the dead things on the floor I found a little flute made out of a reed. Rube blew one note on it, and every rat in the walls got up and left.",
+   "[!f:LeftThem] @trinket flute",
+   "[f:Ambushed] rube: You came straight at them. There were two of you, and you’d never even met us! I’ve read about people who do that sort of thing, and I had always assumed that somebody made them up.",
+   "[f:Ambushed] @aff rube 3",
+   "[f:JoinedBattle] nim: Your timing was very good. I had just about run out of door.",
+   "[f:JoinedBattle] @aff nim 1",
+   "[f:JoinedBattle] @aff rube 1",
+   "mc: We’re going to the throne. The person on top of it took something from me.",
+   "* Nim closed her book on her finger. Rube looked at the window, and at the glow a long way beyond it.",
+   "nim: I believe that somebody took something from me, too. I keep reaching for it.",
+   "rube: Yes. It’s just like that. It’s like a word on the tip of one’s tongue, only it’s the whole tongue.",
+   "hush: Wonderful, there are four of us now. We’ll be able to hear ourselves coming for miles.",
+   "* But when we set out, she let Nim go in front, and she blew out the candle herself, and she put what was left of it in her pocket."
   ]
  },
  "cp2:start": {
   "title": "The Thorn-Bound Wood",
   "lines": [
-   {
-    "s": null,
-    "t": "The path ends in a wood where nothing is alive except the thorns. They climb every trunk and knit every gap. At the center stands an enormous tree, its bark carved with softly glowing runes, and before it, a hedge of bramble in the shape of a person."
-   },
-   {
-    "s": "hush",
-    "t": "A statue?"
-   },
-   {
-    "s": null,
-    "t": "The hedge turns its head."
-   },
-   {
-    "s": "grolsch",
-    "t": "Stop. The Lady sleeps. None may pass."
-   },
-   {
-    "s": "rube",
-    "t": "Those runes are a binding. Someone has locked someone inside that tree."
-   },
-   {
-    "s": "nim",
-    "t": "Then he is a jailer."
-   },
-   {
-    "s": "rube",
-    "t": "Or a bodyguard. He wears no sigil of the Court, and look at the thorns: they are older than the spell."
-   },
-   {
-    "s": "mc",
-    "t": "We don’t want to hurt her. We want to help."
-   },
-   {
-    "s": "grolsch",
-    "t": "Everyone says."
-   },
-   {
-    "s": null,
-    "t": "The leaves of the great tree stir, though there is no wind."
-   },
-   {
-    "s": "rube",
-    "t": "I can’t get near the trunk while he’s guarding it. The wards would flay me."
-   },
-   {
-    "s": "hush",
-    "t": "So we go through him."
-   },
-   {
-    "s": "nim",
-    "t": "He is protecting a prisoner out of loyalty, not malice. I won’t enjoy this."
-   },
-   {
-    "s": "mc",
-    "t": "Then we do it as gently as we can."
-   },
-   {
-    "s": null,
-    "t": "Brambles uncoil from the ground around you."
-   }
+   "* The path ended in a wood where nothing was alive except for the thorns. They had climbed up every trunk and tied every branch to the next, and we had to go in sideways. By the time we were through, my coat was in ribbons, and so was a good deal of what was under it.",
+   "* There was a clearing in the middle, and one enormous tree. Runes ran around its trunk in a slow spiral, and they were glowing, faintly, like embers. In front of it stood a hedge of bramble in the shape of a man.",
+   "hush: Who’d come all the way out here to put up a statue?",
+   "* The hedge turned its head.",
+   "grolsch: Stop. The Lady sleeps. None may pass.",
+   "* Rube had not looked at him at all. He was looking at the runes.",
+   "rube: That’s a binding. There is a person inside of that tree. Somebody has taken a living person, and they’ve... it’s very good work, you know. It’s horrible, but whoever did it was terribly good.",
+   "nim: Then this creature is her jailer.",
+   "rube: I don’t believe he is. Look at how the thorns have grown, they’ve come up around the spell. He got here afterward. I think that he has been standing in front of her ever since.",
+   "mc: We don’t want to hurt her. We’d like to help her get out.",
+   "grolsch: Everyone says.",
+   "* The leaves of the great tree stirred. There was no wind.",
+   "rube: I could undo it, I’m nearly sure that I could. But I’d need to have both hands on the bark, and I don’t think he’s going to let me.",
+   "nim: He’s guarding somebody he loves, and he is doing it well. I won’t enjoy this.",
+   "hush: You never do. I’ll go around the back.",
+   "mc: Then we’ll be as gentle with him as he lets us be.",
+   "* The brambles began to uncoil out of the ground at our feet."
   ]
  },
  "cp2:done": {
-  "title": "The Dryad of the Wood",
+  "title": "The Thorn-Bound Wood",
   "lines": [
-   {
-    "s": null,
-    "t": "Grolsch falls to his knees, then collapses in a heap of thorns. The wood is suddenly, deeply quiet."
-   },
-   {
-    "s": "rube",
-    "t": "Third rune, inverted. Fifth, a loop… ah. It isn’t a prison. It’s a transformation wearing a prison’s shape. If I change this one stroke…"
-   },
-   {
-    "s": "nim",
-    "t": "How long?"
-   },
-   {
-    "s": "rube",
-    "t": "Minutes. If nobody talks."
-   },
-   {
-    "s": "hush",
-    "t": "…"
-   },
-   {
-    "s": "nim",
-    "t": "Hush, I wasn’t talking to you."
-   },
-   {
-    "s": null,
-    "t": "Rube’s finger scrapes across the bark. The runes flicker green, then gold, then go out. The tree shivers. Bark folds back like a cloak, and a woman steps out with leaves in her hair."
-   },
-   {
-    "s": "saskia",
-    "t": "Oh, thank the roots. Do you know, I haven’t sneezed in eleven years? It’s awful, being a tree."
-   },
-   {
-    "s": "saskia",
-    "t": "Saskia, dryad, formerly of this wood, which the Jester’s people have been eating for most of a century. Lovely to meet you. You have no idea how rarely I get to say that."
-   },
-   {
-    "s": "hush",
-    "t": "You joke a lot for someone who was just a tree."
-   },
-   {
-    "s": "saskia",
-    "t": "It is that or scream, darling, and trees dislike screaming."
-   },
-   {
-    "s": "saskia",
-    "t": "Oh, Grolsch. You did exactly as I asked, and you’ve made a terrible mess of yourself."
-   },
-   {
-    "s": null,
-    "t": "She kneels by the heap of brambles and presses her palms to the soil. Thorns stir, knit, and rise. Grolsch stands again, as tall as before, and bows his head."
-   },
-   {
-    "s": "grolsch",
-    "t": "Lady. I kept them away."
-   },
-   {
-    "s": "saskia",
-    "t": "You did splendidly, dear. You also tried to kill our new friends, which we will discuss over tea. I’m assuming there will be tea."
-   },
-   {
-    "s": "saskia",
-    "t": "I heard you, you know, through the bark. You are hunting for someone you love. All of you."
-   },
-   {
-    "s": "mc",
-    "t": "How could you possibly—"
-   },
-   {
-    "s": "saskia",
-    "t": "Because it sits on you like a cloak. A true love taken, and a heart that will not quit looking. It does something to a story. Until you find them, yours can only end in tragedy or in success. Never in the middle."
-   },
-   {
-    "s": "hush",
-    "t": "That’s comforting."
-   },
-   {
-    "s": "saskia",
-    "t": "It is, rather! Everyone else here ends in the middle, quietly, in the dark. If I’m honest, I expect yours to end in tragedy. I have watched how the Jester plays. But it’s a better chance than any I’ve had in a century, and I am a creature who has learned to take what she’s offered."
-   },
-   {
-    "s": "nim",
-    "t": "That is the most cheerful thing anyone has said about our odds."
-   },
-   {
-    "s": "saskia",
-    "t": "I try. Now, do you mind terribly if we come along? The Jester’s people have ruined my garden, and I should like to ruin something of hers."
-   },
-   {
-    "s": null,
-    "t": "Saskia and Grolsch join your party."
-   }
+   "* It was like wrestling a landslide. Whatever we tore off him grew back. The thorns went through my gloves and through my palms, and he picked me up and threw me across that clearing, and I got up, and he threw me again.",
+   "* I don’t know how long it went on. My arms had stopped closing all the way, and every breath had a hitch in the middle of it. In the end he went down on one knee, and he put out an arm toward the tree behind him, and he came apart into a heap of thorns.",
+   "* It was very quiet after that. Nim stood over him with her head bowed.",
+   "* Rube laid both of his hands on the bark, and shut his eyes.",
+   "rube: The third one’s inverted, and the fifth is a loop, and then... oh. I know how this goes. I know how all of it goes. It’s as if I were reading my own handwriting.",
+   "nim: Rube? How long will it take?",
+   "rube: Hardly any time, I think. I only have to do it backward.",
+   "* He drew his finger down through the runes, and they went green, and then gold, and then out. The bark folded back like a cloak, and a woman stepped out of it with leaves in her hair.",
+   "saskia: Oh, thank the roots! Do you know how long I have needed to sneeze? No, don’t tell me what year it is, I should only want to sit down.",
+   "* She sneezed. It took some time, and every tree in the clearing dropped its snow.",
+   "saskia: There. I’m Saskia. I’m a dryad, and this was my wood, back when it was one. How do you do? And who was the clever one who let me...",
+   "* She had turned around, and she had seen Rube. She was still smiling. She took two steps backward, until she had the tree behind her again, and then she looked down at her own feet as if she wondered what they were doing.",
+   "rube: Is something wrong?",
+   "saskia: Not a thing, darling. You have a very startling hat.",
+   "* Rube was not wearing a hat.",
+   "saskia: Oh, Grolsch. Oh, look at you. You did exactly as I asked, and you’ve made such a mess of yourself.",
+   "* She knelt down by the heap of thorns and pushed her fingers into the frozen soil. The brambles shivered, and knitted, and stood up. He was as tall as he had been before, and he bent his head to her.",
+   "grolsch: Lady. I kept them away.",
+   "saskia: You did, dear, you kept everyone away, for such a long time. You also tried to kill these nice people, and we’ll discuss that over tea. There is going to be tea, isn’t there? Please say that there’s tea.",
+   "hush: You make a lot of jokes, for somebody who was just a tree.",
+   "saskia: It’s either that or scream, and the other trees do complain. I heard you, you know, through the bark. You’re going to see the Jester, and every one of you has lost something. I expect it will end in the most terrible tragedy.",
+   "nim: That is not very encouraging.",
+   "saskia: Isn’t it? It’s the best offer I’ve had in a century! There was a summer here once, and I had foxes. Then the light went, and I got smaller and smaller along with it. If somebody is walking toward that wretched tower, then I should like to walk there too. I want to ruin something of hers.",
+   "grolsch: Grolsch goes where the Lady goes.",
+   "* So then there were six of us. The thorns drew back to let her pass, and she touched each one of them as she went by, and didn’t say anything funny until we were out from under the trees.",
+   "* The sky was different on the other side. It wasn’t light, not yet. But I held up my hand in front of my face, and I could count the fingers, and there was a thin gray shadow lying on the snow behind each one of us.",
+   "* We had walked out of the dark."
+  ]
+ },
+ "open": {
+  "title": "The Spire",
+  "lines": [
+   "* The Mad Jester sprawls across the throne, languidly picking at her long clawed fingernails with a cleaver. Her silhouette is difficult to make out against the immense crimson orb of the setting sun that sulks behind her seat.",
+   "* Every once in a while she seems overcome by impulse and spins her blade into the air before snatching it back, almost violently, from the breeze. Her eyes flow over you and your companions in a way that feels like acknowledgment.",
+   "Jester: Kneel before the throne.",
+   "* She sighs in a singsong way. Your body lurches to obey before you even consider remaining standing. She leans forward and her face contorts in a rictus grin, her facepaint cracking around the sides of her mouth.",
+   "Jester: This is my favorite part! Before you hurl your bodies from this Spire, I will hear the tale of your adventures through my land. How are my subjects getting on? Do they need my care and attention? What holes in our defenses did you manage to slip through this time?",
+   "Jester: I know your minds are like termite-addled rotted-out stumps compared to the great trees of knowledge that once flourished in your heads, but, nevertheless, do try to recall the paths that brought you here. I won’t expect continuity, but leave nothing out.",
+   "* Your mouth begins moving of its own volition, and your voice begins to tell tales of hardship and adventure that led from the bleak frozen lands far to the east to the majestic pinnacle that you stand upon today...",
+   "* I awoke, cold, so cold, lying upon hard stone in a frozen cave. Frostbite covered my body, but it still, somehow, responded to my commands. I had to scrabble across rock with my rigid fingers just to stand.",
+   "* Then I limped from the cavern and out into a wilderness of darkness and rime. Trees stood beneath starlight, seemingly long dead, yet too frozen to collapse. I felt the same.",
+   "* I remembered nothing of my life then, just that I was missing something, someone, and that I had to find them once more."
   ]
  }
 }
