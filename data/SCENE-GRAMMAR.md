@@ -20,13 +20,14 @@ Scenes live in the `scene_start` and `scene_done` cells of missions.csv. Separat
 - `ASK mc: text` asks for the callsign.
 
 ## Conditions (join with `&`, negate with `!`)
-- `rube` : Rube has joined. `rube@4` : joined and Attunement 4 or more.
+- `rube` : Rube has joined. `rube@4` : joined and level 4 or more.
+- `talent:mass levitation` : someone in the party has learned that talent (its name in the game). Join it with `sent:rube` when the owner must be on the mission.
 - `sent:rube` : Rube is on this mission.
 - `f:HasCursedCookie` : a flag is set. `done:mission-id` : a mission is finished.
 - `has:nail` : you own that trinket (ids: smokebomb, chime, flute, sling, rowan, wings, locket, ioun, phoenix, owl, thread, ribbon, mask, hearth, hag, clover, bell, faces, tiara, nail, crown, rose, primrose, potion, belt, beans, unicorn, sword, jar, hat, laces, earring, compass, magpie, lantern).
 - `aff:hush>=3` : bond with a character.
 - `cp<3` : how many checkpoints are done (also `cp>=2`, `cp=4`). The Saskia and Grolsch checkpoint is the third.
-- `beat:watchfulsentries` : this mission had that threat and the party countered it (threat name in lowercase, no spaces). `!beat:...` means it was left uncountered.
+- `beat:watchfulsentries` : this mission had that threat and the party countered it for everyone sent (threat name in lowercase, no spaces). `!beat:...` means at least one person was left unprotected.
 
 ## Flags set so far
 DryadHelped, DryadRefused, StagSpiritFreed, SoulmatesRevealed (not set by anything yet), UnicornSpared, UnicornKilled, GooseTapestry, HasCursedCookie, LechugasterEaten, WildHuntSurvived, YourMemoryTraded, HushLostMemory, RubeLostMemory, NimLostMemory, GrolschLostMemory, SaskiaLostMemory, Ambushed, JoinedBattle, FoughtSurvivors, LeftThem, RubeNimDied, ToldRubeNim, KeptRubeNimSecret, GnomeRefused, GnomeBurned, ShamanSpiritAbsorbed, DoubledBack, BansheeRitual, WaystoneRepaired, BattlefieldConsecrated, CarriedRubesBooks.
