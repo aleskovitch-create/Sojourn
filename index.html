@@ -8,7 +8,6 @@
 <meta name="theme-color" content="#12111a">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
-<script src="jszip.min.js"></script>
 <style>
 :root{--bg:#e9efe8;--card:#f7faf5;--ink:#14231f;--mute:#5a6b62;--pine:#2b6f5e;--xp:#c99a06;--line:#c5d2c7;--warn:#a8402c;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1a17;--card:#17251f;--ink:#e3eee6;--mute:#8fa59a;--pine:#6fcf9f;--xp:#f0c43c;--line:#2a3d34;--warn:#ff8f78;color-scheme:dark}}
@@ -52,7 +51,11 @@ li{margin:.3rem 0}
 .warn{color:var(--warn)}
 :root,:root:not([data-theme="light"]),:root[data-theme="dark"]{--bg:#12111a;--card:#1c1b27;--ink:#e8e4f0;--mute:#9a94ad;--pine:#b9a7e8;--xp:#e8c76a;--line:#2f2d3d;--warn:#ff9a85;--tok:#56b4e9;--tno:#e69f00;color-scheme:dark}
 .top{background-image:radial-gradient(circle at 88% -20%,rgba(232,199,106,var(--sun,.06)),transparent 65%)}
-#qgBox{display:none}.top .bar{display:none}button.bare{background:none;border:0;padding:0;color:inherit;font-weight:400;border-radius:50%}
+.top{position:relative}#moreBtn{position:absolute;top:1.1rem;right:.6rem;width:2.75rem;height:2.75rem;padding:0;border-color:transparent;background:transparent;color:var(--ink);display:grid;place-items:center}#moreBtn svg{width:1.5rem;height:1.5rem}
+#moreMenu{position:absolute;top:3.9rem;right:.9rem;z-index:40;min-width:12rem;background:var(--card);border:1px solid var(--line);border-radius:.4rem;box-shadow:0 .5rem 1.5rem rgba(0,0,0,.5);overflow:hidden}#moreMenu[hidden]{display:none}
+#moreMenu button,.mb button.opt{display:block;width:100%;text-align:left;background:transparent;color:var(--ink);border:0;border-radius:0;padding:.8rem 1rem}#moreMenu button+button{border-top:1px solid var(--line)}#moreMenu button:hover{background:var(--bg)}
+.mb button.opt{border:1px solid var(--line);border-radius:.3rem;margin-top:.6rem}.mb textarea{width:100%;min-height:8rem;font:inherit;font-size:.85rem;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:.25rem;padding:.5rem}.mb .row+h3{margin-top:1.3rem}.total{font-size:1.2rem;margin:.6rem 0}button.danger{background:var(--warn);border-color:var(--warn)}
+button.bare{background:none;border:0;padding:0;color:inherit;font-weight:400;border-radius:50%}
 .tn.empty{background:none;border:2px dashed var(--mute)}button.slot{margin:.1rem .3rem .1rem 0}button.slot .tn{width:3rem;height:3rem;margin:0}
 .ti,button.bare.ti{width:2.5rem;height:2.5rem;padding:.35rem;border:2px solid var(--line);border-radius:50%;display:inline-grid;place-items:center;margin:.15rem .3rem .15rem 0;box-sizing:border-box;color:var(--ink)}
 .ti svg,.ti img{width:100%;height:100%;border-radius:50%;object-fit:cover}.ti.ok,button.bare.ti.ok{border-color:var(--tok);color:var(--tok)}.ti.no,button.bare.ti.no{border-color:var(--tno);color:var(--tno)}
@@ -70,20 +73,18 @@ button.bare.box,.dlg .box{display:block;width:100%;text-align:left;background:va
 <header class="top">
   <h1>Sojourn</h1>
   <p class="rank" id="rank"></p>
-  <div class="bar"><i id="fill" style="width:0%"></i></div>
   <p class="small" id="xpline"></p>
+  <button id="moreBtn" aria-label="More options" aria-haspopup="true" aria-expanded="false" aria-controls="moreMenu"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg></button>
+  <div id="moreMenu" hidden><button data-go="data">Playthrough Data</button><button data-go="chron">Chronicle</button></div>
 </header>
 <section id="sj"></section>
 <div id="mod" class="mod" hidden></div>
-<div id="notices"></div>
 
 <section id="sessionBox" class="active" hidden>
   <h2 id="sTitle"></h2>
   <p id="sInfo"></p>
   <p class="small" id="sSub"></p>
-  <div id="sQuest" hidden></div>
   <div id="pendingBox" class="sub" hidden></div>
-  <div id="exBox" class="sub" hidden></div>
   <div class="row" id="sButtons"></div>
 </section>
 
@@ -91,62 +92,15 @@ button.bare.box,.dlg .box{display:block;width:100%;text-align:left;background:va
   <h2>Start a session</h2>
   <label for="mode">How are you moving?</label>
   <select id="mode">
-    <option value="foot">On foot (70 XP per km)</option>
-    <option value="chariot">Chariot, i.e. bike (23 XP per km)</option>
+    <option value="foot">On foot (70 kcal per km)</option>
+    <option value="chariot">Chariot, i.e. bike (23 kcal per km)</option>
     <option value="freeform">Freeform (enter calories)</option>
   </select>
-  <div id="destRow">
-    <label for="dest">Destination</label>
-    <select id="dest"></select>
+  <div id="gpsBox">
     <div class="row"><button data-act="begin">Begin</button></div>
     <p class="small">Tap Log position along the way. Each leg pays as you log it. Tap Finish when you are done.</p>
   </div>
   <div id="freeBox" hidden></div>
-  <div id="planWrap">
-    <h3 style="margin-top:1.4rem">Or let the game suggest one</h3>
-    <p class="small">Leave the target blank for a random destination and workout.</p>
-    <div class="row"><label for="target" style="margin:0">Target XP</label><input type="number" id="target" min="20" step="10" inputmode="numeric"><button class="ghost" data-act="suggest">Suggest</button></div>
-    <div id="planBox"></div>
-  </div>
-</section>
-
-<section id="qgBox">
-  <h2>Questgivers</h2>
-  <div id="qgList"></div>
-  <details><summary>Progress</summary><div id="qgProgress"></div></details>
-</section>
-
-<section>
-  <h2>Workout pool</h2>
-  <p class="small" id="poolInfo"></p>
-  <div class="row"><button class="ghost" data-act="drawwk">Draw a workout</button></div>
-  <div id="drawBox"></div>
-  <details><summary>Show or edit the pool</summary><ul id="poolList"></ul></details>
-  <p><input type="file" id="poolFile" accept=".txt,.csv,.md,text/plain"></p>
-  <p class="small">Import a text file with one workout per line, written as <em>Name | XP</em>. Workouts are dealt like a shuffled deck, so nothing repeats until the list is used up.</p>
-</section>
-
-<section>
-  <h2>Destinations</h2>
-  <div id="list"></div>
-  <h3 style="margin-top:1.2rem">Import waypoints</h3>
-  <p><input type="file" id="file" accept=".kml,.kmz,application/vnd.google-earth.kml+xml,application/vnd.google-earth.kmz"></p>
-  <p class="small">Export places from Google Earth as KML. Each placemark becomes a destination. Put the exercise in the description, optionally with its XP, like <em>30 squats, 15 push-ups; xp=40</em>. Put [gym] in the name for a home or gym waypoint that pays no arrival bonus.</p>
-</section>
-
-<section>
-  <h2>Chronicle</h2>
-  <ol id="log"></ol>
-  <p class="small" id="logEmpty">Nothing yet. The road is waiting.</p>
-</section>
-
-<section>
-  <h2>Backup and settings</h2>
-  <div class="row" style="margin-top:.2rem"><button class="ghost" data-act="export">Download backup</button><button class="ghost" data-act="copy">Copy backup text</button></div>
-  <p><label for="restoreFile">Restore from a backup file</label><input type="file" id="restoreFile" accept=".json,application/json"></p>
-  <div id="restoreBox"></div>
-  <p><label for="radius">Arrival radius (metres)</label><input type="number" id="radius" min="10" max="500" step="5"></p>
-  <p class="small">Levels begin at 400 XP and the player starts at level 0. XP to reach levels 1 to 10: 400, 1,200, 2,400, 4,000, 6,000, 8,400, 11,200, 14,400, 18,000, 22,000. Arriving at a destination pays 25 XP. A quest needs a session worth 30 XP times its level plus one (60 XP at level 1, up to 330 at level 10). A workout without its own XP counts for 30, and the default exercise counts for 40.</p>
 </section>
 
 <div id="msg" role="status" aria-live="polite"></div>
@@ -154,39 +108,25 @@ button.bare.box,.dlg .box{display:block;width:100%;text-align:left;background:va
 
 <script>
 const $ = s => document.querySelector(s);
-const KEY = "sojourn-log", OLD = "sojourn-none";
-const RATE = { foot: 0.07, chariot: 0.07 / 3 };           // XP per metre
+const KEY = "sojourn-log";
+const RATE = { foot: 0.07, chariot: 0.07 / 3 };           // kcal per metre
 const MODE_NAME = { foot: "on foot", chariot: "by chariot" };
 const SPEED_MAX = { foot: 25 / 3.6, chariot: 50 / 3.6 };   // metres per second
-const ARRIVE_BONUS = 25, OWN_XP = 30, ROUTE_FACTOR = 1.25;
-const DEFAULT_EX = { text: "20 push-ups, 20 squats, 1 minute plank", xp: 40 };
-const TITLES = ["Newcomer", "Wanderer", "Pathfinder", "Trailrunner", "Ridgewalker", "Waymaster", "Stormstrider", "Surveyor", "Warden", "Keeper of the Crossing", "Legend of the Long Road"];
 
-const fresh = () => ({ v: 2, quests: [], pool: [], deck: [], xp: 0, log: [], run: null, drawn: null, radius: 40, seeded: false, codename: null, qdone: [], offers: {}, lvlQueue: [], lvlSeen: null, lastComplete: null });
+// Removed features (workout suggester, workout pool, waypoints, questgivers) are kept in excised/excised-features.md.
+const fresh = () => ({ v: 3, kcal: 0, log: [], run: null });
 let S = fresh();
-let lastFix = null, planned = null, pendingBackup = null, busy = false;
-let Q = null, qFail = false, acc = null, freeConfirm = null, freeDraft = { kcal: "", qid: "" };
+let busy = false, freeConfirm = null, freeDraft = "";
 
+// Saves from before the running total existed get it from the amounts in their workout log.
+const oldTotal = o => (o.log || []).reduce((n, l) => { const m = String(l).match(/\+(\d+) XP\.$/); return n + (m ? +m[1] : 0); }, o.run ? Math.round(o.run.earned || 0) : 0);
+const readState = o => Object.assign(fresh(), { kcal: oldTotal(o) }, o);
 function load() {
-  try {
-    let j = localStorage.getItem(KEY);
-    if (j) { S = Object.assign(fresh(), JSON.parse(j)); return; }
-    j = localStorage.getItem(OLD);
-    if (j) {
-      const o = JSON.parse(j);
-      S = Object.assign(fresh(), {
-        quests: (o.quests || []).map(q => Object.assign({ ex: q.desc || "", xp: null, gym: false, hubs: [] }, q)),
-        xp: o.xp || 0, log: o.log || [], radius: o.radius || 40, seeded: !!o.seeded
-      });
-      save();
-    }
-  } catch (e) {}
+  try { const j = localStorage.getItem(KEY); if (j) S = readState(JSON.parse(j)); } catch (e) {}
 }
 function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const msg = t => { $("#msg").textContent = t || ""; };
-const uid = p => p + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
-const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 
 // ---------- geometry ----------
 const R_EARTH = 6371000, rad = d => d * Math.PI / 180;
@@ -196,16 +136,6 @@ function dist(a, b) {
   return 2 * R_EARTH * Math.asin(Math.sqrt(h));
 }
 const fmt = m => m >= 1000 ? (m / 1000).toFixed(2) + " km" : Math.round(m) + " m";
-const reach = p => Math.max(S.radius, Math.min(p.acc, 60));
-
-// ---------- levels ----------
-const thr = n => 200 * n * (n + 1);
-function level(xp) { let n = 0; while (n < 10 && xp >= thr(n + 1)) n++; return n; }
-function award(x) {
-  const b = level(S.xp); S.xp += x; const a = level(S.xp);
-  if (a > b) { for (let l = b + 1; l <= a; l++) S.lvlQueue.push(l); S.lvlSeen = a; }
-  return a > b ? " Level up! You are now level " + a + " (" + TITLES[a] + ")." : "";
-}
 
 // ---------- GPS ----------
 function getFix() {
@@ -231,63 +161,30 @@ function getFix() {
   });
 }
 
-// ---------- workout pool ----------
-function draw() {
-  if (!S.pool.length) return null;
-  for (let k = 0; k < 2; k++) {
-    while (S.deck.length) { const id = S.deck.pop(), w = S.pool.find(x => x.id === id); if (w) return w; }
-    S.deck = shuffle(S.pool.map(x => x.id));
-  }
-  return null;
-}
-const questById = id => S.quests.find(q => q.id === id);
-const ownEx = q => q && q.ex ? { text: q.ex, xp: q.xp != null ? q.xp : OWN_XP } : null;
-
 // ---------- sessions ----------
-async function begin(plan, opts) {
+async function begin() {
   if (busy) return; busy = true;
-  opts = opts || {};
-  const mode = opts.mode || ($("#mode").value === "chariot" ? "chariot" : "foot");
-  const destId = opts.destId !== undefined ? opts.destId : ($("#dest").value || null);
+  const mode = $("#mode").value === "chariot" ? "chariot" : "foot";
   msg("Finding your position…");
   try {
-    const p = await getFix(); lastFix = p;
-    const q = destId ? questById(destId) : null;
-    const run = { t: Date.now(), mode, destId, start: p, last: p, pts: 1, dist: { foot: 0, chariot: 0 }, earned: 0, arrived: false, ex: null, pending: null, questId: opts.questId || null, plan: plan ? { items: plan.items } : null };
-    if (plan) plan.items.forEach(i => { if (i.wid) S.deck = S.deck.filter(x => x !== i.wid); });
-    S.run = run; planned = null;
-    let note = "Session started " + MODE_NAME[mode] + ". GPS accuracy ±" + Math.round(p.acc) + " m.";
-    if (q && dist(p, q) <= reach(p)) { arrive(run, q, true); note += " You are already at " + q.name + "."; }
-    else if (q) note += " " + fmt(dist(p, q)) + " to " + q.name + " in a straight line.";
-    save(); render(); msg(note);
+    const p = await getFix();
+    S.run = { t: Date.now(), mode, start: p, last: p, pts: 1, dist: { foot: 0, chariot: 0 }, earned: 0, pending: null };
+    save(); render(); msg("Session started " + MODE_NAME[mode] + ". GPS accuracy ±" + Math.round(p.acc) + " m.");
   } catch (e) { msg(e.message); }
   busy = false;
-}
-
-function arrive(run, q, atBegin) {
-  run.arrived = true; q.done = (q.done || 0) + 1;
-  let note = "";
-  if (!q.gym && !atBegin) { run.earned += ARRIVE_BONUS; note = award(ARRIVE_BONUS); }
-  let items;
-  if (run.plan && run.plan.items) items = run.plan.items.map(i => ({ text: i.text, xp: i.xp }));
-  else if (ownEx(q)) items = [ownEx(q)];
-  else { const w = draw(); items = [w ? { text: w.name, xp: w.xp } : Object.assign({}, DEFAULT_EX)]; }
-  run.ex = { items, state: "offered" };
-  return note;
 }
 
 async function logPoint(finish) {
   const r = S.run; if (!r || r.pending || busy) return; busy = true;
   msg("Finding your position…");
-  try { const p = await getFix(); lastFix = p; handlePoint(p, finish); }
+  try { const p = await getFix(); if (S.run === r) handlePoint(p, finish); }
   catch (e) { msg(e.message); }
   busy = false;
 }
 
 function payLeg(r, p, d, mode) {
-  const x = d * RATE[mode];
-  r.dist[mode] += d; r.earned += x; r.last = p; r.pts++;
-  return "+" + Math.round(x) + " XP for " + fmt(d) + " " + MODE_NAME[mode] + "." + award(x);
+  r.dist[mode] += d; r.earned += d * RATE[mode]; r.last = p; r.pts++;
+  return fmt(d) + " " + MODE_NAME[mode] + "." + award(d * RATE[mode]);
 }
 
 function handlePoint(p, finish) {
@@ -303,15 +200,10 @@ function handlePoint(p, finish) {
     msg("That leg looks too fast " + MODE_NAME[r.mode] + " (" + Math.round(d / dt * 3.6) + " km/h). Pay it or discard it below.");
     return;
   } else out.push(payLeg(r, p, d, r.mode));
-  afterPoint(r, p, finish, out);
+  afterPoint(finish, out);
 }
 
-function afterPoint(r, p, finish, out) {
-  const q = r.destId ? questById(r.destId) : null;
-  if (q && !r.arrived && dist(p, q) <= reach(p)) {
-    const n = arrive(r, q, false);
-    out.push("You have reached " + q.name + "." + (q.gym ? "" : " +" + ARRIVE_BONUS + " XP.") + n);
-  } else if (q && !r.arrived) out.push(fmt(dist(p, q)) + " to " + q.name + ".");
+function afterPoint(finish, out) {
   if (finish) { closeRun(out); return; }
   save(); render(); msg(out.join(" "));
 }
@@ -321,506 +213,149 @@ function resolvePending(accept) {
   const pd = r.pending; r.pending = null; const out = [];
   if (accept) out.push(payLeg(r, pd.p, pd.d, pd.mode));
   else { r.last = pd.p; out.push("Leg discarded."); }
-  afterPoint(r, pd.p, pd.finish, out);
+  afterPoint(pd.finish, out);
 }
 
-function exercise(done) {
-  const r = S.run; if (!r || !r.ex || r.ex.state !== "offered") return;
-  let t;
-  if (done) {
-    const x = r.ex.items.reduce((s, i) => s + i.xp, 0);
-    r.earned += x; r.ex.state = "done"; r.ex.gained = x; t = "Exercise done. +" + x + " XP." + award(x);
-  } else { r.ex.state = "skipped"; t = "Exercise skipped."; }
-  save(); render(); msg(t);
-}
-
-function closeRun(out) {
-  const r = S.run, q = r.destId ? questById(r.destId) : null, parts = [];
+function logRun(r) {
+  const parts = [];
   if (r.dist.foot > 0) parts.push(fmt(r.dist.foot) + " on foot");
   if (r.dist.chariot > 0) parts.push(fmt(r.dist.chariot) + " by chariot");
-  let line = new Date().toLocaleDateString() + ": " + (parts.length ? parts.join(", ") : "no distance logged");
-  if (q) line += r.arrived ? "; reached " + q.name : "; did not reach " + q.name;
-  if (r.ex) line += r.ex.state === "done" ? "; exercise done (+" + r.ex.gained + " XP)" : "; exercise not done";
-  line += ". Total +" + Math.round(r.earned) + " XP.";
-  S.log.push(line); S.run = null;
-  let qnote = "";
-  const qq = r.questId ? questAny(r.questId) : null;
-  if (qq) {
-    const need = qmin(qq.level);
-    if (r.arrived && r.earned >= need) { completeQuest(qq); qnote = " Quest complete: " + qq.title + "."; }
-    else qnote = " " + qq.title + " is not complete. It needs a visit to the hub and " + need + " XP in one session; you earned " + Math.round(r.earned) + (r.arrived ? "" : " and did not reach the hub") + ".";
-  }
+  S.log.push(new Date().toLocaleDateString() + ": " + (parts.length ? parts.join(", ") : "no distance logged") + ". " + Math.round(r.earned) + " kcal.");
+}
+function closeRun(out) {
+  const r = S.run; logRun(r); S.run = null;
   save(); render();
-  msg((out && out.length ? out.join(" ") + " " : "") + "Session finished. +" + Math.round(r.earned) + " XP in total." + qnote);
+  msg((out && out.length ? out.join(" ") + " " : "") + "Session finished. " + Math.round(r.earned) + " kcal in total.");
 }
 
-// ---------- standalone workouts ----------
-function drawWorkout() {
-  const w = draw();
-  if (!w) { msg("Add workouts to the pool first."); return; }
-  S.drawn = { name: w.name, xp: w.xp }; save(); render(); msg("");
+// Ends the session at the last logged point: no GPS reading, no new distance.
+function endHere() {
+  const r = S.run; if (!r) return;
+  if (r.earned > 0) logRun(r);
+  S.run = null; save(); render();
+  msg("Session ended at your last logged point. " + Math.round(r.earned) + " kcal in total, and no distance added since then.");
 }
-function drawnDone() {
-  if (!S.drawn) return;
-  const w = S.drawn, t = award(w.xp); S.drawn = null;
-  S.log.push(new Date().toLocaleDateString() + ": workout, " + w.name + ". +" + w.xp + " XP.");
-  save(); render(); msg("Workout done. +" + w.xp + " XP." + t);
-}
-
-// ---------- planner ----------
-async function suggest() {
-  if (busy) return;
-  if (!S.quests.length) { msg("Import some waypoints first."); return; }
-  busy = true; msg("Finding your position…");
-  try {
-    const p = await getFix(); lastFix = p;
-    planned = buildPlan(p, $("#mode").value === "chariot" ? "chariot" : "foot", parseFloat($("#target").value) || 0);
-    render(); msg("");
-  } catch (e) { msg(e.message); }
-  busy = false;
-}
-
-function rowFor(q, p, mode) {
-  const d = dist(p, q), dx = 2 * d * ROUTE_FACTOR * RATE[mode], own = ownEx(q);
-  return { q, d, base: dx + (q.gym ? 0 : ARRIVE_BONUS) + (own ? own.xp : 0) };
-}
-
-function topUp(rem, exclude) {
-  const out = [];
-  let avail = S.pool.filter(w => !exclude.includes(w.id));
-  while (out.length < 3 && rem >= 10 && avail.length) {
-    const best = avail.slice().sort((a, b) => Math.abs(rem - a.xp) - Math.abs(rem - b.xp))[0];
-    if (Math.abs(rem - best.xp) >= rem) break;
-    out.push(best); rem -= best.xp; avail = avail.filter(w => w !== best);
-  }
-  return out;
-}
-
-function buildPlan(p, mode, T) {
-  const rows = S.quests.map(q => rowFor(q, p, mode));
-  let pick, kind = "random", extras = [];
-  const items = [];
-  if (!T) {
-    pick = rows[Math.floor(Math.random() * rows.length)];
-    if (!ownEx(pick.q) && S.pool.length) extras = [S.pool[Math.floor(Math.random() * S.pool.length)]];
-  } else {
-    const lo = 0.85 * T, hi = 1.15 * T;
-    let c = rows.filter(r => r.base >= lo && r.base <= hi); kind = "fit";
-    if (!c.length) { c = rows.filter(r => r.base < lo).sort((a, b) => b.base - a.base).slice(0, 3); kind = "topup"; }
-    if (!c.length) { c = [rows.slice().sort((a, b) => a.base - b.base)[0]]; kind = "over"; }
-    pick = c[Math.floor(Math.random() * c.length)];
-    if (kind !== "over") extras = topUp(T - pick.base, []);
-  }
-  const own = ownEx(pick.q);
-  if (own) items.push(own);
-  extras.forEach(w => items.push({ text: w.name, xp: w.xp, wid: w.id }));
-  if (!items.length) items.push(Object.assign({}, DEFAULT_EX));
-  const total = pick.base - (own ? own.xp : 0) + items.reduce((s, i) => s + i.xp, 0);
-  return { destId: pick.q.id, name: pick.q.name, mode, T, kind, d: pick.d, items, total };
-}
-
-function planStart() { if (planned) { $("#mode").value = planned.mode; $("#dest").value = planned.destId; begin(planned); } }
-
-// ---------- KML import ----------
-function parseKML(txt) {
-  const d = new DOMParser().parseFromString(txt, "text/xml");
-  const out = [];
-  for (const pm of d.getElementsByTagName("Placemark")) {
-    const c = pm.getElementsByTagName("coordinates")[0];
-    if (!c || !pm.getElementsByTagName("Point").length) continue;
-    const [lon, lat] = c.textContent.trim().split(/\s+/)[0].split(",").map(Number);
-    if (isNaN(lat) || isNaN(lon)) continue;
-    const nm = pm.getElementsByTagName("name")[0], ds = pm.getElementsByTagName("description")[0];
-    let name = (nm ? nm.textContent : "Unnamed place").trim();
-    const gym = /\[gym\]/i.test(name), hubs = [];
-    name = name.replace(/\[hub:([^\]]+)\]/gi, (m, h) => { h.split(",").forEach(x => hubs.push(x.trim())); return ""; }).replace(/\[gym\]/gi, "").replace(/\s+/g, " ").trim() || "Unnamed place";
-    let desc = (ds ? ds.textContent : "").replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim(), xp = null;
-    desc = desc.replace(/;?\s*xp\s*=\s*(\d+)/i, (m, n) => { xp = parseInt(n, 10); return ""; }).replace(/\s*;\s*$/, "").trim();
-    out.push({ name, lat, lon, ex: desc, xp, gym, hubs });
-  }
-  return out;
-}
-
-$("#file").addEventListener("change", async e => {
-  const f = e.target.files[0]; if (!f) return;
-  try {
-    let txt;
-    if (/\.kmz$/i.test(f.name)) {
-      if (!window.JSZip) throw new Error("The KMZ unzip helper did not load. Export as KML instead.");
-      const z = await JSZip.loadAsync(await f.arrayBuffer());
-      const k = Object.keys(z.files).find(n => /\.kml$/i.test(n));
-      if (!k) throw new Error("No KML found inside that KMZ.");
-      txt = await z.files[k].async("string");
-    } else txt = await f.text();
-    const pts = parseKML(txt);
-    if (!pts.length) throw new Error("No point placemarks found. Paths and polygons are skipped; add pins instead.");
-    let added = 0;
-    for (const p of pts) {
-      const key = p.name + p.lat.toFixed(5) + p.lon.toFixed(5);
-      if (S.quests.some(q => q.key === key)) continue;
-      S.quests.push({ id: uid("q"), key, name: p.name, lat: p.lat, lon: p.lon, desc: p.ex, ex: p.ex, xp: p.xp, gym: p.gym, hubs: p.hubs, done: 0 });
-      added++;
-    }
-    save(); render();
-    msg(added + " new destination" + (added === 1 ? "" : "s") + " added (" + pts.length + " waypoints read).");
-  } catch (err) { msg(err.message); }
-  e.target.value = "";
-});
-
-$("#poolFile").addEventListener("change", async e => {
-  const f = e.target.files[0]; if (!f) return;
-  try {
-    const txt = await f.text(); let added = 0;
-    for (const raw of txt.split(/\r?\n/)) {
-      const line = raw.trim().replace(/^[-*]\s+/, "");
-      if (!line || line[0] === "#") continue;
-      const [n, x] = line.split("|").map(s => s.trim());
-      if (!n || S.pool.some(w => w.name.toLowerCase() === n.toLowerCase())) continue;
-      const xp = parseInt(x, 10);
-      S.pool.push({ id: uid("w"), name: n, xp: isNaN(xp) ? OWN_XP : xp }); added++;
-    }
-    S.deck = []; save(); render();
-    msg(added + " workout" + (added === 1 ? "" : "s") + " added to the pool.");
-  } catch (err) { msg(err.message); }
-  e.target.value = "";
-});
 
 // ---------- backup ----------
-const backupText = () => JSON.stringify({ app: "waypoint-quest", version: 2, exported: new Date().toISOString(), state: S }, null, 1);
+// One backup holds everything: the workout log (S), the game (J) and the player's portrait.
+const backupText = () => { sjSave(); return JSON.stringify({ app: "sojourn", version: 3, exported: new Date().toISOString(), state: S, game: J, portrait: mcArt() }); };
 function exportBackup() {
   try {
     const blob = new Blob([backupText()], { type: "application/json" }), url = URL.createObjectURL(blob);
     const a = document.createElement("a");
-    a.href = url; a.download = "waypoint-quest-backup-" + new Date().toISOString().slice(0, 10) + ".json";
+    a.href = url; a.download = "sojourn-backup-" + new Date().toISOString().slice(0, 10) + ".json";
     document.body.appendChild(a); a.click(); a.remove();
     setTimeout(() => URL.revokeObjectURL(url), 2000);
-    msg("Backup downloaded. Keep it somewhere safe.");
-  } catch (e) { msg("Download failed. Try “Copy backup text” instead."); }
+    return "Backup downloaded. Keep it somewhere safe.";
+  } catch (e) { return "Download failed. Try “Copy backup text” instead."; }
 }
 async function copyBackup() {
-  try { await navigator.clipboard.writeText(backupText()); msg("Backup copied. Paste it into a note or message to yourself."); }
-  catch (e) { msg("Copy was blocked by the browser. Use Download backup instead."); }
+  try { await navigator.clipboard.writeText(backupText()); return "Backup copied. Paste it into a note or message to yourself."; }
+  catch (e) { return "Copy was blocked by the browser. Use Download backup instead."; }
 }
-$("#restoreFile").addEventListener("change", async e => {
-  const f = e.target.files[0]; if (!f) return;
-  try {
-    const o = JSON.parse(await f.text());
-    if (!o || o.app !== "waypoint-quest" || !o.state || !Array.isArray(o.state.quests)) throw new Error("That file is not a Waypoint Quest backup.");
-    pendingBackup = o; render();
-  } catch (err) { msg(err.message); }
-  e.target.value = "";
-});
-function restore() {
-  if (!pendingBackup) return;
-  S = Object.assign(fresh(), pendingBackup.state); pendingBackup = null; planned = null;
-  save(); render(); msg("Backup restored.");
+// Reads a new backup, and both older kinds: the workout-only file and the copied game text.
+function readBackup(t) {
+  let o; try { o = JSON.parse(t); } catch (e) { throw new Error("That backup could not be read."); }
+  const okG = g => g && g.ch && g.ch.mc && Array.isArray(g.log), okS = s => s && Array.isArray(s.log);
+  if (o && o.app === "sojourn" && okS(o.state) && okG(o.game)) return { exported: o.exported, state: o.state, game: o.game, portrait: o.portrait, full: true };
+  if (o && o.app === "waypoint-quest" && okS(o.state)) return { exported: o.exported, state: o.state };
+  if (okG(o)) return { game: o };
+  throw new Error("That is not a Sojourn backup.");
 }
-
-// ---------- quests ----------
-const qmin = lvl => 30 * (lvl + 1);
-const done = id => S.qdone.includes(id);
-const rich = t => String(t).split(/\n\s*\n/).map(p => "<p>" + esc(p).replace(/\*([^*]+)\*/g, "<em>$1</em>").replace(/\n/g, "<br>") + "</p>").join("");
-const sub = t => String(t).replace(/\{codename\}/g, S.codename || "friend");
-const questAny = id => Q && id ? (Q.quests.find(x => x.id === id) || Q.endings.find(x => x.id === id) || null) : null;
-const giverOf = id => id === "C" ? { id: "C", name: "The Crew", role: "all six, together" } : Q.givers.find(g => g.id === id);
-const qualifies = x => x.level <= level(S.xp) && !done(x.id) && (!x.pre || done(x.pre));
-const keysEarned = () => Q ? Q.keys.filter(k => k.requires.every(done)).map(k => k.id) : [];
-
-function threadCounts() { return Q.givers.map(g => { const all = Q.quests.filter(x => x.g === g.id); return { g, n: all.filter(x => done(x.id)).length, of: all.length }; }); }
-function endingUnlocked(e) {
-  const keys = keysEarned(), has = ids => ids.every(i => keys.includes(i));
-  if (e.id === "E1") return level(S.xp) >= 10 && ["L10.1", "S10.1", "B10.1", "I10.1", "M10.1", "V10.1"].some(done);
-  if (e.id === "E2") return threadCounts().filter(c => c.n === c.of).length >= 3 && has(["A", "B", "C"]);
-  if (e.id === "E3") return Q.quests.every(x => done(x.id)) && has(["A", "B", "C", "D", "E"]);
-  return false;
+function restoreBackup(b) {
+  if (b.state) { S = readState(b.state); freeConfirm = null; freeDraft = ""; save(); }
+  if (b.full) setMcArt(b.portrait);
+  if (b.game) { sel = {}; M = null; sjUse(JSON.stringify(b.game)); sjResume(); }
+  sjSave();
 }
-
-function currentOffers() {
-  if (!Q) return [];
-  const out = []; let changed = false;
-  for (const g of Q.givers) {
-    let x = questAny(S.offers[g.id]);
-    if (!(x && qualifies(x))) {
-      const pool = Q.quests.filter(y => y.g === g.id && qualifies(y));
-      if (pool.length) {
-        const lv = Math.min(...pool.map(y => y.level)), c = pool.filter(y => y.level === lv);
-        x = c[Math.floor(Math.random() * c.length)]; S.offers[g.id] = x.id; changed = true;
-      } else { x = null; if (S.offers[g.id]) { delete S.offers[g.id]; changed = true; } }
-    }
-    if (x) out.push({ g: g.id, x });
-  }
-  for (const e of Q.endings) if (!done(e.id) && endingUnlocked(e)) out.push({ g: "C", x: e });
-  if (changed) save();
-  return out;
+function newGame() {
+  S = fresh(); freeConfirm = null; freeDraft = ""; save();
+  setMcArt(null); sel = {}; M = null; sjUse("{}"); sjResume(); sjSave();
 }
-
-function completeQuest(x) {
-  if (!done(x.id)) S.qdone.push(x.id);
-  S.lastComplete = { id: x.id, title: x.title, text: x.complete, giver: x.g || "C" };
-  S.log.push(new Date().toLocaleDateString() + ": quest complete, " + x.title + ".");
-  for (const k of Object.keys(S.offers)) if (S.offers[k] === x.id) delete S.offers[k];
-}
-
-function hubsFor(gid) {
-  if (gid === "C") return S.quests.filter(q => q.hubs && q.hubs.length);
-  const n = giverOf(gid).name.toLowerCase();
-  return S.quests.filter(q => q.hubs && q.hubs.some(h => h.toLowerCase() === n));
-}
-
-function fetchAccFix() { getFix().then(p => { lastFix = p; if (acc) { acc.fix = p; render(); } }).catch(() => {}); }
-function qAccept(id) {
-  if (S.run) { msg("Finish or close your current session first."); return; }
-  acc = { qid: id, step: S.codename ? "hub" : "codename", mode: "foot", hub: "", fix: null };
-  render(); if (acc.step === "hub") fetchAccFix();
-}
-function qCodename() {
-  const v = ($("#cn").value || "").trim().slice(0, 24);
-  if (!v) { msg("Type a codename first."); return; }
-  S.codename = v; save(); acc.step = "hub"; render(); fetchAccFix();
-  msg("Codename set: " + v + ".");
-}
-function qBegin() {
-  const hub = $("#qhub") ? $("#qhub").value : "";
-  if (!hub) { msg("Pick a hub first."); return; }
-  const qid = acc.qid, mode = $("#qmode").value;
-  acc = null;
-  begin(null, { mode, destId: hub, questId: qid });
-}
-function qFree() { const id = acc.qid; acc = null; freeDraft.qid = id; $("#mode").value = "freeform"; render(); if ($("#startBox").scrollIntoView) $("#startBox").scrollIntoView(); msg("Enter the calories you burned below."); }
 
 // ---------- freeform workouts ----------
 function renderFree() {
   const box = $("#freeBox");
   if (freeConfirm) {
-    const x = freeConfirm.qid ? questAny(freeConfirm.qid) : null;
-    box.innerHTML = "<div class=\"card\"><h3>Confirm workout</h3><p>Credit <strong>" + freeConfirm.kcal + " XP</strong> for " + freeConfirm.kcal + " calories burned?</p>" +
-      (x ? "<h3>" + esc(x.title) + "</h3>" + rich(sub(x.arrival)) + "<p class=\"small\">This quest needs " + qmin(x.level) + " XP. " + (freeConfirm.kcal >= qmin(x.level) ? "Your workout meets it." : "Your workout falls short, so the quest would stay open.") + "</p>" : "") +
+    box.innerHTML = "<div class=\"card\"><h3>Confirm workout</h3><p>Bank <strong>" + freeConfirm + " calories</strong> for the mission table?</p>" +
       "<div class=\"row\"><button data-act=\"freeconfirm\">Yes, I did this</button><button class=\"ghost\" data-act=\"freecancel\">Back</button></div></div>";
     return;
   }
-  const offers = currentOffers();
-  box.innerHTML = "<p class=\"small\">Log a workout you already did. Calories burned count 1 to 1 as XP, and no GPS is used.</p>" +
-    "<label for=\"kcal\">Calories burned</label><input type=\"number\" id=\"kcal\" min=\"1\" max=\"5000\" inputmode=\"numeric\" value=\"" + esc(freeDraft.kcal) + "\">" +
-    "<label for=\"freeQuest\">Apply it to a quest (optional)</label><select id=\"freeQuest\"><option value=\"\">No quest</option>" +
-    offers.map(o => "<option value=\"" + o.x.id + "\">" + esc(giverOf(o.g).name + ": " + o.x.title) + " (needs " + qmin(o.x.level) + " XP)</option>").join("") + "</select>" +
+  box.innerHTML = "<p class=\"small\">Log a workout you already did. No GPS is used.</p>" +
+    "<label for=\"kcal\">Calories burned</label><input type=\"number\" id=\"kcal\" min=\"1\" max=\"5000\" inputmode=\"numeric\" value=\"" + esc(freeDraft) + "\">" +
     "<div class=\"row\"><button data-act=\"freereview\">Review</button></div>";
-  $("#freeQuest").value = offers.some(o => o.x.id === freeDraft.qid) ? freeDraft.qid : "";
 }
 function freeReview() {
   const k = Math.round(parseFloat($("#kcal").value));
   if (!(k >= 1 && k <= 5000)) { msg("Enter calories burned, between 1 and 5000."); return; }
-  freeConfirm = { kcal: k, qid: $("#freeQuest").value || "" }; render(); msg("");
+  freeConfirm = k; render(); msg("");
 }
 function freeDo() {
-  const { kcal, qid } = freeConfirm; freeConfirm = null; freeDraft = { kcal: "", qid: "" };
-  const x = qid ? questAny(qid) : null;
-  const note = award(kcal);
-  S.log.push(new Date().toLocaleDateString() + ": freeform workout, " + kcal + " kcal. +" + kcal + " XP.");
-  let t = "Workout logged. +" + kcal + " XP." + note;
-  if (x) {
-    if (kcal >= qmin(x.level)) { completeQuest(x); t += " Quest complete: " + x.title + "."; }
-    else t += " That is short of the " + qmin(x.level) + " XP " + x.title + " needs, so the quest stays open.";
-  }
-  save(); render(); msg(t);
-}
-
-// ---------- quest rendering ----------
-function renderNotices() {
-  let h = "";
-  if (S.lastComplete) {
-    const c = S.lastComplete, g = Q ? giverOf(c.giver) : null;
-    h += "<div class=\"card\"><h3>Quest complete: " + esc(c.title) + "</h3>" + (g ? "<p class=\"small\">" + esc(g.name) + "</p>" : "") + rich(sub(c.text)) + "<div class=\"row\"><button class=\"ghost\" data-act=\"dismisscomplete\">Close</button></div></div>";
-  }
-  if (S.lvlQueue.length) {
-    const n = S.lvlQueue[0];
-    h += "<div class=\"card\"><h3>Level " + n + " reached</h3>" + (Q ? "<ul>" + Q.givers.map(g => "<li><strong>" + esc(g.name) + ":</strong> “" + esc(sub(Q.levelup[g.id][n - 1] || "")) + "”</li>").join("") + "</ul>" : "") + "<div class=\"row\"><button class=\"ghost\" data-act=\"dismisslevel\">Close</button></div></div>";
-  }
-  $("#notices").innerHTML = h;
-}
-
-function renderQuests() {
-  const box = $("#qgList"), prog = $("#qgProgress");
-  if (!Q) { box.innerHTML = qFail ? "<p class=\"small warn\">Could not load the quest data. Reload once while online.</p>" : "<p class=\"small\">Loading quest data…</p>"; prog.innerHTML = ""; return; }
-  const lvl = level(S.xp);
-  if (lvl < 1) box.innerHTML = "<p class=\"small\">The givers will find you at level 1, which begins at 400 XP. You have " + Math.floor(S.xp) + ".</p>";
-  else {
-    const offers = currentOffers(), by = {}; offers.forEach(o => { (by[o.g] = by[o.g] || []).push(o.x); });
-    box.innerHTML = Q.givers.concat([giverOf("C")]).map(g => {
-      const xs = by[g.id] || [];
-      if (g.id === "C" && !xs.length) return "";
-      let inner = "";
-      if (!xs.length) {
-        const rest = Q.quests.filter(x => x.g === g.id && !done(x.id) && (!x.pre || done(x.pre)));
-        inner = rest.length ? "<p class=\"small\">Nothing new for you until level " + Math.min(...rest.map(x => x.level)) + ".</p>" : "<p class=\"small\">All of " + esc(g.name) + "’s work is done.</p>";
-      } else inner = xs.map(x => offerHtml(g, x)).join("");
-      return "<div class=\"card\"><h3>" + esc(g.name) + "</h3><p class=\"small\">" + esc(g.role) + "</p>" + inner + "</div>";
-    }).join("");
-  }
-  const keys = keysEarned();
-  prog.innerHTML = "<ul>" + threadCounts().map(c => "<li>" + esc(c.g.name) + ": " + c.n + " of " + c.of + "</li>").join("") + "</ul><p class=\"small\">Witness keys earned: " + (keys.length ? keys.join(", ") : "none yet") + ". Quests done: " + S.qdone.length + " of " + (Q.quests.length + Q.endings.length) + ".</p>" + (S.codename ? "<p class=\"small\">Codename: " + esc(S.codename) + "</p>" : "");
-}
-
-function offerHtml(g, x) {
-  const min = qmin(x.level), km = (min / 70).toFixed(1);
-  let h = "<h3 style=\"margin-top:.6rem\">" + esc(x.title) + "</h3>" + (x.medium ? "<p class=\"small\"><em>" + esc(x.medium) + "</em></p>" : "") + rich(sub(x.summons)) + "<p class=\"small\">Needs a session worth " + min + " XP (about " + km + " km on foot) that reaches one of the hub places you set for " + esc(g.name) + ".</p>";
-  if (acc && acc.qid === x.id) {
-    if (acc.step === "codename") {
-      h += "<label for=\"cn\">Pick a codename</label><input type=\"text\" id=\"cn\" maxlength=\"24\" autocomplete=\"off\"><p class=\"small\">It stays on this phone and is used in the quest text.</p><div class=\"row\"><button data-act=\"qcodename\">Use this codename</button><button class=\"ghost\" data-act=\"qcancel\">Cancel</button></div>";
-    } else {
-      const hubs = hubsFor(g.id);
-      if (!hubs.length) h += "<p class=\"small warn\">You have not set a hub for " + esc(g.name) + " yet. Under Destinations, tap " + esc(g.name) + " beside a place to make it a hub, or tag a KML placemark with [hub:" + esc(g.id === "C" ? "Latch" : g.name) + "].</p>";
-      else {
-        if (!acc.hub || !hubs.some(q => q.id === acc.hub)) acc.hub = hubs[0].id;
-        h += "<label for=\"qmode\">How are you moving?</label><select id=\"qmode\"><option value=\"foot\"" + (acc.mode === "foot" ? " selected" : "") + ">On foot</option><option value=\"chariot\"" + (acc.mode === "chariot" ? " selected" : "") + ">Chariot (bike)</option></select>" +
-          "<label for=\"qhub\">Which hub?</label><select id=\"qhub\">" + hubs.map(q => { let lab = q.name; if (acc.fix) { const r = rowFor(q, acc.fix, acc.mode), est = Math.round(r.base); lab += " (" + fmt(r.d) + ", about " + est + " XP round trip" + (est >= min ? "" : ", needs extra") + ")"; } return "<option value=\"" + q.id + "\"" + (q.id === acc.hub ? " selected" : "") + ">" + esc(lab) + "</option>"; }).join("") + "</select>" +
-          (acc.fix ? "" : "<p class=\"small\">Distances appear once GPS finds you.</p>");
-      }
-      h += "<div class=\"row\">" + (hubs.length ? "<button data-act=\"qbegin\">Begin quest</button>" : "") + "<button class=\"ghost\" data-act=\"qfree\">Do it as a freeform workout</button><button class=\"quiet\" data-act=\"qcancel\">Cancel</button></div>";
-    }
-  } else h += "<div class=\"row\"><button data-act=\"qaccept\" data-id=\"" + x.id + "\">Accept</button></div>";
-  return h;
+  const k = freeConfirm; freeConfirm = null; freeDraft = "";
+  const note = award(k);
+  S.log.push(new Date().toLocaleDateString() + ": freeform workout. " + k + " kcal.");
+  save(); render(); msg("Workout logged." + note);
 }
 
 // ---------- rendering ----------
-function renderHeader() {
-  const l = level(S.xp), lo = thr(l), hi = l < 10 ? thr(l + 1) : null;
-  $("#rank").textContent = "Level " + l + " · " + TITLES[l];
-  $("#fill").style.width = (hi ? Math.min(100, (S.xp - lo) / (hi - lo) * 100) : 100) + "%";
-  $("#xpline").textContent = Math.floor(S.xp) + " XP · " + (hi ? Math.ceil(hi - S.xp) + " to level " + (l + 1) : "top level reached");
-}
-
 function renderSession() {
-  const r = S.run, box = $("#sessionBox");
-  $("#startBox").hidden = !!r; box.hidden = !r;
+  const r = S.run;
+  $("#startBox").hidden = !!r; $("#sessionBox").hidden = !r;
   if (!r) return;
-  const q = r.destId ? questById(r.destId) : null;
-  const qq = r.questId ? questAny(r.questId) : null;
-  $("#sTitle").textContent = qq ? qq.title : (q ? "To " + q.name : "Free run");
-  $("#sQuest").hidden = !qq;
-  $("#sQuest").innerHTML = qq ? "<div class=\"small\">" + rich(sub(qq.summons)) + "</div><p><strong>Quest goal:</strong> reach " + (q ? esc(q.name) : "the hub") + " and earn " + qmin(qq.level) + " XP this session (" + Math.round(r.earned) + " so far).</p>" : "";
+  $("#sTitle").textContent = "Session under way";
   const bits = [];
   if (r.dist.foot > 0 || r.mode === "foot") bits.push(fmt(r.dist.foot) + " on foot");
   if (r.dist.chariot > 0 || r.mode === "chariot") bits.push(fmt(r.dist.chariot) + " by chariot");
-  $("#sInfo").textContent = "Now moving " + MODE_NAME[r.mode] + ". Logged so far: " + bits.join(", ") + ". " + Math.round(r.earned) + " XP this session.";
-  const rem = q && !r.arrived ? " " + fmt(dist(r.last, q)) + " from the destination at your last point." : "";
-  $("#sSub").textContent = "Started " + new Date(r.t).toLocaleTimeString() + ". Last point ±" + Math.round(r.last.acc) + " m." + (r.arrived ? " Destination reached." : rem);
+  $("#sInfo").textContent = "Now moving " + MODE_NAME[r.mode] + ". Logged so far: " + bits.join(", ") + ". " + Math.round(r.earned) + " kcal this session.";
+  $("#sSub").textContent = "Started " + new Date(r.t).toLocaleTimeString() + ". Last point ±" + Math.round(r.last.acc) + " m.";
 
   const pb = $("#pendingBox");
   if (r.pending) {
     pb.hidden = false;
-    pb.innerHTML = "<h3>Check this leg</h3><p>The last leg was " + fmt(r.pending.d) + " at about " + Math.round(r.pending.v * 3.6) + " km/h, which is fast " + MODE_NAME[r.pending.mode] + ". Pay it, or discard it if you were in a vehicle?</p><div class=\"row\"><button data-act=\"accept\">Pay it</button><button class=\"ghost\" data-act=\"discard\">Discard it</button></div>";
+    pb.innerHTML = "<h3>Check this leg</h3><p>The last leg was " + fmt(r.pending.d) + " at about " + Math.round(r.pending.v * 3.6) + " km/h, which is fast " + MODE_NAME[r.pending.mode] + ". Pay it, or discard it if you were in a vehicle?</p><div class=\"row\"><button data-act=\"accept\">Pay it</button><button class=\"ghost\" data-act=\"discard\">Discard it</button><button class=\"ghost\" data-act=\"endhere\">Discard it and end session</button></div>";
   } else { pb.hidden = true; pb.innerHTML = ""; }
-
-  const eb = $("#exBox");
-  if (r.ex && r.ex.state === "offered" && !r.pending) {
-    const tot = r.ex.items.reduce((s, i) => s + i.xp, 0);
-    eb.hidden = false;
-    eb.innerHTML = (qq ? rich(sub(qq.arrival)) : "") + "<h3>Exercise</h3><ul>" + r.ex.items.map(i => "<li>" + esc(i.text) + " (" + i.xp + " XP)</li>").join("") + "</ul><div class=\"row\"><button data-act=\"exdone\">Done, +" + tot + " XP</button><button class=\"ghost\" data-act=\"exskip\">Skip</button></div>";
-  } else if (r.ex && !r.pending) {
-    eb.hidden = false;
-    eb.innerHTML = "<p class=\"small\">" + (r.ex.state === "done" ? "Exercise done (+" + r.ex.gained + " XP)." : "Exercise skipped.") + "</p>";
-  } else { eb.hidden = true; eb.innerHTML = ""; }
 
   const other = r.mode === "foot" ? "chariot" : "foot";
   $("#sButtons").innerHTML = r.pending ? "" :
-    "<button data-act=\"log\">Log position</button><button class=\"ghost\" data-act=\"mode\" data-m=\"" + other + "\">Switch to " + other + "</button><button class=\"ghost\" data-act=\"finish\">Finish</button><button class=\"quiet\" data-act=\"cancel\">Close without final point</button>";
+    "<button data-act=\"log\">Log position</button><button class=\"ghost\" data-act=\"mode\" data-m=\"" + other + "\">Switch to " + other + "</button><button class=\"ghost\" data-act=\"finish\">Finish</button><button class=\"ghost\" data-act=\"endhere\">End without adding distance</button><p class=\"small\">Finish adds the distance from your last logged point to where you are now. If your phone died or you got a lift, end without adding it.</p>";
 }
 
 function renderStart() {
   const free = $("#mode").value === "freeform";
-  $("#destRow").hidden = free; $("#planWrap").hidden = free; $("#freeBox").hidden = !free;
+  $("#gpsBox").hidden = free; $("#freeBox").hidden = !free;
   if (free) renderFree();
-  const curD = $("#dest").value;
-  $("#dest").innerHTML = "<option value=\"\">Free run (no destination)</option>" + S.quests.map(q => "<option value=\"" + q.id + "\">" + esc(q.name) + (q.gym ? " [gym]" : "") + "</option>").join("");
-  $("#dest").value = S.quests.some(q => q.id === curD) ? curD : "";
-  const pb = $("#planBox");
-  if (!planned) { pb.innerHTML = ""; return; }
-  const pl = planned, note = pl.kind === "over" ? "Every destination overshoots your target, so this is the closest." : pl.kind === "topup" ? "Workouts from the pool top it up." : "";
-  pb.innerHTML = "<div class=\"card\"><h3>" + esc(pl.name) + "</h3><p>About " + fmt(pl.d) + " away in a straight line, " + MODE_NAME[pl.mode] + ". Estimated " + Math.round(pl.total) + " XP for a round trip" + (pl.T ? " (target " + Math.round(pl.T) + ")" : "") + ".</p><ul>" + pl.items.map(i => "<li>" + esc(i.text) + " (" + i.xp + " XP)</li>").join("") + "</ul>" + (note ? "<p class=\"small\">" + note + "</p>" : "") + "<div class=\"row\"><button data-act=\"planstart\">Start this session</button><button class=\"ghost\" data-act=\"planclear\">Dismiss</button></div></div>";
 }
 
-function renderPool() {
-  $("#poolInfo").textContent = S.pool.length ? S.pool.length + " workouts in the pool, " + S.deck.length + " left in the current deck." : "No workouts yet. Import a list below.";
-  $("#poolList").innerHTML = S.pool.map(w => "<li>" + esc(w.name) + " (" + w.xp + " XP) <button class=\"quiet\" data-act=\"delw\" data-id=\"" + w.id + "\" aria-label=\"Remove " + esc(w.name) + "\">Remove</button></li>").join("");
-  $("#drawBox").innerHTML = S.drawn ? "<div class=\"card\"><h3>" + esc(S.drawn.name) + "</h3><p>" + S.drawn.xp + " XP</p><div class=\"row\"><button data-act=\"wkdone\">Done, +" + S.drawn.xp + " XP</button><button class=\"ghost\" data-act=\"drawwk\">Draw another</button></div></div>" : "";
-}
+function render() { renderHeader(); renderSession(); renderStart(); }
 
-function render() {
-  renderHeader(); renderNotices(); renderSession(); renderStart(); renderQuests(); renderPool();
-  $("#radius").value = S.radius;
-  $("#list").innerHTML = S.quests.length ? S.quests.map(q => {
-    const e = ownEx(q);
-    const hubRow = Q ? "<p class=\"small\">Hub for: " + Q.givers.map(g => { const on = (q.hubs || []).some(h => h.toLowerCase() === g.name.toLowerCase()); return "<button class=\"quiet\" aria-pressed=\"" + on + "\" data-act=\"hubtoggle\" data-id=\"" + q.id + "\" data-g=\"" + g.name + "\">" + (on ? "✓ " : "") + g.name + "</button>"; }).join("") + "</p>" : "";
-    return "<div class=\"q" + (q.done ? " done" : "") + "\"><div><h3>" + esc(q.name) + (q.gym ? " <span class=\"small\">[gym]</span>" : "") + "</h3><p class=\"small\">" + (e ? esc(e.text) + " (" + e.xp + " XP)" : "No exercise set; a workout is drawn on arrival.") + "</p><p class=\"small\">" + (q.done ? "Reached " + q.done + "×" : "Not reached yet") + (lastFix ? " · " + fmt(dist(lastFix, q)) + " from your last fix" : "") + "</p>" + hubRow + "</div><button class=\"quiet\" data-act=\"delq\" data-id=\"" + q.id + "\" aria-label=\"Remove " + esc(q.name) + "\">Remove</button></div>";
-  }).join("") : "<p class=\"small\">No destinations yet. Import a KML file below.</p>";
-  $("#log").innerHTML = S.log.slice().reverse().slice(0, 30).map(e => "<li>" + esc(e) + "</li>").join("");
-  $("#logEmpty").hidden = S.log.length > 0;
-  const rb = $("#restoreBox");
-  rb.innerHTML = pendingBackup ? "<div class=\"card\"><p>Backup from " + esc(String(pendingBackup.exported || "unknown date").slice(0, 10)) + ": " + pendingBackup.state.quests.length + " destinations, " + Math.floor(pendingBackup.state.xp || 0) + " XP. Restoring replaces everything on this phone.</p><div class=\"row\"><button data-act=\"restore\">Replace my data</button><button class=\"ghost\" data-act=\"restorecancel\">Cancel</button></div></div>" : "";
-}
+// ---------- three-dot menu ----------
+function moreMenu(open) { $("#moreMenu").hidden = !open; $("#moreBtn").setAttribute("aria-expanded", String(open)); }
+document.addEventListener("click", e => {
+  const g = e.target.closest("#moreMenu [data-go]");
+  moreMenu(!!e.target.closest("#moreBtn") && $("#moreMenu").hidden);
+  if (g) { M = { t: g.dataset.go }; sjRender(); }
+});
+document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("#moreMenu").hidden) { moreMenu(false); $("#moreBtn").focus(); } });
 
 document.addEventListener("click", e => {
   const b = e.target.closest("[data-act]"); if (!b) return;
   const a = b.dataset.act;
-  if (a === "begin") begin(null);
-  else if (a === "suggest") suggest();
-  else if (a === "planstart") planStart();
-  else if (a === "planclear") { planned = null; render(); }
+  if (a === "begin") begin();
   else if (a === "log") logPoint(false);
-  else if (a === "finish") {
-    const r = S.run;
-    if (r && r.ex && r.ex.state === "offered" && !r.warned) { r.warned = true; save(); msg("You have an exercise waiting. Tap Done or Skip first, or tap Finish again to close without it."); return; }
-    logPoint(true);
-  }
+  else if (a === "finish") logPoint(true);
   else if (a === "mode") { S.run.mode = b.dataset.m; save(); render(); msg("Now moving " + MODE_NAME[S.run.mode] + ". The next leg pays at that rate."); }
   else if (a === "accept") resolvePending(true);
   else if (a === "discard") resolvePending(false);
-  else if (a === "exdone") exercise(true);
-  else if (a === "exskip") exercise(false);
-  else if (a === "cancel") { S.run = null; save(); render(); msg("Session closed. XP already earned is kept."); }
-  else if (a === "drawwk") drawWorkout();
-  else if (a === "wkdone") drawnDone();
-  else if (a === "delq") { S.quests = S.quests.filter(q => q.id !== b.dataset.id); if (S.run && S.run.destId === b.dataset.id) S.run.destId = null; save(); render(); }
-  else if (a === "delw") { S.pool = S.pool.filter(w => w.id !== b.dataset.id); S.deck = S.deck.filter(x => x !== b.dataset.id); save(); render(); }
-  else if (a === "qaccept") qAccept(b.dataset.id);
-  else if (a === "qcancel") { acc = null; render(); }
-  else if (a === "qcodename") qCodename();
-  else if (a === "qbegin") qBegin();
-  else if (a === "qfree") qFree();
+  else if (a === "endhere") endHere();
   else if (a === "freereview") freeReview();
   else if (a === "freeconfirm") freeDo();
   else if (a === "freecancel") { freeConfirm = null; render(); }
-  else if (a === "dismisscomplete") { S.lastComplete = null; save(); render(); }
-  else if (a === "dismisslevel") { S.lvlQueue.shift(); save(); render(); }
-  else if (a === "hubtoggle") {
-    const q = S.quests.find(x => x.id === b.dataset.id); if (!q) return;
-    q.hubs = q.hubs || []; const n = b.dataset.g.toLowerCase(), i = q.hubs.findIndex(h => h.toLowerCase() === n);
-    if (i >= 0) q.hubs.splice(i, 1); else q.hubs.push(b.dataset.g);
-    save(); render();
-  }
-  else if (a === "export") exportBackup();
-  else if (a === "copy") copyBackup();
-  else if (a === "restore") restore();
-  else if (a === "restorecancel") { pendingBackup = null; render(); }
 });
-document.addEventListener("change", e => {
-  const id = e.target.id;
-  if (id === "mode") render();
-  else if (id === "qmode" && acc) { acc.mode = e.target.value; acc.hub = $("#qhub") ? $("#qhub").value : acc.hub; render(); }
-  else if (id === "qhub" && acc) acc.hub = e.target.value;
-  else if (id === "freeQuest") freeDraft.qid = e.target.value;
-});
-document.addEventListener("input", e => { if (e.target.id === "kcal") freeDraft.kcal = e.target.value; });
-$("#radius").addEventListener("change", e => { S.radius = Math.min(500, Math.max(10, Number(e.target.value) || 40)); save(); render(); });
+document.addEventListener("change", e => { if (e.target.id === "mode") render(); });
+document.addEventListener("input", e => { if (e.target.id === "kcal") freeDraft = e.target.value; });
 
 load();
-if (!S.seeded) {
-  S.seeded = true; save();
-}
-if (S.lvlSeen == null) { S.lvlSeen = level(S.xp); for (let l = 1; l <= S.lvlSeen; l++) S.lvlQueue.push(l); save(); }
-render();
 try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist(); } catch (e) {}
-qFail = true;
 if ("serviceWorker" in navigator) { window.addEventListener("load", () => { navigator.serviceWorker.register("sw.js").catch(() => {}); }); }
 </script>
 <script>
@@ -903,7 +438,7 @@ function run2(l){const a=l.a,x=M.x,ids=w=>w=="all"?Object.keys(J.ch).filter(i=>i
  case"abort":case"cancel":{const m=J.act.find(z=>z.id==x.mid);if(m){J.act=J.act.filter(z=>z!==m);forget(m.tid||m.id);if(l.d=="cancel")toBoard(m);}return 2;}}
  return 0;}
 function toBoard(m){if(m.cp||m.pa||m.exp<=J.day)return;const{who,eff,pool,paid,fx,wait,adj,t0,g0,...o}=m;if(t0)o.t=t0;if(g0!=null)o.g=g0;J.offers.push(o);}
-function closeScn(){const x=M&&M.x,st=M&&!M.rep&&M.k.endsWith(":start");M=null;if(!x)return;const m=J.act.find(z=>z.id==x.mid);if(!m)return;if(x.fin||(st&&!m.ev&&m.eff<=0)){x.fin=0;finish(m);}}
+function closeScn(){const x=M&&M.x,st=M&&!M.rep&&M.k.endsWith(":start");if(M&&M.rep){M={t:"story"};return;}M=null;if(!x)return;const m=J.act.find(z=>z.id==x.mid);if(!m)return;if(x.fin||(st&&!m.ev&&m.eff<=0)){x.fin=0;finish(m);}}
 function norm(){const L=SC[M.k].lines;let g=0;while(g++<3000){if(M.i>=L.length){closeScn();return;}const l=L[M.i];
  if((l.c&&!cond(l.c,M.x))||l.lb!=null||(l.ask&&J.name)||(l.s&&CH.some(z=>z.id==l.s&&z.id!="mc")&&!J.ch[l.s])){M.i++;continue;}
  if(l.ch){const k=sKey(),i=k&&J.pk[k]?J.pk[k][M.i]:null;if(i!=null&&l.o[i]&&(!l.o[i].c||cond(l.o[i].c,M.x))){M.fb.push("You already chose: "+l.o[i].t+".");pickOpt(i);continue;}}
@@ -935,7 +470,9 @@ function mcUpload(file){const img=new Image(),u=URL.createObjectURL(file);
   URL.revokeObjectURL(u);sjRender();};
  img.onerror=()=>msg("That file could not be read as an image.");img.src=u;}
 const sjFresh=()=>({v:1,ran:{},pk:{},scn:null,aff:{},hist:{},done:{},flags:{},tr:[],tn:0,mag:0,pl:{},seen:{},name:"",bank:0,glam:0,day:0,seed:Math.floor(Math.random()*1e9),cp:0,ch:{mc:{xp:0,r:1}},offers:[],act:[],log:[]});
-function sjLoad(){try{J=Object.assign(sjFresh(),JSON.parse((localStorage.getItem(SJK)||"{}").replace(/plakka/g,"saskia").replace(/"Walls"/g,'"Barrier"')));}catch(e){J=sjFresh();}if(J.name)CH[0].n=J.name;}
+function setMcArt(p){try{if(p&&p.f&&p.t)localStorage.setItem(MCK,JSON.stringify(p));else localStorage.removeItem(MCK);}catch(e){}}
+function sjUse(t){try{J=Object.assign(sjFresh(),JSON.parse(t.replace(/plakka/g,"saskia").replace(/"Walls"/g,'"Barrier"')));}catch(e){J=sjFresh();}CH[0].n=J.name||"You";}
+function sjLoad(){let t=null;try{t=localStorage.getItem(SJK);}catch(e){}sjUse(t||"{}");}
 function sjSave(){if(ready)J.scn=M&&M.t=="scn"&&!M.rep?M:null;try{localStorage.setItem(SJK,JSON.stringify(J));}catch(e){}}
 function sjResume(){const s=J.scn;if(s&&SC[s.k]&&s.i<SC[s.k].lines.length)M=s;else if(!J.cp&&!J.act.length)playScene("open",{sent:[]});}
 const today=()=>{const d=new Date();return Math.floor((d-d.getTimezoneOffset()*6e4)/864e5);};
@@ -1000,22 +537,36 @@ function renderMod(){const el=$("#mod");if(!M){el.hidden=true;return;}let h="";
   h=`<div class="mh">${thI(t,"")}<h3>${t}</h3></div><p>${TD[t]}</p><p class="small">Penalty if uncountered: +${TH[t][0]*100}%</p><p class="small">${by.length?"Your party can counter this: "+by.join(", "):"No one in your party can counter this yet."}</p>`;}
  else if(M.t=="slot"){const s=sel[M.o]||[],b=sjBusy();h="<h3>Send who?</h3><div class=\"grid\">"+Object.keys(J.ch).filter(id=>!b.includes(id)&&(id==s[M.i]||!s.includes(id))).map(id=>`<button class="bare pk" data-a="pick" data-c="${id}">${tn(id)}<span class="small">${chr(id).n}</span></button>`).join("")+`<button class="bare pk" data-a="pick" data-c=""><span class="tn empty"></span><span class="small">Empty</span></button></div>`;}
  else if(M.t=="tr"){const id=M.x;h=`<h3>${chr(id).n}: trinket</h3>`+(J.tr.length?J.tr.map(t=>{const d=TRD[t.k];return `<div class="card"><div class="mh">${tri(t.k)}<b>${d.n}</b></div><p class="small">${RAR[d.r]}${t.on?" · carried by "+chr(t.on).n:""}. ${d.d}</p><button class="ghost" data-a="eq" data-o="${t.i}"${t.on==id?" disabled":""}>${t.on==id?"Equipped":"Equip"}</button></div>`;}).join(""):"<p>You have no trinkets yet. Missions sometimes reward them.</p>")+(trK(id)?`<button class="quiet" data-a="uneq" data-o="${id}">Remove trinket</button>`:"")+`<button class="quiet" data-a="chr" data-o="${id}">Back</button>`;}
+ else if(VIEW[M.t])h=VIEW[M.t]()+(M.note?`<p class="fb" role="status">${esc(M.note)}</p>`:"");
  else{const id=M.x,c=chr(id),j=J.ch[id],a=A(id),k=10*(j.r+1),p=art(id);
   h=`${p?`<img class="pt" src="${p}" alt="${c.n}">`:""}<h3>${c.n}</h3><p>${DESC[id]}</p><p class="small">Level ${a}${a<10?` (${THR[a+1]-j.xp} XP to next)`:""} · Majesty ${j.r} · power ${a*j.r}${id!="mc"?" · bond "+(J.aff[id]||0):""}</p><ul>${c.ab.map(x=>x[0]<=a?`<li class="small">${x[0]} · <b>${x[1]}</b>: ${x[3]?"counters "+x[3].join(", "):x[2]}</li>`:`<li class="small lock">${x[0]} · ???</li>`).join("")}</ul><p class="small">Trinket: ${trK(id)?TRD[trK(id)].n:"none"}</p><button class="ghost" data-a="trm" data-o="${id}">Trinket…</button> ${j.r<10?`<button class="ghost" data-a="raise" data-o="${id}"${J.glam>=k?"":" disabled"}>Raise Majesty (${k} Radiance)</button>`:""}${id=="mc"?`<div class="row"><input type="text" id="nmIn2" maxlength="20" placeholder="Callsign" value="${esc(J.name||"")}"><button class="ghost" data-a="nm2">Save callsign</button></div><div class="row"><label class="up">${mcArt()?"Change":"Upload"} your portrait<input type="file" accept="image/*" id="mcFile" hidden></label>${mcArt()?'<button class="quiet" data-a="mcdel">Remove</button>':""}</div>`:""}`;}
  el.innerHTML=`<div class="mb"><button class="quiet x" data-a="x">Close</button>${h}</div>`;el.hidden=false;}
-function sjStory(){const sk=Object.keys(SC).filter(k=>J.seen[k]||(/^cp\d/.test(k)&&+k.slice(2,3)<J.cp));return sk.length?"<details><summary>Story so far</summary><div class=\"row\">"+sk.map(k=>`<button class="ghost" data-a="rep" data-o="${k}">${esc(SC[k].title)}</button>`).join("")+"</div></details>":"";}
+// The screens behind the three-dot menu. Add one here (a FAQ, say) and a button for it in #moreMenu.
+const goB=(t,l,c)=>`<button class="${c||"opt"}" data-a="go" data-o="${t}">${l}</button>`,backB=t=>`<div class="row">${goB(t,"Back","quiet")}</div>`;
+const bkB=`<button class="ghost" data-a="bkdl">Download backup</button><button class="ghost" data-a="bkcp">Copy backup text</button>`;
+const num=n=>Math.round(n).toLocaleString("en-US");
+const VIEW={
+ data:()=>`<h3>Playthrough Data</h3><p class="small">Your game is saved only in this browser. A backup holds everything: your quests, party, portrait and workout log.</p><h3>Back up</h3><div class="row">${bkB}</div><h3>Restore</h3><div class="row"><label class="up">Restore from a file<input type="file" accept=".json,application/json" id="restoreFile" hidden></label>${goB("paste","Paste backup text","ghost")}</div><h3>New game</h3><div class="row">${goB("new","Start New Game","ghost")}</div>`,
+ paste:()=>`<h3>Paste backup text</h3><textarea id="bkIn" aria-label="Backup text"></textarea><div class="row"><button data-a="bkrd">Continue</button>${goB("data","Back","quiet")}</div>`,
+ rest:()=>{const b=M.b,g=b.game,w=b.state;return `<h3>Restore this backup?</h3><p>${b.exported?"Saved on "+esc(String(b.exported).slice(0,10))+". ":""}${g?"Quests finished: "+Object.keys(g.done||{}).length+". Checkpoints passed: "+(+g.cp||0)+". ":""}${w?"Calories burned: "+num(readState(w).kcal)+".":""}</p>${b.full?"":`<p class="small">This is an older backup with only the ${g?"game, so your workout log stays":"workout log, so your game stays"} as it is.</p>`}<p class="warn">Restoring replaces your current ${b.full?"game and workout log":g?"game":"workout log"}.</p><div class="row"><button data-a="bkgo">Restore</button>${goB("data","Cancel","quiet")}</div>`;},
+ new:()=>`<h3>Start a new game?</h3><p class="warn"><b>This erases all of your progress:</b> quests, party, Radiance, banked calories, portrait and workout log. It can’t be undone.</p><p>We recommend making a backup first.</p><div class="row">${bkB}</div><div class="row"><button class="danger" data-a="ng">Erase and start over</button>${goB("data","Cancel","quiet")}</div>`,
+ chron:()=>`<h3>Chronicle</h3>${goB("recent","Recent quests")}${goB("story","Story so far")}${goB("wlog","Workout log")}`,
+ recent:()=>`<h3>Recent quests</h3>${J.log.length?"<ul>"+J.log.map(x=>`<li class="small">${esc(x)}</li>`).join("")+"</ul>":"<p>No quests finished yet.</p>"}${backB("chron")}`,
+ story:()=>{const sk=Object.keys(SC).filter(k=>J.seen[k]||(/^cp\d/.test(k)&&+k.slice(2,3)<J.cp));return `<h3>Story so far</h3>${sk.length?'<p class="small">Tap a scene to read it again.</p>'+sk.map(k=>`<button class="opt" data-a="rep" data-o="${k}">${esc(SC[k].title)}</button>`).join(""):"<p>No scenes yet.</p>"}${backB("chron")}`;},
+ wlog:()=>`<h3>Workout log</h3><p class="total"><b>${num(S.kcal)}</b> calories burned</p>${S.log.length?"<ul>"+S.log.slice().reverse().map(x=>`<li class="small">${esc(x)}</li>`).join("")+"</ul>":"<p>Nothing yet. The road is waiting.</p>"}${backB("chron")}`};
+const note=t=>{if(M){M.note=t;sjRender();}else msg(t);};
+function tryBackup(t){try{M={t:"rest",b:readBackup(t)};}catch(e){M.note=e.message;}}
 function sjRender(){tick();document.documentElement.style.setProperty("--sun",.06+J.cp*.09);const cp=cpO(),fo=J.offers.some(o=>o.fo)||J.act.some(m=>m.fo);
- let h=`<h2>The mission table</h2><p><b>${J.bank}</b> kcal banked (loses 15% each day) · <b>${J.glam}</b> Radiance</p>`;
+ let h="<h2>The party</h2><div class=\"row\">"+Object.keys(J.ch).map(id=>`<button class="bare chb" data-a="chr" data-o="${id}">${tn(id)}<span class="small">${chr(id).n}${sjBusy().includes(id)?" · away":""}</span></button>`).join("")+"</div>";
+ h+=`<h2>The mission table</h2><p><b>${J.bank}</b> kcal banked (loses 15% each day) · <b>${J.glam}</b> Radiance</p>`;
  if(J.act.length)h+="<h3>Under way</h3>"+J.act.map(actH).join("");
  h+="<h3>The board</h3>"+(fo?"":cp?offerH(cp):J.cp>=CP.length&&!J.act.some(m=>m.cp)?'<div class="card cpc"><h3>The Revel of the Winter Sun</h3><p class="small">The spire waits. The finale arrives in a later build.</p></div>':"")+(fo?"":pathO().map(offerH).join(""))+J.offers.filter(o=>!fo||o.fo).map(offerH).join("");
  const pl=PL.filter(p=>(p.minCp||0)<=J.cp&&(!J.pl[p.id]||(p.days&&J.day-J.pl[p.id]>=p.days)));
  if(pl.length)h+="<h3>Pledges</h3>"+pl.map(p=>`<div class="card"><h3>${esc(p.n)}</h3><p>${esc(p.desc||"")}</p><p class="small">Reward: ${[p.glam?p.glam+" Radiance":"",p.note||""].filter(Boolean).map(esc).join(" · ")}</p><div class="row"><button data-a="pl" data-o="${p.id}">I have done what was asked</button></div></div>`).join("");
- h+="<h3>The party</h3><div class=\"row\">"+Object.keys(J.ch).map(id=>`<button class="bare chb" data-a="chr" data-o="${id}">${tn(id)}<span class="small">${chr(id).n}${sjBusy().includes(id)?" · away":""}</span></button>`).join("")+"</div>";
- if(J.log.length)h+="<details><summary>Recent</summary><ul>"+J.log.slice(0,12).map(x=>"<li class='small'>"+esc(x)+"</li>").join("")+"</ul></details>";
- $("#sj").innerHTML=h+sjStory()+'<div class="row"><button class="quiet" data-a="bk">Copy Sojourn backup</button><button class="quiet" data-a="rs">Restore Sojourn backup</button></div>';renderMod();}
-function award(x){x=Math.round(x);J.bank+=x;sjSave();return " "+x+" kcal banked for the mission table.";}
+ $("#sj").innerHTML=h;renderMod();}
+function award(x){x=Math.round(x);J.bank+=x;S.kcal+=x;sjSave();return " "+x+" kcal banked for the mission table.";}
 function renderHeader(){$("#rank").textContent=LIGHT[Math.min(J.cp,5)];$("#xpline").textContent=J.bank+" kcal banked · "+J.glam+" Radiance";}
-$("#mod").addEventListener("change",e=>{if(e.target.id=="mcFile"&&e.target.files[0])mcUpload(e.target.files[0]);});
+$("#mod").addEventListener("change",e=>{if(e.target.id=="mcFile"&&e.target.files[0])mcUpload(e.target.files[0]);if(e.target.id=="restoreFile"&&e.target.files[0])e.target.files[0].text().then(t=>{if(M&&M.t=="data"){tryBackup(t);sjRender();}},()=>note("That file could not be read."));});
 const onClick=e=>{if(e.target.id=="mod"){if(M&&M.t=="scn")return;M=null;return sjRender();}const b=e.target.closest("button");if(!b)return;const a=b.dataset.a,id=b.dataset.o,m=J.act.find(x=>x.id==id);
  if(a=="send"){const o=findO(id),who=[...new Set((sel[id]||[]).filter(Boolean))];if(!o||!who.length)return;if((o.rs||[]).some(x=>!who.includes(x)))return;const c=calc(o,who);if(!isFinite(c.eff))return;J.act.push(Object.assign({},o,{who,eff:o.ev?0:c.eff,pool:o.ev?0:c.pool,paid:0,fx:c.fx,un:c.un,wait:o.ev&&o.at?1:0}));J.offers=J.offers.filter(x=>x!==o&&!x.ex);delete sel[id];msg(o.n+" claimed.");{const nm=J.act[J.act.length-1],sk="m:"+o.tid+":start",xx=sx(nm),auto=o.ev&&!o.at;if(o.cp)playScene(o.id+":start",xx);else if(o.tid&&SC[sk]){if(auto)xx.fin=1;playScene(sk,xx);}else if(auto)finish(nm);}}
  else if(a=="spend"&&m){const v=Math.min(Math.floor(+$("#amt-"+id).value||0),J.bank,m.eff-m.paid);if(v>0){J.bank-=v;m.paid+=v;if(m.paid>=m.eff){if(m.at)m.wait=1;else finish(m);}}}
@@ -1025,7 +576,7 @@ const onClick=e=>{if(e.target.id=="mod"){if(M&&M.t=="scn")return;M=null;return s
  else if(a=="adv"){M.fb=[];M.i++;norm();}
  else if(a=="opt"){const k=sKey();if(k)(J.pk[k]=J.pk[k]||{})[M.i]=+id;M.fb=[];pickOpt(+id);norm();}
  else if(a=="atok"&&m){finish(m);}
- else if(a=="skip"){M.fb=[];M.i++;norm();while(M){const l=SC[M.k].lines[M.i];if(l.ch||l.ask)break;M.i++;norm();}}
+ else if(a=="skip"){M.fb=[];M.i++;norm();while(M&&M.t=="scn"){const l=SC[M.k].lines[M.i];if(l.ch||l.ask)break;M.i++;norm();}}
  else if(a=="nm"||a=="nm2"){const v=($(a=="nm"?"#nmIn":"#nmIn2").value||"").trim().slice(0,20);if(!v)return;J.name=v;CH[0].n=v;if(a=="nm"){M.fb=[];M.i++;norm();}}
  else if(a=="rep"){startScene(id,{sent:[]},1);}
  else if(a=="trm"){M={t:"tr",x:id};}
@@ -1037,8 +588,12 @@ const onClick=e=>{if(e.target.id=="mod"){if(M&&M.t=="scn")return;M=null;return s
  else if(a=="chr"){M={t:"chr",x:id};}
  else if(a=="x"){M=null;}
  else if(a=="pl"){const p=PL.find(x=>x.id==id);if(p&&confirm("Have you really done what was asked?")){J.pl[p.id]=J.day;J.glam+=p.glam||0;const t="Pledge kept: "+p.n+"."+(p.glam?" +"+p.glam+" Radiance.":"")+(p.note?" "+p.note:"");J.log.unshift(t);msg(t);}}
- else if(a=="bk"){navigator.clipboard.writeText(JSON.stringify(J)).then(()=>msg("Sojourn backup copied. Paste it somewhere safe."),()=>msg("Copy failed."));}
- else if(a=="rs"){const t=prompt("Paste a Sojourn backup:");if(t)try{J=Object.assign(sjFresh(),JSON.parse(t));if(J.name)CH[0].n=J.name;M=null;sjResume();msg("Sojourn restored.");}catch(err){msg("That backup could not be read.");}}
+ else if(a=="go"){M={t:id};}
+ else if(a=="bkdl"){M.note=exportBackup();}
+ else if(a=="bkcp"){copyBackup().then(note);return;}
+ else if(a=="bkrd"){tryBackup($("#bkIn").value);}
+ else if(a=="bkgo"){restoreBackup(M.b);render();msg("Backup restored.");return;}
+ else if(a=="ng"){newGame();render();msg("");scrollTo(0,0);return;}
  sjSave();sjRender();};
 $("#sj").addEventListener("click",onClick);$("#mod").addEventListener("click",onClick);
 sjLoad();const ld=(u,f)=>fetch(u).then(r=>r.ok?f(r):null).catch(()=>null);
