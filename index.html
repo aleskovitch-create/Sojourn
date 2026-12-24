@@ -456,7 +456,8 @@ function cond(c,x){return c.split("&").every(a=>{a=a.trim();let n=0,v,m;if(a[0]=
 function pickOther(x){const p=Object.keys(J.ch).filter(i=>i!="mc"&&!(x.sent||[]).includes(i));return p.length?p[Math.floor(Math.random()*p.length)]:"mc";}
 // Choices in a quest's opening scene can change the quest before it is paid: @effort +20, @effort +50%, @exp -50%, @effort =0, @threat Volley.
 function adj(m,k,v){const a=m.adj=m.adj||{},z=a[k]=a[k]||{f:0,p:0};if(v[0]=="=")z.s=+v.slice(1);else if(v.endsWith("%"))z.p+=parseFloat(v);else z.f+=+v;recalc(m);}
-function recalc(m){const c=calc(m,m.who),g=(z,n)=>!z?n:z.s!=null?z.s:Math.max(0,Math.round(n*(1+z.p/100)+z.f)),a=m.adj||{};m.eff=g(a.effort,c.eff);m.pool=g(a.exp,c.pool);if(a.radiance){m.g0=m.g0??m.g;m.g=g(a.radiance,m.g0);}m.un=c.un;m.fx=c.fx;}
+// Effort added by a choice always adds the same amount of XP, so working out harder pays.
+function recalc(m){const c=calc(m,m.who),g=(z,n)=>!z?n:z.s!=null?z.s:Math.max(0,Math.round(n*(1+z.p/100)+z.f)),a=m.adj||{};m.eff=g(a.effort,c.eff);m.pool=Math.max(g(a.exp,c.pool),m.eff>c.eff?c.pool+m.eff-c.eff:0);if(a.radiance){m.g0=m.g0??m.g;m.g=g(a.radiance,m.g0);}m.un=c.un;m.fx=c.fx;}
 const actM=x=>J.act.find(z=>z.id==x.mid),sKey=()=>M.k.endsWith(":start")&&!M.rep?M.x.tid||M.x.mid:"";
 // While a mission is under way, its opening scene remembers which rewards it gave and which options were picked, so cancelling and sending again can't collect them twice.
 const ONCE=["aff","flag","clear","glam","xp","trinket","take"];
@@ -476,7 +477,7 @@ function run2(l){const a=l.a,x=M.x,ids=w=>w=="all"?Object.keys(J.ch).filter(i=>i
  case"xp":{const n=+a[0]||0;(a[1]=="all"?Object.keys(J.ch):(x.sent||[])).forEach(i=>{if(J.ch[i])J.ch[i].xp+=n;});M.fb.push("+"+n+" XP.");return 0;}
  case"trinket":if(TRD[a[0]]){giveTr(a[0]);M.fb.push("Found: "+TRD[a[0]].n+".");}return 0;
  case"take":{const t=J.tr.findIndex(z=>z.k==a[0]);if(t>=0)J.tr.splice(t,1);return 0;}
- case"effort":case"exp":case"radiance":{const m=actM(x);if(m){adj(m,l.d,a[0]||"0");M.fb.push(l.d=="effort"?"Effort is now "+m.eff+" kcal.":l.d=="exp"?"XP pool is now "+m.pool+".":"Radiance reward is now "+m.g+".");}return 0;}
+ case"effort":case"exp":case"radiance":{const m=actM(x);if(m){const x0=m.pool;adj(m,l.d,a[0]||"0");if(l.d=="effort")M.fb.push("Effort is now "+m.eff+" kcal.");if(l.d=="radiance")M.fb.push("Radiance reward is now "+m.g+".");else if(m.pool!=x0)M.fb.push("XP pool is now "+m.pool+".");}return 0;}
  case"threat":{const m=actM(x),n=a.join(" ");if(m&&TH[n]){m.t0=m.t0||m.t;m.t=[...m.t,n];recalc(m);M.fb.push(n+" added. Effort is now "+m.eff+" kcal.");}return 0;}
  case"done":if(x.tid)J.done[x.tid]=1;return 0;
  case"goto":{const i=SC[M.k].lines.findIndex(z=>z.lb==a[0]);if(i>=0){M.i=i;return 1;}return 0;}
