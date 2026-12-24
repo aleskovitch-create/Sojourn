@@ -1,6 +1,6 @@
 // Network-first with cache fallback: online loads always get the latest files,
 // offline loads use the last copy that was fetched.
-const CACHE = "sojourn-v17";
+const CACHE = "sojourn-v18";
 const FILES = ["./", "index.html", "manifest.webmanifest", "icon-192.png", "icon-512.png"];
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)));
