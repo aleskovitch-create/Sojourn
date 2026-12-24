@@ -455,9 +455,13 @@ function cond(c,x){return c.split("&").every(a=>{a=a.trim();let n=0,v,m;if(a[0]=
  return n?!v:v;});}
 function pickOther(x){const p=Object.keys(J.ch).filter(i=>i!="mc"&&!(x.sent||[]).includes(i));return p.length?p[Math.floor(Math.random()*p.length)]:"mc";}
 // Choices in a quest's opening scene can change the quest before it is paid: @effort +20, @effort +50%, @exp -50%, @effort =0, @threat Volley.
-function adj(m,k,v){const a=m.adj=m.adj||{},z=a[k]=a[k]||{f:0,p:0};if(v[0]=="=")z.s=+v.slice(1);else if(v.endsWith("%"))z.p+=parseFloat(v);else z.f+=+v;recalc(m);}
-// Effort added by a choice always adds the same amount of XP, so working out harder pays.
-function recalc(m){const c=calc(m,m.who),g=(z,n)=>!z?n:z.s!=null?z.s:Math.max(0,Math.round(n*(1+z.p/100)+z.f)),a=m.adj||{};m.eff=g(a.effort,c.eff);m.pool=Math.max(g(a.exp,c.pool),m.eff>c.eff?c.pool+m.eff-c.eff:0);if(a.radiance){m.g0=m.g0??m.g;m.g=g(a.radiance,m.g0);}m.un=c.un;m.fx=c.fx;}
+function adj(m,k,v){lock(m);const a=m.adj=m.adj||{},z=a[k]=a[k]||{f:0,p:0};if(v[0]=="=")z.s=+v.slice(1);else if(v.endsWith("%"))z.p+=parseFloat(v);else z.f+=+v;recalc(m);}
+// Effort and XP are fixed when the mission is sent. Later changes apply on top of those numbers and never rerun calc() on them.
+// Effort added by a choice or a threat adds the same amount of XP, so working out harder pays.
+function lock(m){if(m.e0==null){m.e0=m.eff;m.p0=m.pool;if(m.adj){delete m.adj.effort;delete m.adj.exp;}}}
+function recalc(m){const g=(z,n)=>!z?n:z.s!=null?z.s:Math.max(0,Math.round(n*(1+z.p/100)+z.f)),a=m.adj||{};m.eff=g(a.effort,m.e0);m.pool=Math.max(g(a.exp,m.p0),m.eff>m.e0?m.p0+m.eff-m.e0:0);if(a.radiance){m.g0=m.g0??m.g;m.g=g(a.radiance,m.g0);}}
+// An added threat costs what it would have added at the start: the mission with it, less the mission without it.
+function addThreat(m,n){lock(m);const a=calc(m,m.who);m.t0=m.t0||m.t;m.t=[...m.t,n];const b=calc(m,m.who),d=Math.max(0,b.eff-a.eff);m.un=b.un;adj(m,"effort",String(m.ev||!isFinite(d)?0:d));}
 const actM=x=>J.act.find(z=>z.id==x.mid),sKey=()=>M.k.endsWith(":start")&&!M.rep?M.x.tid||M.x.mid:"";
 // While a mission is under way, its opening scene remembers which rewards it gave and which options were picked, so cancelling and sending again can't collect them twice.
 const ONCE=["aff","flag","clear","glam","xp","trinket","take"];
@@ -478,13 +482,13 @@ function run2(l){const a=l.a,x=M.x,ids=w=>w=="all"?Object.keys(J.ch).filter(i=>i
  case"trinket":if(TRD[a[0]]){giveTr(a[0]);M.fb.push("Found: "+TRD[a[0]].n+".");}return 0;
  case"take":{const t=J.tr.findIndex(z=>z.k==a[0]);if(t>=0)J.tr.splice(t,1);return 0;}
  case"effort":case"exp":case"radiance":{const m=actM(x);if(m){const x0=m.pool;adj(m,l.d,a[0]||"0");if(l.d=="effort")M.fb.push("Effort is now "+m.eff+" kcal.");if(l.d=="radiance")M.fb.push("Radiance reward is now "+m.g+".");else if(m.pool!=x0)M.fb.push("XP pool is now "+m.pool+".");}return 0;}
- case"threat":{const m=actM(x),n=a.join(" ");if(m&&TH[n]){m.t0=m.t0||m.t;m.t=[...m.t,n];recalc(m);M.fb.push(n+" added. Effort is now "+m.eff+" kcal.");}return 0;}
+ case"threat":{const m=actM(x),n=a.join(" ");if(m&&TH[n]){addThreat(m,n);M.fb.push(n+" added. Effort is now "+m.eff+" kcal.","XP pool is now "+m.pool+".");}return 0;}
  case"done":if(x.tid)J.done[x.tid]=1;return 0;
  case"goto":{const i=SC[M.k].lines.findIndex(z=>z.lb==a[0]);if(i>=0){M.i=i;return 1;}return 0;}
  case"end":return 2;
  case"abort":case"cancel":{const m=J.act.find(z=>z.id==x.mid);if(m){J.act=J.act.filter(z=>z!==m);forget(m.tid||m.id);if(l.d=="cancel")toBoard(m);}return 2;}}
  return 0;}
-function toBoard(m){if(m.cp||m.pa||m.exp<=J.day)return;const{who,eff,pool,paid,fx,wait,adj,t0,g0,...o}=m;if(t0)o.t=t0;if(g0!=null)o.g=g0;J.offers.push(o);}
+function toBoard(m){if(m.cp||m.pa||m.exp<=J.day)return;const{who,eff,pool,paid,fx,wait,adj,t0,g0,e0,p0,...o}=m;if(t0)o.t=t0;if(g0!=null)o.g=g0;J.offers.push(o);}
 function closeScn(){const x=M&&M.x,st=M&&!M.rep&&M.k.endsWith(":start");if(M&&M.rep){M={t:"story"};return;}M=null;if(!x)return;const m=J.act.find(z=>z.id==x.mid);if(!m)return;if(x.fin||(st&&!m.ev&&m.eff<=0)){x.fin=0;finish(m);}}
 function norm(){const L=SC[M.k].lines;let g=0;while(g++<3000){if(M.i>=L.length){closeScn();return;}const l=L[M.i];
  if((l.c&&!cond(l.c,M.x))||l.lb!=null||(l.ask&&J.name)||(l.s&&CH.some(z=>z.id==l.s&&z.id!="mc")&&!J.ch[l.s])){M.i++;continue;}
