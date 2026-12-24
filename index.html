@@ -563,7 +563,8 @@ function calc(o,who){const n=who.length,on=(id,k)=>who.includes(id)&&own(id,k),t
  const pen=th.reduce((a,x)=>a+x.p,0),un=th.filter(x=>x.hurt.length).map(x=>x.t);
  const less=1-.1*[["hush","strider"],["hush","pathfinder"],["grolsch","berry"],["saskia","gallows"]].filter(x=>on(...x)).length;
  const base=o.B*o.L*o.L/(pw||1e-9),k=less*(has("laces")?.85:1),eff=pw?Math.ceil(base*(1+pen)*k*(has("hat")?1.25:1)):Infinity;
- let pool=Math.min(base,o.B)*k;if(on("mc","persist")&&isFinite(eff))pool+=Math.max(0,eff-pool)/2;
+ // XP matches the effort up to the baseline; effort beyond the baseline is wasted.
+ let pool=Math.min(eff,o.B);if(on("mc","persist")&&isFinite(eff))pool+=Math.max(0,eff-pool)/2;
  const xp={};who.forEach(id=>xp[id]=1+(id=="mc"&&own(id,"seen")?.1:0)+(id=="rube"?.1*(own(id,"footnotes")+own(id,"meditation")):0)+(id!="saskia"&&on("saskia","joyful")?.1:0));
  return{pw,un,th,pen,eff,pool:Math.floor(pool),
   fx:{xp,find:on("hush","fingers")+on("saskia","bounty"),gm:(has("jar")?1.25:1)*(has("hat")?2:1)*(who.includes("mc")&&on("saskia","met")&&(J.aff.saskia||0)>=10?1.25:1),pr:who.filter(id=>trK(id)=="primrose"),pot:who.filter(id=>trK(id)=="potion"),comp:has("compass"),mag:has("magpie")}};}
