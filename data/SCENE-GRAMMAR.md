@@ -15,7 +15,7 @@ Scenes live in the `scene_start` and `scene_done` cells of missions.csv. Separat
 ## Commands
 `@aff hush 1` (bond; also `sent`, `all`) · `@flag Name` · `@clear Name` · `@glam 100` · `@xp 100` (the mission party; `@xp 100 all` for everyone) · `@trinket id` · `@take id` · `@done` (marks a once-only mission finished).
 
-- Only in a quest's opening scene, before it is paid: `@effort +20`, `@effort +50%`, `@effort =0`, the same with `@exp` and `@radiance`, and `@threat Volley` (adds a threat). An `@effort` increase always adds the same amount of XP by itself, so `@exp` is only needed for decreases or an extra bonus. An added threat does not add XP.
+- Only in a quest's opening scene, before it is paid: `@effort +20`, `@effort +50%`, `@effort =0`, the same with `@exp` and `@radiance`, and `@threat Volley` (adds a threat). An `@effort` increase always adds the same amount of XP by itself, so `@exp` is only needed for decreases or an extra bonus. An added threat works out its extra effort and adds that much to both effort and XP. Effort and XP are fixed when the mission is sent, and all of these changes apply on top of those numbers.
 - Choices and rewards in an opening scene are remembered while the quest is unfinished, so cancelling and sending it again can't collect them twice.
 - `ASK mc: text` asks for the callsign.
 
